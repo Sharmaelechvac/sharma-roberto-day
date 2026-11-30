@@ -352,7 +352,7 @@ const timeHTML = t => { const m = /^(.*?)\s*(AM|PM)$/i.exec(t || ''); return m ?
 const needsPurpose = s => !s.purpose && !s.who && (!s.note || /^\s*after\b/i.test(s.note));
 
 const DAYPARAM = new URLSearchParams(location.search).get('day');
-window.SharmaLock.load('day.enc.json', { appName: 'Roberto's Day', logo: 'sharma360-logo.png', blurb: 'Enter the office code to see your day.' }).then(bundle => {
+window.SharmaLock.load('day.enc.json', { appName: "Roberto's Day", logo: 'sharma360-logo.png', blurb: 'Enter the office code to see your day.' }).then(bundle => {
   /* Day resolution (2026-11-22): the live day, a saved day from the bundle,
      or — for any other date — an honestly empty day, so the day mover at the
      top can flip across weeks without ever hitting a wall or an error. */
