@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en" class="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roberto's Day — Sharma Electric & HVAC</title>
+<meta name="theme-color" content="#264387">
+  <meta name="color-scheme" content="light">
+  <script>(function(){try{if(localStorage.getItem("sk-scheme")==="dark"){var d=document.documentElement;d.setAttribute("data-scheme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d.getAttribute("data-theme")==="track"?"#1C1C1E":"#1a2f61"}}catch(e){}})()</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roberto's Day">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://sharma-kit.sharma-crew.workers.dev/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://sharma-kit.sharma-crew.workers.dev/assets/favicon-32.png">
+<link rel="stylesheet" href="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.css">
+  <link rel="stylesheet" href="macos.css">
+<script src="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.js" defer></script>
+<style>
+  :root{
+    --navy:#264387; --dnavy:#1a2f61; --gold:#F0A846;
+    --ink:#1d2433; --gray:#5b6478; --line:#dfe4ee; --bg:#f4f6fb;
+    --r:4px; --r2:6px;
+    --head:-apple-system,'SF Pro Display',Inter,'Segoe UI',sans-serif;
+    --body:-apple-system,'SF Pro Text',Inter,'Segoe UI',sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;}
+  a{color:var(--navy);}
+  b{font-weight:600;}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+  .muted{color:var(--gray);}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px;}
+  [hidden]{display:none !important;}
+
+  /* Header: white, real logo, 3px gold line */
+  header.top{background:#fff;border-bottom:3px solid var(--gold);}
+  header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-top:10px;padding-bottom:10px;}
+  header.top img{height:40px;width:auto;max-width:44vw;display:block;}
+  header.top .t{border-left:1px solid var(--line);padding-left:14px;min-width:0;}
+  header.top h1{font:700 24px/1 var(--head);color:var(--dnavy);text-transform:uppercase;letter-spacing:.03em;}
+  header.top .d{font-size:15px;line-height:1.25;color:var(--gray);margin-top:3px;}
+  @media (max-width:699px){ header.top img{height:32px;} header.top .t{padding-left:12px;} header.top h1{font-size:22px;} }
+  @media (min-width:700px){ header.top img{height:52px;} header.top h1{font-size:28px;} header.top .d{font-size:16px;} }
+
+  main{padding:16px 0 8px;}
+
+  /* Week picker */
+  .days-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:2px 6px;margin-bottom:14px;}
+  .days{display:flex;}
+  .days > *{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:15px;border-bottom:3px solid transparent;line-height:1.2;}
+  .days .n{font-family:var(--mono);font-size:16px;font-weight:500;}
+  .days a{color:var(--navy);}
+  .days a .dn{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .days .on{color:var(--dnavy);font-weight:600;border-bottom-color:var(--gold);}
+  .days .on .n{font-weight:600;}
+  .days .off{color:#9aa2b3;}
+
+  /* Day mover — at the very top (Sanjay 2026-11-22: "at the top — need access
+     to scroll the days so we can move between weeks"). Prev/next day buttons
+     flank the shown day; the week strip's end chevrons jump a whole week.
+     Every day is reachable — a day with nothing published renders honestly
+     as an empty day instead of blocking or erroring. */
+  .daynav{display:flex;align-items:stretch;gap:8px;margin-bottom:10px;}
+  .daynav a,.daynav .dn-cur{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--line);border-radius:var(--r2);background:#fff;color:var(--navy);text-decoration:none;font:600 16px/1.2 var(--body);}
+  .daynav a{flex:none;padding:0 16px;}
+  .daynav a:active{background:var(--dnavy);color:#fff;}
+  .daynav .dn-cur{flex:1;flex-direction:column;gap:1px;color:var(--dnavy);padding:6px 8px;text-align:center;cursor:default;}
+  .daynav .dn-cur .t{font:700 18px/1.15 var(--head);text-transform:uppercase;letter-spacing:.03em;}
+  .daynav .dn-cur .s{font-size:13px;color:var(--gray);font-weight:500;}
+  .days .wk{flex:0 0 42px;font-size:22px;color:var(--navy);text-decoration:none;}
+  .days a.off{color:#9aa2b3;}
+  .days a.off .dn{text-decoration-style:dashed;}
+
+  /* Masthead */
+  .mast{text-align:center;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--dnavy);border-radius:var(--r2) var(--r2) 0 0;padding:14px 16px 12px;}
+  .mast .paper{font:700 14px/1 var(--head);letter-spacing:.18em;color:var(--gray);text-transform:uppercase;}
+  .mast .title{font:700 48px/.95 var(--head);margin:8px 0 6px;letter-spacing:.02em;color:var(--dnavy);text-transform:uppercase;}
+  .mast .rule{height:2px;background:var(--gold);margin:8px 0;}
+  .mast .dateline{font:500 13px/1.5 var(--mono);color:var(--gray);display:flex;flex-direction:column;align-items:center;gap:1px;text-transform:uppercase;letter-spacing:.02em;}
+  .mast .dateline .ed{color:var(--dnavy);font-weight:600;}
+  @media (min-width:900px){ .mast .title{font-size:64px;} .mast .dateline{font-size:14px;} }
+
+  /* Lead story = first stop */
+  .lead{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r2) var(--r2);padding:16px;}
+  .kicker{font:700 13px/1 var(--head);color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px;}
+  .lead h2{font:700 32px/1.05 var(--head);color:var(--dnavy);margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere;}
+  .lead .deck{font-size:18px;line-height:1.45;color:var(--ink);margin:0 0 4px;}
+  .lead .who{font-size:16px;color:var(--ink);margin-top:4px;}
+  @media (min-width:900px){ .lead{padding:20px 24px;} .lead h2{font-size:40px;} .lead .deck{font-size:19px;max-width:860px;} }
+
+  .fact{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;}
+  .fact .k{font:600 14px/1.5 var(--mono);color:var(--dnavy);white-space:nowrap;}
+  .fact .k small{display:block;font-size:13px;font-weight:500;color:var(--gray);}
+  .fact > div:last-child{min-width:0;}
+  .lead .fact{margin-top:14px;}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 18px;border:1px solid var(--navy);border-radius:var(--r2);background:#fff;color:var(--navy);font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;}
+  .btn.solid{background:var(--navy);color:#fff;}
+  .btn:active{background:var(--dnavy);border-color:var(--dnavy);color:#fff;}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .navrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;}
+  .lnk{font-size:16px;font-weight:600;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--gold);padding:12px 0 2px;}
+  .tel{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1px solid var(--gold);white-space:nowrap;}
+
+  /* Flags and tags */
+  .flag{display:inline-block;margin-top:6px;padding:4px 10px;border:1px solid var(--gold);border-left:6px solid var(--gold);border-radius:var(--r);background:#fff;color:var(--dnavy);font-weight:600;font-size:15px;}
+  .crew{display:inline-flex;align-items:center;min-height:32px;font-size:15px;color:var(--gray);border:1px solid var(--line);border-radius:var(--r);padding:2px 8px;background:var(--bg);}
+
+  /* The three columns */
+  .brief-grid{display:grid;gap:0;}
+  .col{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:12px 14px 6px;margin-top:14px;min-width:0;}
+  .col > h3{font:700 20px/1.1 var(--head);color:var(--dnavy);text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px;border-bottom:2px solid var(--gold);margin:4px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+  .col > h3 small{font:500 15px var(--body);color:var(--gray);text-transform:none;letter-spacing:0;}
+  .col > h3.sub2{margin-top:22px;}
+  @media (min-width:900px){
+    .brief-grid{grid-template-columns:1.3fr .95fr .95fr;gap:24px;margin-top:16px;padding-top:4px;}
+    .col{background:none;border:0;border-radius:0;padding:0;margin-top:0;}
+    .col + .col{border-left:1px solid var(--line);padding-left:24px;}
+    .col > h3{font-size:19px;}
+  }
+
+  /* The run */
+  .stop .nm{display:flex;align-items:flex-start;gap:10px;}
+  .stop .nm b{font:700 19px/1.2 var(--head);color:var(--ink);flex:1;min-width:0;}
+  .stop .addr{color:var(--gray);}
+  .stop .job{color:var(--navy);font-weight:600;}
+  .stop .sf{font-family:var(--mono);font-size:14px;margin-top:4px;}
+  .stop.next{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px;margin-left:-8px;}
+  .stop.done .nm b{text-decoration:line-through;color:var(--gray);}
+  .stop.done > div:last-child > *:not(.nm){opacity:.6;}
+  .nexttag{display:inline-block;font:600 13px/1 var(--mono);color:var(--dnavy);background:var(--gold);border-radius:3px;padding:3px 5px;margin-top:4px;letter-spacing:.04em;}
+  .drive{font-family:var(--mono);font-size:15px;}
+  .drive.unk{color:var(--gray);font-style:italic;}
+  .taskicon{width:36px;height:36px;border-radius:var(--r);flex:none;display:block;}
+  .taskbanner{display:none;width:100%;height:auto;border-radius:var(--r);margin:4px 0 8px;border:1px solid var(--line);}
+  .stop.next .taskbanner{display:block;}
+  .brand{display:flex;align-items:center;gap:10px;margin-top:8px;}
+  .brand img{height:28px;max-width:150px;object-fit:contain;display:block;}
+  .bbadge{font:700 14px/1 var(--head);letter-spacing:.08em;color:var(--dnavy);border:1px solid var(--navy);border-radius:var(--r);padding:4px 8px;}
+  .mlabel{font:700 14px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--line);}
+
+  /* Checklists */
+  .list{list-style:none;}
+  .list li{border-bottom:1px solid var(--line);}
+  .list li:last-child{border-bottom:none;}
+  .ck{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:11px 0;cursor:pointer;}
+  .chk{appearance:none;-webkit-appearance:none;flex:none;width:26px;height:26px;background:#fff;border:2px solid var(--navy);border-radius:var(--r);cursor:pointer;position:relative;}
+  .chk:checked{background:var(--gold);border-color:var(--gold);}
+  .chk:checked::after{content:"";position:absolute;left:7.5px;top:3px;width:6px;height:12px;border:solid var(--dnavy);border-width:0 3px 3px 0;transform:rotate(42deg);}
+  .chk:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .ck .txt{flex:1;min-width:0;padding-top:2px;}
+  .off .txt,.off .more{color:var(--gray);text-decoration:line-through;}
+  .ck .cnt{font-family:var(--mono);font-size:14px;color:var(--gray);flex:none;padding-top:3px;}
+  .stopck{min-height:0;padding:0;margin-top:-2px;flex:none;}
+  .matph{width:36px;height:36px;object-fit:cover;border-radius:3px;flex:none;border:1px solid var(--line);background:#fff;margin-top:-5px;}
+  .mats .ck{min-height:44px;padding:9px 0;font-size:15px;}
+
+  /* Desk tasks with a "+" for the long ones */
+  .task{display:flex;align-items:flex-start;gap:4px;}
+  .task .ck{flex:1;min-width:0;}
+  .task .txt b{font-weight:600;}
+  .task-li .more{display:none;font-size:15px;color:var(--gray);padding:0 0 12px 38px;}
+  .task-li.open .more{display:block;}
+  .plus{flex:none;width:44px;min-height:48px;border:0;background:none;color:var(--gray);font:500 20px/1 var(--mono);cursor:pointer;}
+  .plus:focus-visible{outline:3px solid var(--gold);}
+
+  /* Inspections */
+  .insp{padding:12px 0;border-bottom:1px solid var(--line);}
+  .insp:last-child{border-bottom:0;}
+  .itime{font:600 16px var(--mono);color:var(--dnavy);}
+  .insp .ty{font-weight:600;}
+  .insp .navrow{margin-top:8px;gap:8px;}
+  .insp .btn{padding:0 14px;}
+  .tmeta{font:500 14px/1.5 var(--mono);color:var(--dnavy);margin-top:2px;}
+
+  /* Utility bar and footer */
+  .util{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);}
+  .util .acts{display:flex;gap:8px;flex-wrap:wrap;}
+  @media (min-width:700px){ .util{flex-direction:row;align-items:center;justify-content:space-between;} }
+  footer{padding:10px 0 16px;font-size:15px;color:var(--gray);}
+  .powered360{display:flex;align-items:center;gap:8px;}
+  .powered360 img{height:20px;width:auto;background:#264387;padding:4px 8px;border-radius:6px;display:block;}
+  footer .wrap{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;}
+  .err{background:#fff;border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--r);padding:16px;font-size:16px;color:var(--ink);}
+
+  /* Print — the paper edition (Letter) */
+  @page{size:Letter;margin:.45in;}
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;font-size:9.5pt;line-height:1.35;}
+    .wrap{max-width:none;padding:0;}
+    main{padding:6pt 0 0;}
+    header.top{border-bottom-width:2pt;}
+    header.top .wrap{min-height:0;padding:0 0 6pt;}
+    header.top img{height:34pt;}
+    header.top h1{font-size:18pt;}
+    .days-wrap,.daynav,.wm360,#splash360,.util .acts,.navrow .btn,.plus,#sl-lockbtn{display:none !important;}
+    .navrow:not(:has(.lnk,.crew)){display:none;}
+    .mast{border:0;border-bottom:2pt solid var(--dnavy);border-radius:0;padding:4pt 0 6pt;}
+    .mast .title{font-size:34pt;margin:4pt 0;}
+    .mast .rule{margin:4pt 0;}
+    .mast .dateline{font-size:8.5pt;}
+    .lead{border:0;border-radius:0;padding:8pt 0 4pt;}
+    .lead h2{font-size:22pt;}
+    .lead .deck{font-size:11pt;}
+    .fact{grid-template-columns:62pt 1fr;padding:5pt 0;font-size:9.5pt;}
+    .fact .k{font-size:8.5pt;}
+    .brief-grid{grid-template-columns:1.3fr 1fr 1fr;gap:14pt;margin-top:6pt;border-top:1pt solid var(--line);padding-top:6pt;}
+    .col{background:none;border:0;border-radius:0;padding:0;margin:0;}
+    .col + .col{border-left:1pt solid var(--line);padding-left:12pt;}
+    .col > h3{font-size:12pt;}
+    .stop .nm b{font-size:11pt;}
+    .fact,.insp,.task-li,.mats li{break-inside:avoid;}
+    .ck{min-height:0;padding:4pt 0;gap:6pt;}
+    .mats .ck{min-height:0;padding:3pt 0;font-size:9pt;}
+    .chk{width:11pt;height:11pt;border-width:1pt;}
+    .chk:checked{background:#fff;border-color:var(--navy);}
+    .chk:checked::after{content:none;}
+    .matph,.taskicon,.taskbanner{display:none !important;}
+    .task-li .more{display:block !important;padding:0 0 4pt 17pt;font-size:8.5pt;}
+    .off .txt,.off .more,.stop.done .nm b{color:var(--ink);text-decoration:none;}
+    .stop.done > div:last-child > *{opacity:1 !important;}
+    .stop.next{box-shadow:none;padding-left:0;margin-left:0;}
+    .nexttag{display:none;}
+    .lnk{padding:0;font-size:8.5pt;}
+    .lnk::after{content:" — " attr(href);font-weight:400;font-size:7.5pt;color:var(--gray);}
+    .itime{font-size:10pt;}
+    .drive,.tmeta,.sf{font-size:8.5pt;}
+    .mlabel{font-size:8pt;margin-top:4pt;}
+    .flag{font-size:8.5pt;padding:1pt 5pt;}
+    .crew{min-height:0;font-size:8pt;padding:0 4pt;}
+    .util{margin-top:8pt;padding-top:6pt;font-size:8.5pt;}
+    footer{padding:4pt 0 0;font-size:8pt;}
+  }
+
+  /* --- Sharma kit v1.2 rollout overrides (Batch A) --- */
+  header.top{background:#264387 !important;border-bottom:3px solid #F0A846;}
+  header.top h1{color:#fff !important;}
+  header.top .d{color:#cdd8ef !important;}
+
+  /* SHARMA360 brand header (Sanjay 2026-11-23: "Sharma360 logo not on the app
+     top"): the real SHARMA360 lockup is the header now. Its wordmark is navy,
+     so the band is white — full-bleed, not a box — with the gold rule kept as
+     the header's bottom border. */
+  header.top{background:#fff !important;}
+  header.top h1{color:var(--dnavy) !important;}
+  header.top .d{color:var(--gray) !important;}
+  header.top img.brand360{height:46px;width:auto;max-width:52vw;display:block;background:#264387;padding:6px 10px;border-radius:8px;}
+  @media (max-width:699px){ header.top img.brand360{height:36px;} }
+
+  /* SHARMA360 watermark (Sanjay 2026-11-23 — fleet-wide standing rule: every
+     app gets a small SHARMA360 watermark on its first page). Ghost treatment:
+     the lockup in monochrome, faint, fixed in the corner of the first screen;
+     never interactive, never over the lock screen (z-index under it). */
+  .wm360{position:fixed;right:12px;bottom:12px;width:104px;height:auto;background:#264387;padding:7px 9px;border-radius:9px;pointer-events:none;z-index:1;}
+
+  /* SHARMA360 startup splash (Sanjay 2026-11-23: "Make the sharma360 logo
+     front page last like 5 seconds on the webapp when u start it") — the real
+     lockup front and center on white for ~5s at app start, then the app comes
+     up. Once per app session (day flips inside the app don't replay it); a tap
+     skips it; a pure-CSS kill at 5.6s guarantees it can never trap the app. */
+  #splash360{position:fixed;inset:0;z-index:2000;background:#264387;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .45s ease;animation:splashKill .5s ease 5.6s forwards;}
+  #splash360 img{width:min(74vw,430px);height:auto;display:block;animation:splashIn .6s ease both;}
+  #splash360.bye{opacity:0;pointer-events:none;}
+  @keyframes splashIn{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:scale(1);}}
+  @keyframes splashKill{to{opacity:0;visibility:hidden;}}
+</style>
+</head>
+<body>
+<div class="sk-offline"></div>
+<div id="splash360" role="presentation"><img src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC"></div>
+<script>(function(){try{if(sessionStorage.getItem('md-splash')){var s=document.getElementById('splash360');if(s)s.remove();}}catch(e){}})()</script>
+<img class="wm360" src="sharma360-logo.png" alt="" aria-hidden="true">
+<header class="top"><div class="wrap">
+  <img class="brand360" src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC" width="180" height="46">
+  <div class="t"><h1>Roberto's Day</h1><div class="d" id="hdrDate">&nbsp;</div></div>
+  <button class="sk-header__btn" id="gearBtn" aria-label="More" style="margin-left:auto"><svg class="sk-icon"><use href="#i-more"/></svg></button>
+</div></header>
+
+<main class="wrap">
+  <nav class="daynav" id="daynav" aria-label="Day" hidden></nav>
+  <nav class="days-wrap" id="weeknav" aria-label="Week" hidden><div class="days" id="days"></div></nav>
+  <div id="app"><div class="err" id="loading">Loading the day…</div></div>
+  <div class="util" id="util" hidden>
+    <span class="mono muted" id="updated"></span>
+    <div class="acts">
+      <button class="btn" type="button" onclick="location.reload()">Refresh</button>
+      <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div>Sharma Electric & HVAC · <span class="mono" style="white-space:nowrap">EC13013924 · CAC1823596</span></div>
+  <div class="powered360">Powered by <img src="sharma360-logo.png" alt="SHARMA360"></div>
+</div></footer>
+
+<script src="lock.js"></script>
+<script>
+const mapsDir = (dest, origin) => {
+  let u = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(dest);
+  if (origin) u += '&origin=' + encodeURIComponent(origin);
+  return u;
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'\u0026amp;','<':'\u0026lt;','>':'\u0026gt;','"':'\u0026quot;'}[c]));
+/* Phone numbers become tap-to-call links (text is escaped first). */
+const PHONE = /(\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|\b1-\d{3}-\d{3}-\d{4}\b)/g;
+const telify = s => esc(s).replace(PHONE, m => '<a class="tel" href="tel:' + m.replace(/\D/g, '') + '">' + m + '</a>');
+const phoneOf = s => { const m = String(s || '').match(PHONE); return m ? m[0] : null; };
+const matHTML = m => {
+  const q = /\(([^)]*)\)\s*$/.exec(m);
+  if (q) return esc(m.slice(0, q.index)) + '<span class="cnt">(' + esc(q[1]) + ')</span>';
+  return esc(m);
+};
+const MATPH = {
+  'Siemens meter combos (3)': 'mat/siemens.jpg', 'Siemens meter main combo': 'mat/siemens.jpg',
+  'Grounding bridges (3)': 'mat/bridge.jpg', 'Intersystem grounding bridge': 'mat/bridge.jpg',
+  'Bell boxes': 'mat/bellbox.jpg', '½-in PVC (2 sticks)': 'mat/pvc.jpg', '½-in PVC for the ground run': 'mat/pvc.jpg',
+  '½-in male adapters': 'mat/adapter.jpg', 'Male adapters, locknuts & bushings': 'mat/locknut.jpg',
+  '¾-in PVC': 'mat/pvc.jpg', '¾-in 90s': 'mat/elbow.jpg', '¾-in plastic Romex connectors': 'mat/romex.jpg',
+  'THHN or stripped Romex — 12 AWG copper': 'mat/wire-cu.jpg', 'THHN or stripped Romex — 10 AWG CCA': 'mat/wire-cca.jpg',
+  'PVC cement': 'mat/cement.jpg', 'Pull string': 'mat/pullstring.jpg', 'Stub-up cap / protection': 'mat/cap.jpg',
+  'Mineralac straps (2 min)': 'mat/mineralac.jpg', 'Mineralac straps': 'mat/mineralac.jpg', 'GFCI outlet + breaker': 'mat/gfci.jpg',
+  'Fan boxes × 4': 'mat/fan-fixture-support-box-cm-fslpb.webp', 'Round nail-on light boxes × 15': 'mat/round-ceiling-box-psbr20.webp',
+  'Foam cans × 8 (for 2 houses)': 'mat/expanding-foam-f4p.webp', '#4 copper for ground — back-to-back × 2': 'mat/4-bare-solid-cu-gec.webp',
+  '2-in bushings × 6': 'mat/2in-insulated-bushing-topaz-336tz.webp', '#4 bare copper GEC': 'mat/4-bare-solid-cu-gec.webp',
+  'Extra-duty while-in-use (bubble) cover': 'mat/bubble.jpg', 'Straps': 'mat/strap.jpg'
+};
+const matImg = m => MATPH[m] ? '<img class="matph" src="' + MATPH[m] + '" alt="">' : '';
+const brandFor = s => {
+  const who = s.who || '', addr = s.address || '', title = s.title || '';
+  if (/city electric/i.test(title + ' ' + addr)) return { logo: 'logos/ces.png', alt: 'City Electric Supply' };
+  if (/EXJ Root/i.test(who)) {
+    const house = ['14065', '16321', '17385', '212', '601'].find(n => addr.includes(n));
+    return { logo: 'logos/exj.png', alt: 'EXJ Root', link: 'https://sharmaelechvac.github.io/exj-root-tracker/' + (house ? house + '/' : '') };
+  }
+  if (/Z Brothers/i.test(who)) {
+    const house = ['3131', '3262', '3274', '3286'].find(n => addr.includes(n));
+    return { logo: 'logos/zbros.png', alt: 'Z Brothers Construction', link: 'https://sharmaelechvac.github.io/sharmatrack-crew/' + (house ? house + '/' : '') };
+  }
+  if (/BR Ross/i.test(who)) return { badge: 'BR ROSS' };
+  return null;
+};
+const timeHTML = t => { const m = /^(.*?)\s*(AM|PM)$/i.exec(t || ''); return m ? esc(m[1]) + '<span style="font-size:13px"> ' + m[2].toUpperCase() + '</span>' : esc(t || ''); };
+/* A stop needs a purpose/contact when it has no "who" and no real note (a bare "After ..." is just sequencing). */
+const needsPurpose = s => !s.purpose && !s.who && (!s.note || /^\s*after\b/i.test(s.note));
+
+const DAYPARAM = new URLSearchParams(location.search).get('day');
+window.SharmaLock.load('day.enc.json', { appName: 'Roberto's Day', logo: 'sharma360-logo.png', blurb: 'Enter the office code to see your day.' }).then(bundle => {
+  /* Day resolution (2026-11-22): the live day, a saved day from the bundle,
+     or — for any other date — an honestly empty day, so the day mover at the
+     top can flip across weeks without ever hitting a wall or an error. */
+  const liveDate = (bundle.index || {}).liveDate || ((bundle.live || {}).data || {}).date;
+  let mode = 'live', raw = bundle.live;
+  if (DAYPARAM && DAYPARAM !== liveDate) {
+    if (bundle.days && bundle.days[DAYPARAM]) { mode = 'saved'; raw = bundle.days[DAYPARAM]; }
+    else {
+      mode = 'empty';
+      const dt0 = new Date(DAYPARAM + 'T12:00:00');
+      raw = { data: { date: DAYPARAM, dayLabel: isNaN(dt0) ? DAYPARAM : dt0.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), start: '', stops: [], inspections: [], updatedAt: '' }, tasks: null };
+    }
+  }
+  const d = raw.data || raw;
+  const tasksObj = raw.tasks || null;
+  render(d, tasksObj, bundle.index, mode);
+}).catch(err => {
+  document.getElementById('app').innerHTML = '<div class="err">Could not load the day. ' + esc(err && err.message ? err.message : '') + ' Check your connection and refresh.</div>';
+});
+
+/* Helpers for the brief */
+const splitTitle = s => {
+  const t = s.title || '', street = (s.address || '').split(',')[0].trim();
+  const name = t.includes(' — ') ? t.split(' — ')[0] : (t || street);
+  const job = t.includes(' — ') ? t.split(' — ').slice(1).join(' — ') : '';
+  return { name, job, street };
+};
+const sentence = x => { x = String(x || '').trim(); if (!x) return ''; x = x.charAt(0).toUpperCase() + x.slice(1); return /[.!?]$/.test(x) ? x : x + '.'; };
+const realNote = n => n && !/^\s*after\b/i.test(n);
+const streetOf = a => String(a || '').split(',')[0].trim();
+const cityOf = a => { const p = String(a || '').split(',').map(x => x.trim()).filter(Boolean); return p.length > 1 ? p[1] : ''; };
+const callLabel = c => {
+  const s = String(c || '').replace(PHONE, '').replace(/[·,\-–—\s]+$/,'').trim();
+  if (!s) return 'Call';
+  return 'Call ' + s.replace(/\bBuilding\s+/i, '');
+};
+
+function render(d, tasksObj, idx, mode) {
+  const isLive = mode === 'live';
+  const isEmpty = mode === 'empty';
+  const liveDate = idx ? idx.liveDate : null;
+  const isoOf = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+  const shiftISO = (iso, n) => { const x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() + n); return isoOf(x); };
+  const hrefFor = iso => iso === liveDate ? './' : '?day=' + iso;
+  const stops = d.stops || [];
+  const insps = d.inspections || [];
+  /* Sanjay's own stops vs crew work — crew shows separately (Sanjay, 2026-11-25) */
+  const isOwn = s => /roberto/i.test(s.who || '');
+  const ownIdx = stops.map((s, i) => i).filter(i => isOwn(stops[i]));
+  const crewIdx = stops.map((s, i) => i).filter(i => !isOwn(stops[i]));
+  const o0 = ownIdx.length ? ownIdx[0] : 0;
+  const o1 = ownIdx.length ? (ownIdx.length > 1 ? ownIdx[1] : -1) : (stops.length > 1 ? 1 : -1);
+  const runLen = ownIdx.length ? ownIdx.length : stops.length;
+  const totalDrive = stops.reduce((a, s) => a + (s.driveFromPrev || 0), 0);
+  const unknownLegs = stops.filter((s, i) => s.driveFromPrev == null && (i > 0 || d.start)).length;
+  const lsGet = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const doneSet = new Set(lsGet('myday-' + d.date + '-done', []));
+  const checkSet = new Set(lsGet('myday-' + d.date + '-check', []));
+  const doneCount = () => stops.filter((_, i) => doneSet.has(i)).length;
+  const nextIdx = () => { const o = ownIdx.find(i => !doneSet.has(i)); return o !== undefined ? o : stops.findIndex((_, i) => !doneSet.has(i)); };
+
+  /* Office tasks: hide any task that repeats an inspection (same permit #) — it lives in Inspections. */
+  const permits = insps.map(x => String(x.permit || '').replace(/^#/, '')).filter(Boolean);
+  const tasks = (tasksObj && tasksObj.date === d.date && tasksObj.tasks ? tasksObj.tasks : [])
+    .filter(x => !permits.some(p => String(x.text || '').includes(p)));
+  const openTasks = () => tasks.filter(x => !checkSet.has('task|' + x.text)).length;
+
+  const dt = new Date((d.date || '') + 'T12:00:00');
+  const longDate = isNaN(dt) ? (d.dayLabel || d.date || '') : dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  document.getElementById('hdrDate').textContent = (isLive ? '' : isEmpty ? 'Not published yet · ' : 'Saved day · ') + (d.dayLabel || longDate);
+
+  if (d.updatedAt) {
+    const t = new Date(String(d.updatedAt).replace(' ', 'T'));
+    const s = isNaN(t) ? String(d.updatedAt) : t.toLocaleString('en-US', {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+    document.getElementById('updated').textContent = 'Updated ' + s + ' ET';
+  }
+  document.getElementById('util').hidden = false;
+
+  /* Day mover — at the very top: prev/next day around the shown day's label.
+     Always shown; every date is reachable (unpublished days render empty). */
+  {
+    const lbl = isNaN(dt) ? (d.dayLabel || d.date || '') : dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    const tag = isLive ? 'Live day' : isEmpty ? 'No published day yet' : 'Saved day';
+    document.getElementById('daynav').innerHTML =
+      '<a href="' + hrefFor(shiftISO(d.date, -1)) + '" aria-label="Previous day">‹ Day</a>' +
+      '<div class="dn-cur"><span class="t">' + esc(lbl) + '</span><span class="s">' + tag + '</span></div>' +
+      '<a href="' + hrefFor(shiftISO(d.date, 1)) + '" aria-label="Next day">Day ›</a>';
+    document.getElementById('daynav').hidden = false;
+  }
+
+  /* Week strip — Mon–Sun of the shown day, chevrons at the ends jump a whole
+     week. Every cell is a link now: days with data read solid, days without
+     read muted (they open as an honest empty day, never a dead end). */
+  if (idx && idx.days) {
+    const dataDays = new Set(idx.days.map(x => x.date));
+    if (liveDate) dataDays.add(liveDate);
+    const cur = new Date(d.date + 'T00:00:00');
+    const monday = new Date(cur); monday.setDate(cur.getDate() - ((cur.getDay() + 6) % 7));
+    const names = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    let nh = '<a class="wk" href="' + hrefFor(shiftISO(d.date, -7)) + '" aria-label="Previous week">‹</a>';
+    for (let k = 0; k < 7; k++) {
+      const x = new Date(monday); x.setDate(monday.getDate() + k);
+      const iso = isoOf(x);
+      const inner = '<span class="dn">' + names[k] + '</span><span class="n">' + x.getDate() + '</span>';
+      if (iso === d.date) nh += '<span class="on" aria-current="date">' + inner + '</span>';
+      else nh += '<a ' + (dataDays.has(iso) ? '' : 'class="off" ') + 'href="' + hrefFor(iso) + '">' + inner + '</a>';
+    }
+    nh += '<a class="wk" href="' + hrefFor(shiftISO(d.date, 7)) + '" aria-label="Next week">›</a>';
+    document.getElementById('days').innerHTML = nh;
+    document.getElementById('weeknav').hidden = false;
+  }
+
+  /* Masthead */
+  const city = cityOf(d.start);
+  let h = '<header class="mast"><div class="paper">Sharma Electric & HVAC</div><div class="title">The Day</div><div class="rule"></div>' +
+          '<div class="dateline"><span>' + (city ? esc(city) + ' · ' : '') + esc(longDate) + '</span>' +
+          '<span id="counts"></span>' +
+          '<span id="drivect"></span>' +
+          '<span class="ed" id="edition"></span></div></header>';
+
+  /* Lead story — the first stop of the loaded day */
+  h += '<article class="lead">';
+  if (stops.length) {
+    const s0 = stops[o0], t0 = splitTitle(s0);
+    const head = t0.name + (t0.street && !t0.name.toLowerCase().includes(t0.street.toLowerCase()) && !t0.street.toLowerCase().includes(t0.name.toLowerCase()) ? ' at ' + t0.street : '');
+    let deck = '';
+    if (s0.start) deck += s0.start + (s0.end ? ' to ' + s0.end : '') + '. ';
+    if (t0.job) deck += sentence(t0.job + (s0.who ? ' for ' + s0.who : '')) + ' ';
+    if (s0.purpose) deck += sentence(s0.purpose) + ' ';
+    if (realNote(s0.note)) deck += sentence(s0.note) + ' ';
+    if (d.start && s0.driveFromPrev) deck += s0.driveFromPrev + '-minute drive from home, ' + streetOf(d.start) + '.';
+    else if (d.start) deck += 'Drive time from home not set.';
+    h += '<div class="kicker">First stop</div><h2>' + esc(head) + '</h2><p class="deck">' + telify(deck.trim()) + '</p>';
+    if (s0.who && !t0.job) h += '<div class="who"><b>' + esc(s0.who) + '</b></div>';
+    if (needsPurpose(s0)) h += '<div class="flag">Purpose / contact not set</div>';
+    h += '<div class="navrow"><a class="btn solid" data-nav="' + o0 + '" href="' + mapsDir(s0.address, d.start) + '">Navigate</a></div>';
+    if (o1 >= 0) {
+      const s1 = stops[o1], t1 = splitTitle(s1);
+      h += '<div class="fact"><div class="k">Then</div><div><b>' + esc(t1.name) + '</b>' + (t1.job ? ' — ' + esc(t1.job) : '') +
+           '<div class="tmeta">' + esc(s1.start || '') + (s1.end ? '–' + esc(s1.end) : '') +
+           (s1.driveFromPrev ? ' · ' + s1.driveFromPrev + ' min drive' : '') + '</div>' +
+           '<div class="muted">' + esc(s1.address || '') + '</div>' +
+           (needsPurpose(s1) ? '<div><span class="flag">Purpose / contact not set</span></div>' : '') +
+           '<div class="navrow"><a class="btn" data-nav="' + o1 + '" href="' + mapsDir(s1.address) + '">Navigate</a></div>' +
+           (runLen > 2 ? '<div class="muted" style="margin-top:8px">+ ' + (runLen - 2) + ' more on the run below</div>' : '') +
+           '</div></div>';
+    }
+  } else {
+    h += '<div class="kicker">The route</div><h2>' + (isEmpty ? 'Nothing published for this day yet' : 'No stops today') + '</h2>' +
+         (isEmpty ? '<p class="deck">This day has not been built. Flip to another day with the mover at the top.</p>' : (insps.length || tasks.length ? '<p class="deck">See inspections and the desk below.</p>' : ''));
+  }
+  h += '</article>';
+
+  /* Column 1 — The run */
+  let run = '<section class="col"><h3>The run<small class="mono">' + totalDrive + ' min driving' + (unknownLegs ? ' +' + unknownLegs + ' leg?' : '') + '</small></h3>';
+  if (d.start) run += '<div class="fact"><div class="k">Start</div><div>' + esc(d.start) + '</div></div>';
+  const stopCard = (s, i, groupFirst) => {
+    const t = splitTitle(s);
+    if (!groupFirst || (i === o0 && d.start)) {
+      run += '<div class="fact"><div class="k">Drive</div><div class="drive' + (s.driveFromPrev ? '' : ' unk') + '">' +
+             (s.driveFromPrev ? s.driveFromPrev + ' min to ' + esc(t.name) : 'drive time not set') + '</div></div>';
+    }
+    const icon = /TUG/i.test(s.title) ? 'icons/tug.png' : /underground/i.test(s.title) ? 'icons/underground.png' : /walk/i.test(s.title) ? 'icons/walk.png' : null;
+    const banner = icon ? icon.replace('.png', '-banner.png') : null;
+    run += '<div class="fact stop" id="stop-' + i + '"><div class="k">' + esc(s.start || '') + (s.end ? '<small>to ' + esc(s.end) + '</small>' : '') + '<span class="nexttag" hidden>NEXT</span></div><div>';
+    if (banner) run += '<img class="taskbanner" src="' + banner + '" alt="">';
+    run += '<div class="nm"><label class="ck stopck" title="Mark done"><input type="checkbox" class="chk" data-done="' + i + '"' + (doneSet.has(i) ? ' checked' : '') + ' aria-label="Done"></label>' +
+           (icon ? '<img class="taskicon" src="' + icon + '" alt="">' : '') + '<b>' + esc(t.name) + '</b></div>';
+    if (t.job) run += '<div class="job">' + esc(t.job) + '</div>';
+    run += '<div class="addr">' + esc(s.address || '') + '</div>';
+    if (s.who) run += '<div><b>' + esc(s.who) + '</b></div>';
+    if (s.purpose) run += '<div>' + telify(s.purpose) + '</div>';
+    if (s.note) run += '<div>' + telify(s.note) + '</div>';
+    if (needsPurpose(s)) run += '<span class="flag">Purpose / contact not set</span>';
+    if (s.address && s.who && (s.livingSf != null || s.underRoofSf != null || s.livingSF != null || s.underRoofSF != null)) {
+      const v = x => (x === null || x === undefined || x === '') ? 'not on file' : (typeof x === 'number' ? x.toLocaleString('en-US') : esc(String(x)));
+      run += '<div class="sf">Living ' + v(s.livingSf ?? s.livingSF) + ' sf · Under roof ' + v(s.underRoofSf ?? s.underRoofSF) + ' sf</div>';
+    }
+    const b = brandFor(s);
+    const jobUrl = s.trackUrl || (b && b.link);
+    run += '<div class="navrow"><a class="btn" data-nav="' + i + '" href="' + mapsDir(s.address, i === o0 ? d.start : undefined) + '">Navigate</a>' +
+           (jobUrl ? '<a class="lnk" href="' + esc(jobUrl) + '">SHARMATRACK job page</a>' : '') +
+           (s.drawingsUrl ? '<a class="lnk" href="' + esc(s.drawingsUrl) + '">Drawings</a>' : '') + '</div>';
+    if (b) run += '<div class="brand">' + (b.logo ? '<img src="' + b.logo + '" alt="' + esc(b.alt) + '">' : '<span class="bbadge">' + esc(b.badge) + '</span>') + '</div>';
+    const mats = s.materials || [];
+    if (mats.length) {
+      run += '<div class="mats"><div class="mlabel">Materials</div><ul class="list">';
+      mats.forEach(m => {
+        const id = 's' + i + '|' + m;
+        run += '<li' + (checkSet.has(id) ? ' class="off"' : '') + '><label class="ck"><input type="checkbox" class="chk" data-check="' + esc(id) + '"' +
+               (checkSet.has(id) ? ' checked' : '') + '>' + matImg(m) + '<span class="txt">' + matHTML(m) + '</span></label></li>';
+      });
+      run += '</ul></div>';
+    }
+    run += '</div></div>';
+  };
+  ownIdx.forEach((i, k) => stopCard(stops[i], i, k === 0));
+  if (!ownIdx.length) stops.forEach((s, i) => stopCard(s, i, i === 0));
+  if (crewIdx.length && ownIdx.length) {
+    run += '<h3 class="sub2">Crew — company schedule<small>' + crewIdx.length + ' stop' + (crewIdx.length === 1 ? '' : 's') + '</small></h3>';
+    crewIdx.forEach((i, k) => stopCard(stops[i], i, k === 0));
+  }
+  if (!stops.length) run += '<div class="fact"><div class="k">—</div><div class="muted">No stops on the route.</div></div>';
+  run += '</section>';
+
+  /* Column 2 — Inspections, split by trade: Electrical and HVAC separately (Sanjay, 2026-11-17) */
+  const allCrew = insps.length && insps.every(x => /crew covers/i.test(x.note || ''));
+  let ins = '<section class="col"><h3>Inspections<small>' + (insps.length ? (allCrew ? 'crew covers' : insps.length + ' today') : '') + '</small></h3>';
+  const tradeOf = x => {
+    const t = String(x.trade || '').toLowerCase();
+    if (t.indexOf('hvac') === 0 || t.indexOf('mech') === 0) return 'hvac';
+    if (t.indexOf('elec') === 0) return 'elec';
+    const ty = String(x.type || '').toLowerCase();
+    return (ty.indexOf('hvac') === 0 || ty.indexOf('mechanical') === 0) ? 'hvac' : 'elec';
+  };
+  const inspCard = x => {
+    const ph = phoneOf(x.contact);
+    const crew = /crew covers/i.test(x.note || '');
+    const who = x.inspector ? x.inspector : '';
+    return '<div class="insp"><div class="itime">' + esc(x.time || '') + '</div>' +
+           '<div class="ty">' + esc(x.type || '') + '</div>' +
+           '<div>' + esc(x.address || '') + '</div>' +
+           '<div class="muted">' + (x.permit ? '<span class="mono">#' + esc(String(x.permit).replace(/^#/, '')) + '</span>' : '') +
+             (x.permit && who ? ' · ' : '') + esc(who ? 'Inspector ' + who : '') + '</div>' +
+           (x.contact ? '<div class="muted">' + telify(x.contact) + '</div>' : '') +
+           (x.note ? '<div class="muted" style="margin-top:4px">' + esc(x.note) + '</div>' : '') +
+           (crew ? '<div style="margin-top:8px"><span class="crew">Crew covers</span></div>' : '') +
+           '<div class="navrow">' +
+             (ph ? '<a class="btn" href="tel:' + ph.replace(/\D/g, '') + '">' + esc(x.contact && phoneOf(x.contact) && String(x.contact).replace(PHONE, '').trim() ? callLabel(x.contact) : (who ? 'Call ' + who : 'Call')) + '</a>' : '') +
+             (x.address ? '<a class="btn" href="' + mapsDir(x.address) + '">Navigate</a>' : '') + '</div></div>';
+  };
+  const elecIns = insps.filter(x => tradeOf(x) === 'elec');
+  const hvacIns = insps.filter(x => tradeOf(x) === 'hvac');
+  ins += '<h3 class="sub2">Electrical<small>' + (elecIns.length ? elecIns.length + ' today' : '') + '</small></h3>';
+  if (elecIns.length) elecIns.forEach(x => { ins += inspCard(x); });
+  else ins += '<div class="insp muted">No electrical inspections today.</div>';
+  ins += '<h3 class="sub2">HVAC<small>' + (hvacIns.length ? hvacIns.length + ' today' : '') + '</small></h3>';
+  if (hvacIns.length) hvacIns.forEach(x => { ins += inspCard(x); });
+  else ins += '<div class="insp muted">No HVAC inspections today.</div>';
+  ins += '</section>';
+
+  /* Column 3 — Desk (office tasks) + Load the truck */
+  let desk = '<section class="col"><h3>Desk<small id="taskSub"></small></h3><ul class="list">';
+  tasks.forEach((x, k) => {
+    const id = 'task|' + x.text;
+    const txt = String(x.text || '');
+    const cut = txt.indexOf(' — ');
+    const head = cut > 0 ? txt.slice(0, cut) : txt, more = cut > 0 ? txt.slice(cut + 3) : '';
+    desk += '<li class="task-li' + (checkSet.has(id) ? ' off' : '') + '"><div class="task"><label class="ck"><input type="checkbox" class="chk" data-check="' + esc(id) + '"' +
+            (checkSet.has(id) ? ' checked' : '') + '><span class="txt"><b>' + telify(head) + '</b></span></label>' +
+            (more ? '<button class="plus" type="button" aria-expanded="false" aria-controls="tm' + k + '" aria-label="More">+</button>' : '') + '</div>' +
+            (more ? '<div class="more" id="tm' + k + '">' + telify(more) + '</div>' : '') + '</li>';
+  });
+  if (!tasks.length) desk += '<li class="muted" style="padding:12px 0">No office tasks.</li>';
+  desk += '</ul>';
+  const loadMap = new Map();
+  stops.forEach(s => (s.materials || []).forEach(m => loadMap.set(m, (loadMap.get(m) || 0) + 1)));
+  const load = [...loadMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  if (load.length) {
+    desk += '<h3 class="sub2">Load the truck<small>' + load.length + ' items</small></h3><ul class="list mats">';
+    load.forEach(([nm, n]) => {
+      const id = 'load|' + nm;
+      desk += '<li' + (checkSet.has(id) ? ' class="off"' : '') + '><label class="ck"><input type="checkbox" class="chk" data-check="' + esc(id) + '"' +
+              (checkSet.has(id) ? ' checked' : '') + '>' + matImg(nm) + '<span class="txt">' + esc(nm) + '</span>' + (n > 1 ? '<span class="cnt">×' + n + '</span>' : '') + '</label></li>';
+    });
+    desk += '</ul>';
+  }
+  desk += '</section>';
+
+  const app = document.getElementById('app');
+  app.innerHTML = h + '<div class="brief-grid">' + run + ins + desk + '</div>';
+
+  const paintCounts = () => {
+    document.getElementById('counts').textContent =
+      stops.length + ' stop' + (stops.length === 1 ? '' : 's') + ' · ' + insps.length + ' insp. · ' + openTasks() + ' task' + (openTasks() === 1 ? '' : 's') + ' open';
+    document.getElementById('drivect').textContent =
+      totalDrive + ' min driving' + (unknownLegs ? ' (+' + unknownLegs + ' leg?)' : '');
+    const nx = nextIdx();
+    document.getElementById('edition').textContent = (isLive ? '' : isEmpty ? 'Not published · ' : 'Saved edition · ') +
+      (stops.length ? (nx >= 0 ? 'Stop ' + (nx + 1) + ' of ' + stops.length + ' next' : 'Day complete') : 'No stops');
+    const ts = document.getElementById('taskSub'); if (ts) ts.textContent = openTasks() + ' open';
+  };
+  const paintDay = () => {
+    const nx = nextIdx();
+    stops.forEach((_, i) => {
+      const el = document.getElementById('stop-' + i);
+      if (!el) return;
+      el.classList.toggle('done', doneSet.has(i));
+      el.classList.toggle('next', i === nx);
+      const tag = el.querySelector('.nexttag'); if (tag) tag.hidden = i !== nx;
+      const nav = el.querySelector('.navrow .btn');
+      if (nav) { nav.hidden = doneSet.has(i); nav.classList.toggle('solid', i === nx); }
+    });
+    paintCounts();
+  };
+  paintDay();
+
+  app.addEventListener('click', e => {
+    const p = e.target.closest('.plus');
+    if (!p) return;
+    const li = p.closest('li'); const open = li.classList.toggle('open');
+    p.textContent = open ? '−' : '+'; p.setAttribute('aria-expanded', open);
+  });
+  app.addEventListener('change', e => {
+    const cb = e.target;
+    if (cb.matches('input[data-check]')) {
+      /* Same material ticks together everywhere; tasks tick on their own text */
+      const key = cb.dataset.check.split('|').slice(1).join('|');
+      const kind = cb.dataset.check.split('|')[0];
+      app.querySelectorAll('input[data-check]').forEach(o => {
+        const ok = o.dataset.check.split('|')[0];
+        const same = o.dataset.check.split('|').slice(1).join('|') === key && ((kind === 'task') === (ok === 'task'));
+        if (same) {
+          o.checked = cb.checked;
+          const li = o.closest('li');
+          if (li) li.classList.toggle('off', cb.checked);
+          if (cb.checked) checkSet.add(o.dataset.check); else checkSet.delete(o.dataset.check);
+        }
+      });
+      lsSet('myday-' + d.date + '-check', [...checkSet]);
+      paintCounts();
+    }
+    if (cb.matches('input[data-done]')) {
+      const i = +cb.dataset.done;
+      if (cb.checked) doneSet.add(i); else doneSet.delete(i);
+      lsSet('myday-' + d.date + '-done', [...doneSet]);
+      paintDay();
+    }
+  });
+}
+</script>
+<section class="sk-sheet" id="more-sheet" aria-label="More">
+  <div class="sk-sheet__grab"></div>
+  <div class="sk-sheet__head"><button type="button" class="sk-btn sk-btn--text" data-sheet-close>Close</button><div class="sk-sheet__title">More</div><span></span></div>
+  <div class="sk-sheet__body">
+    <div class="<redacted>"><span>Display</span></div>
+    <div class="sk-list" id="appearance"></div>
+    <div class="sk-list" style="margin-top:14px">
+      <div class="sk-row"><div class="sk-row__body"><div class="sk-row__title">Roberto's Day</div><div class="sk-row__sub">Roberto's daily route card</div></div></div>
+      <div class="sk-row"><div class="sk-row__body"><div class="sk-row__title">Licenses</div><div class="sk-row__sub">EC13013924 · CAC1823596</div></div></div>
+    </div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  if (window.SK && SK.scheme) SK.scheme.mountToggle(document.getElementById("appearance"));
+  var g = document.getElementById("gearBtn");
+  if (g) g.addEventListener("click", function(){ if (window.SK && SK.openSheet) SK.openSheet("more-sheet"); });
+});
+</script>
+<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) { addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?kit=https://sharma-kit.sharma-crew.workers.dev", { scope: "/sharma-my-day/" }).catch(function(){}); }); }</script>
+<script>
+/* SHARMA360 splash: ~5 seconds at app start, tap to skip, once per session. */
+(function(){
+  var s = document.getElementById('splash360');
+  if (!s) return;
+  try { sessionStorage.setItem('md-splash', '1'); } catch (e) {}
+  var done = false;
+  function bye(){ if (done) return; done = true; s.classList.add('bye'); setTimeout(function(){ if (s.parentNode) s.remove(); }, 500); }
+  s.addEventListener('click', bye);
+  setTimeout(bye, 5000);
+})();
+</script>
+</body>
+</html>

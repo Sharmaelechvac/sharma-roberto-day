@@ -1,0 +1,30 @@
+{
+  "name": "Roberto's Day · Sharma Electric & HVAC",
+  "short_name": "Roberto's Day",
+  "description": "Roberto's daily route card for Sharma Electric & HVAC.",
+  "id": "/sharma-roberto-day/",
+  "start_url": "/sharma-roberto-day/?source=homescreen",
+  "scope": "/sharma-roberto-day/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F4F8",
+  "theme_color": "#264387",
+  "icons": [
+    {
+      "src": "https://sharma-kit.sharma-crew.workers.dev/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://sharma-kit.sharma-crew.workers.dev/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "https://sharma-kit.sharma-crew.workers.dev/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
