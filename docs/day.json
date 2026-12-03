@@ -39,10 +39,18 @@
      "livingSf": 2325,
      "underRoofSf": 3076,
      "driveFromPrev": 20
+    },
+    {
+     "title": "Back to 6117 Arbor Watch Loop",
+     "who": "Roberto",
+     "address": "6117 Arbor Watch Loop, Orlando, FL",
+     "note": "End of run",
+     "materials": [],
+     "driveFromPrev": 85
     }
    ],
    "inspections": [],
-   "updatedAt": "2026-12-03T09:39:43-05:00",
+   "updatedAt": "2026-12-03T10:01:55-05:00",
    "pins": [
     {
      "label": "CES Summerfield — pickup",
@@ -58,6 +66,11 @@
      "label": "16321 SW 26th Terrace Rd — drop-off to elec rough",
      "lat": 28.98555,
      "lng": -82.16949
+    },
+    {
+     "label": "6117 Arbor Watch Loop — end of run",
+     "lat": 28.48622,
+     "lng": -81.23367
     }
    ]
   },
@@ -192,10 +205,18 @@
       "livingSf": 2325,
       "underRoofSf": 3076,
       "driveFromPrev": 20
+     },
+     {
+      "title": "Back to 6117 Arbor Watch Loop",
+      "who": "Roberto",
+      "address": "6117 Arbor Watch Loop, Orlando, FL",
+      "note": "End of run",
+      "materials": [],
+      "driveFromPrev": 85
      }
     ],
     "inspections": [],
-    "updatedAt": "2026-12-03T09:39:43-05:00",
+    "updatedAt": "2026-12-03T10:01:55-05:00",
     "pins": [
      {
       "label": "CES Summerfield — pickup",
@@ -211,6 +232,11 @@
       "label": "16321 SW 26th Terrace Rd — drop-off to elec rough",
       "lat": 28.98555,
       "lng": -82.16949
+     },
+     {
+      "label": "6117 Arbor Watch Loop — end of run",
+      "lat": 28.48622,
+      "lng": -81.23367
      }
     ]
    },
