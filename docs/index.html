@@ -81,6 +81,7 @@
   /* Masthead */
   .mast{text-align:center;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--dnavy);border-radius:var(--r2) var(--r2) 0 0;padding:14px 16px 12px;}
   .mast .paper{font:700 14px/1 var(--head);letter-spacing:.18em;color:var(--gray);text-transform:uppercase;}
+  .mast .paperlogo{height:56px;width:auto;max-width:70vw;display:block;margin:0 auto;}
   .mast .title{font:700 48px/.95 var(--head);margin:8px 0 6px;letter-spacing:.02em;color:var(--dnavy);text-transform:uppercase;}
   .mast .rule{height:2px;background:var(--gold);margin:8px 0;}
   .mast .dateline{font:500 13px/1.5 var(--mono);color:var(--gray);display:flex;flex-direction:column;align-items:center;gap:1px;text-transform:uppercase;letter-spacing:.02em;}
@@ -214,6 +215,7 @@
     .days-wrap,.daynav,.wm360,#splash360,.util .acts,.navrow .btn,.plus,#sl-lockbtn{display:none !important;}
     .navrow:not(:has(.lnk,.crew)){display:none;}
     .mast{border:0;border-bottom:2pt solid var(--dnavy);border-radius:0;padding:4pt 0 6pt;}
+    .mast .paperlogo{height:30pt;}
     .mast .title{font-size:34pt;margin:4pt 0;}
     .mast .rule{margin:4pt 0;}
     .mast .dateline{font-size:8.5pt;}
@@ -482,7 +484,7 @@ function render(d, tasksObj, idx, mode) {
 
   /* Masthead */
   const city = cityOf(d.start);
-  let h = '<header class="mast"><div class="paper">Sharma Electric & HVAC</div><div class="title">The Day</div><div class="rule"></div>' +
+  let h = '<header class="mast"><img class="paperlogo" src="logo.png" alt="Sharma Electric & HVAC" width="693" height="329"><div class="title">The Day</div><div class="rule"></div>' +
           '<div class="dateline"><span>' + (city ? esc(city) + ' · ' : '') + esc(longDate) + '</span>' +
           '<span id="counts"></span>' +
           '<span id="drivect"></span>' +
