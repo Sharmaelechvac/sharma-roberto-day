@@ -363,7 +363,10 @@ const timeHTML = t => { const m = /^(.*?)\s*(AM|PM)$/i.exec(t || ''); return m ?
 const needsPurpose = s => !s.purpose && !s.who && (!s.note || /^\s*after\b/i.test(s.note));
 
 const DAYPARAM = new URLSearchParams(location.search).get('day');
-window.SharmaLock.load('day.enc.json', { appName: "Roberto's Day", logo: 'sharma360-logo.png', blurb: 'Enter the office code to see your day.' }).then(bundle => {
+/* No-code day load (Sanjay, 2026-12-03): the day is published as plain day.json
+   and the app opens directly — no code entry. Only the location tracker's
+   GitHub credential stays sealed (track.enc.json, see ensureTrackCfg below). */
+fetch('day.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw new Error('day.json returned ' + r.status); return r.json(); }).then(bundle => {
   /* Day resolution (2026-11-22): the live day, a saved day from the bundle,
      or — for any other date — an honestly empty day, so the day mover at the
      top can flip across weeks without ever hitting a wall or an error. */
@@ -642,7 +645,8 @@ function render(d, tasksObj, idx, mode) {
     '<div class="lastup">Last updated <span id="trkWhen">—</span></div>' +
     '<div id="trkMap"></div>' +
     '<div class="tstatus" id="trkStatus">Loading location…</div>' +
-    '<div class="sharebox"><button type="button" class="bigbtn" id="trkShareBtn">Start sharing my location</button>' +
+    '<div class="sharebox"><button type="button" class="bigbtn" id="trkUnlockBtn">Unlock tracker (office code)</button>' +
+    '<button type="button" class="bigbtn" id="trkShareBtn">Start sharing my location</button>' +
     '<div class="tstatus" id="trkShareStatus">Roberto: tap Start sharing at the beginning of the run. Keep the app open while sharing.</div></div></section>';
   app.innerHTML = h + '<div class="brief-grid">' + run + ins + desk + '</div>' + trk;
 
@@ -741,14 +745,34 @@ document.addEventListener("DOMContentLoaded", function(){
 <script>
 (function () {
   // GitHub-backed location tracker (2026-11-30): pings are written to a private
-  // GitHub repo (loc/<day>.json) through the Contents API; the config (repo + a
-  // repo-scoped token) rides inside the sealed day bundle (window.RB_TRACK).
+  // GitHub repo (loc/<day>.json) through the Contents API. The config (repo +
+  // token) stays SEALED in track.enc.json (window.RB_TRACK once unlocked) —
+  // the day itself has been code-free since 2026-12-03, so the credential is
+  // never published in the open. ensureTrackCfg asks the office code once per
+  // session, only when the tracker is actually used.
   var map = null, bootedEl = null, latestMk = null, trailLn = null, pinLayer = null;
   var watchId = null, lastSent = 0, lastPos = null, wakeLock = null;
   var pending = [], flushing = false, knownSha = null, knownPings = [];
 
   function $(id) { return document.getElementById(id); }
   function cfg() { return window.RB_TRACK || null; }
+  var trackP = null;
+  function ensureTrackCfg() {
+    if (cfg()) return Promise.resolve(cfg());
+    if (trackP) return trackP;
+    trackP = window.SharmaLock.load('track.enc.json', { appName: "Roberto's Day", logo: 'sharma360-logo.png', blurb: 'Enter the office code once to use the tracker. The day itself needs no code.' })
+      .then(function (o) {
+        var lb = document.getElementById('sl-lockbtn'); if (lb) lb.remove();
+        window.RB_TRACK = (o && o.trackCfg) || null;
+        trackP = null;
+        paintUnlock();
+        return cfg();
+      }).catch(function (e) { trackP = null; throw e; });
+    return trackP;
+  }
+  function paintUnlock() {
+    var u = $('trkUnlockBtn'); if (u) u.style.display = cfg() ? 'none' : '';
+  }
   function fmtT(ts) { return new Date(ts).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
   function nyDay(ts) { return new Date(ts).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }); }
   function ago(ts) {
@@ -813,7 +837,17 @@ document.addEventListener("DOMContentLoaded", function(){
   }
   function onErr(e) { setShareUI(false, 'Location is off for this site — allow location in the browser settings, then tap Start sharing again.'); stopShare(true); }
   function startShare() {
-    if (!cfg()) { setShareUI(false, 'Tracker is not configured yet.'); return; }
+    if (!cfg()) {
+      setShareUI(false, 'Unlocking the tracker — enter the office code…');
+      ensureTrackCfg().then(function (c) {
+        if (!c) { setShareUI(false, 'Tracker is not configured yet.'); return; }
+        beginShare();
+      }).catch(function () { setShareUI(false, 'Tracker still locked — tap Start sharing to try again.'); });
+      return;
+    }
+    beginShare();
+  }
+  function beginShare() {
     if (!navigator.geolocation) { setShareUI(false, 'This phone/browser does not support location sharing.'); return; }
     if (watchId !== null) return;
     try { localStorage.setItem('rbSharing', '1'); } catch (e) {}
@@ -857,7 +891,7 @@ document.addEventListener("DOMContentLoaded", function(){
     }
   }
   function refresh() {
-    if (!cfg()) { var st = $('trkStatus'); if (st) st.textContent = 'Tracker is not configured yet.'; return; }
+    if (!cfg()) { var st = $('trkStatus'); if (st) st.textContent = 'Tracker locked — tap "Unlock tracker" below to see the live location.'; return; }
     ghRead(nyDay(Date.now())).then(function (cur) {
       var byTs = {};
       knownPings.concat(cur.pings).forEach(function (p) { byTs[p.ts] = p; });
@@ -870,6 +904,16 @@ document.addEventListener("DOMContentLoaded", function(){
     bootedEl = el;
     var btn = $('trkShareBtn');
     if (btn) btn.addEventListener('click', function () { if (watchId !== null) { stopShare(false); } else { startShare(); } });
+    var ub = $('trkUnlockBtn');
+    if (ub) ub.addEventListener('click', function () {
+      ensureTrackCfg().then(function () {
+        refresh();
+        var wasSharing = false;
+        try { wasSharing = localStorage.getItem('rbSharing') === '1'; } catch (e) {}
+        if (wasSharing) startShare();
+      }).catch(function () {});
+    });
+    paintUnlock();
     if (window.L) {
       map = L.map('trkMap');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
@@ -881,7 +925,10 @@ document.addEventListener("DOMContentLoaded", function(){
     refresh();
     var sharing = false;
     try { sharing = localStorage.getItem('rbSharing') === '1'; } catch (e) {}
-    if (sharing) startShare();
+    /* Never prompt on open (the day is code-free now): resume only if the
+       tracker is already unlocked this session, else wait for an explicit tap. */
+    if (sharing && cfg()) startShare();
+    else if (sharing) setShareUI(false, 'Tap Start sharing to resume — it asks the office code once.');
   }
   setInterval(function () {
     var el = $('trkMap');

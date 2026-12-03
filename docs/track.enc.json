@@ -1,0 +1,10 @@
+{
+ "format": "sharma-enc-v1",
+ "kdf": "PBKDF2-SHA256",
+ "hash": "SHA-256",
+ "iterations": 600000,
+ "cipher": "AES-GCM-256",
+ "salt": "Ra+iVUmuPIlx2dfRi7ffQw==",
+ "iv": "q1MiHlNyxWCwSSYt",
+ "ciphertext": "NYRvsBf++seR1rOyHfPXIDoCeQ6PRQHgu65JqPrX+LmX2P6ngMUA6P65Aa+cQEoPx5pLS57Zbu11Z1+9swWxM9C06MjQpfvK7KONiXkDtYh/4rUHGLoBHu6uLESi7ucxTC0uB2XjGzZl6WViVbdZfJVrOsBRG9oeC+8Nio4V"
+}

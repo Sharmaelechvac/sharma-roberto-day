@@ -1,0 +1,223 @@
+{
+ "bundle": "sharma-my-day-v1",
+ "live": {
+  "data": {
+   "date": "2026-12-03",
+   "dayLabel": "Thursday, December 3",
+   "start": "16121 S US Highway 441, Summerfield, FL 34491",
+   "stops": [
+    {
+     "title": "City Electric Supply — Summerfield (Buy)",
+     "who": "Roberto",
+     "address": "16121 S US Highway 441, Summerfield, FL 34491",
+     "note": "Start point · Buy the list below at this stop · Branch opens 7:00 AM · (352) 403-0390",
+     "materials": [
+      "4 × ¾-in plastic bushings, snap-in",
+      "6 × boxes of staples",
+      "4 × ¾-in PVC couplings",
+      "2 × ¾-in PVC 90s"
+     ]
+    },
+    {
+     "title": "16463 SE 89th Terrace — Underground (Kitchen)",
+     "who": "Roberto",
+     "address": "16463 SE 89th Terrace, Summerfield, FL",
+     "note": "EXJ Root · Florence 2 · Underground pipe for kitchen — 3/4 inch PVC. Follow the pipes from fridge wall to island. Call Sanjay if clarification needed.",
+     "materials": [],
+     "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16463/",
+     "livingSf": 2325,
+     "underRoofSf": 3076,
+     "driveFromPrev": 5
+    },
+    {
+     "title": "16321 SW 26th Terrace Rd — Drop Off Material",
+     "who": "Roberto",
+     "address": "16321 SW 26th Terrace Rd, Ocala, FL",
+     "note": "EXJ Root · Drop off material to elec rough.",
+     "materials": [],
+     "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
+     "livingSf": 2325,
+     "underRoofSf": 3076,
+     "driveFromPrev": 20
+    }
+   ],
+   "inspections": [],
+   "updatedAt": "2026-12-03T09:39:43-05:00",
+   "pins": [
+    {
+     "label": "CES Summerfield — pickup",
+     "lat": 28.987138,
+     "lng": -81.990622
+    },
+    {
+     "label": "16463 SE 89th Terrace — underground (kitchen)",
+     "lat": 28.98262,
+     "lng": -82.00427
+    },
+    {
+     "label": "16321 SW 26th Terrace Rd — drop-off to elec rough",
+     "lat": 28.98555,
+     "lng": -82.16949
+    }
+   ]
+  },
+  "tasks": {
+   "date": "2026-11-30",
+   "tasks": []
+  }
+ },
+ "index": {
+  "liveDate": "2026-12-03",
+  "days": [
+   {
+    "date": "2026-11-30",
+    "dayLabel": "Monday, November 30"
+   },
+   {
+    "date": "2026-12-03",
+    "dayLabel": "Thursday, December 3"
+   }
+  ]
+ },
+ "days": {
+  "2026-11-30": {
+   "data": {
+    "date": "2026-11-30",
+    "dayLabel": "Monday, November 30",
+    "start": "1020 Sunshine Ln, Altamonte Springs, FL 32714",
+    "stops": [
+     {
+      "title": "City Electric Supply — Altamonte Springs (Pickup)",
+      "who": "Roberto",
+      "address": "1020 Sunshine Ln, Altamonte Springs, FL 32714",
+      "note": "Start point · Materials pickup · Stop 20 min · Branch opens 7:00 AM · (407) 869-4005",
+      "materials": [
+       "Fan boxes × 4",
+       "Bar light boxes × 20",
+       "Round nail-on light boxes × 15",
+       "2-gang boxes × 4",
+       "Foam cans × 8 (for 2 houses)",
+       "1-gang single brackets × 10",
+       "UF wire × 2",
+       "#4 copper for ground — back-to-back × 2",
+       "2-in 90° elbows × 2",
+       "2-in bushings × 6",
+       "2-in lugs × 6",
+       "2-in connectors × 6",
+       "2-in couplings (for the 90s) × 2",
+       "Cable stackers — 2 bags"
+      ]
+     },
+     {
+      "title": "17385 SW 25th Cir — Drop Off Material",
+      "who": "Roberto",
+      "address": "17385 SW 25th Cir, Ocala, FL",
+      "note": "Drop off material to Manny & Alex — from the CES pickup · Stop 15 min",
+      "materials": [],
+      "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/17385/",
+      "livingSf": 2325,
+      "underRoofSf": 3076,
+      "driveFromPrev": 75
+     },
+     {
+      "title": "Back to 6117 Arbor Watch Loop",
+      "who": "Roberto",
+      "address": "6117 Arbor Watch Loop, Orlando, FL",
+      "note": "End of run",
+      "materials": [],
+      "driveFromPrev": 85
+     }
+    ],
+    "inspections": [],
+    "updatedAt": "2026-11-30T07:30:00-05:00",
+    "pins": [
+     {
+      "label": "CES Altamonte — pickup",
+      "lat": 28.65489,
+      "lng": -81.42388
+     },
+     {
+      "label": "17385 SW 25th Cir — drop-off to Manny & Alex",
+      "lat": 28.96786,
+      "lng": -82.16514
+     },
+     {
+      "label": "6117 Arbor Watch Loop — end of run",
+      "lat": 28.48622,
+      "lng": -81.23367
+     }
+    ]
+   },
+   "tasks": {
+    "date": "2026-11-30",
+    "tasks": []
+   }
+  },
+  "2026-12-03": {
+   "data": {
+    "date": "2026-12-03",
+    "dayLabel": "Thursday, December 3",
+    "start": "16121 S US Highway 441, Summerfield, FL 34491",
+    "stops": [
+     {
+      "title": "City Electric Supply — Summerfield (Buy)",
+      "who": "Roberto",
+      "address": "16121 S US Highway 441, Summerfield, FL 34491",
+      "note": "Start point · Buy the list below at this stop · Branch opens 7:00 AM · (352) 403-0390",
+      "materials": [
+       "4 × ¾-in plastic bushings, snap-in",
+       "6 × boxes of staples",
+       "4 × ¾-in PVC couplings",
+       "2 × ¾-in PVC 90s"
+      ]
+     },
+     {
+      "title": "16463 SE 89th Terrace — Underground (Kitchen)",
+      "who": "Roberto",
+      "address": "16463 SE 89th Terrace, Summerfield, FL",
+      "note": "EXJ Root · Florence 2 · Underground pipe for kitchen — 3/4 inch PVC. Follow the pipes from fridge wall to island. Call Sanjay if clarification needed.",
+      "materials": [],
+      "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16463/",
+      "livingSf": 2325,
+      "underRoofSf": 3076,
+      "driveFromPrev": 5
+     },
+     {
+      "title": "16321 SW 26th Terrace Rd — Drop Off Material",
+      "who": "Roberto",
+      "address": "16321 SW 26th Terrace Rd, Ocala, FL",
+      "note": "EXJ Root · Drop off material to elec rough.",
+      "materials": [],
+      "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
+      "livingSf": 2325,
+      "underRoofSf": 3076,
+      "driveFromPrev": 20
+     }
+    ],
+    "inspections": [],
+    "updatedAt": "2026-12-03T09:39:43-05:00",
+    "pins": [
+     {
+      "label": "CES Summerfield — pickup",
+      "lat": 28.987138,
+      "lng": -81.990622
+     },
+     {
+      "label": "16463 SE 89th Terrace — underground (kitchen)",
+      "lat": 28.98262,
+      "lng": -82.00427
+     },
+     {
+      "label": "16321 SW 26th Terrace Rd — drop-off to elec rough",
+      "lat": 28.98555,
+      "lng": -82.16949
+     }
+    ]
+   },
+   "tasks": {
+    "date": "2026-11-30",
+    "tasks": []
+   }
+  }
+ }
+}
