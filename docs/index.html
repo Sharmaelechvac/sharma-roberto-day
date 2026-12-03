@@ -281,13 +281,13 @@
   #splash360{position:fixed;inset:0;z-index:2000;background:#264387;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .45s ease;animation:splashKill .5s ease 5.6s forwards;}
   #splash360 img{width:min(74vw,430px);height:auto;display:block;animation:splashIn .6s ease both;}
   #splash360.bye{opacity:0;pointer-events:none;}
-  @keyframes splashIn{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:scale(1);}}
+  @keyframes splashIn{from{opacity:0;}to{opacity:1;}}
   @keyframes splashKill{to{opacity:0;visibility:hidden;}}
 </style>
 </head>
 <body>
 <div class="sk-offline"></div>
-<div id="splash360" role="presentation"><img src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC"></div>
+<div id="splash360" role="presentation"><img src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC" width="1400" height="360"></div>
 <script>(function(){try{if(sessionStorage.getItem('md-splash')){var s=document.getElementById('splash360');if(s)s.remove();}}catch(e){}})()</script>
 <img class="wm360" src="sharma360-logo.png" alt="" aria-hidden="true">
 <header class="top"><div class="wrap">
@@ -484,7 +484,7 @@ function render(d, tasksObj, idx, mode) {
 
   /* Masthead */
   const city = cityOf(d.start);
-  let h = '<header class="mast"><img class="paperlogo" src="logo.png" alt="Sharma Electric & HVAC" width="693" height="329"><div class="title">The Day</div><div class="rule"></div>' +
+  let h = '<header class="mast"><img class="paperlogo" src="logo.svg" alt="Sharma Electric & HVAC" width="745" height="208"><div class="title">The Day</div><div class="rule"></div>' +
           '<div class="dateline"><span>' + (city ? esc(city) + ' · ' : '') + esc(longDate) + '</span>' +
           '<span id="counts"></span>' +
           '<span id="drivect"></span>' +
