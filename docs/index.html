@@ -1,4 +1,107 @@
-[... earlier output omitted: 104 lines, 7109 characters dropped from the start ...]
+<!DOCTYPE html>
+<html lang="en" class="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roberto's Day — Sharma Electric & HVAC</title>
+<meta name="theme-color" content="#264387">
+  <meta name="color-scheme" content="light">
+  <script>(function(){try{if(localStorage.getItem("sk-scheme")==="dark"){var d=document.documentElement;d.setAttribute("data-scheme","dark");var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d.getAttribute("data-theme")==="track"?"#1C1C1E":"#1a2f61"}}catch(e){}})()</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Roberto's Day">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="https://sharma-kit.sharma-crew.workers.dev/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://sharma-kit.sharma-crew.workers.dev/assets/favicon-32.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.css">
+  <link rel="stylesheet" href="macos.css">
+<script src="https://sharma-kit.sharma-crew.workers.dev/sharma-kit.js" defer></script>
+<style>
+  :root{
+    --navy:#264387; --dnavy:#1a2f61; --gold:#F0A846;
+    --ink:#1d2433; --gray:#5b6478; --line:#dfe4ee; --bg:#f4f6fb;
+    --r:4px; --r2:6px;
+    --head:-apple-system,'SF Pro Display',Inter,'Segoe UI',sans-serif;
+    --body:-apple-system,'SF Pro Text',Inter,'Segoe UI',sans-serif;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5;}
+  a{color:var(--navy);}
+  b{font-weight:600;}
+  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;}
+  .muted{color:var(--gray);}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 16px;}
+  [hidden]{display:none !important;}
+
+  /* Header: white, real logo, 3px gold line */
+  header.top{background:#fff;border-bottom:3px solid var(--gold);}
+  header.top .wrap{display:flex;align-items:center;gap:14px;min-height:64px;padding-top:10px;padding-bottom:10px;}
+  header.top img{height:40px;width:auto;max-width:44vw;display:block;}
+  header.top .t{border-left:1px solid var(--line);padding-left:14px;min-width:0;}
+  header.top h1{font:700 24px/1 var(--head);color:var(--dnavy);text-transform:uppercase;letter-spacing:.03em;}
+  header.top .d{font-size:15px;line-height:1.25;color:var(--gray);margin-top:3px;}
+  @media (max-width:699px){ header.top img{height:32px;} header.top .t{padding-left:12px;} header.top h1{font-size:22px;} }
+  @media (min-width:700px){ header.top img{height:52px;} header.top h1{font-size:28px;} header.top .d{font-size:16px;} }
+
+  main{padding:16px 0 8px;}
+
+  /* Week picker */
+  .days-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:2px 6px;margin-bottom:14px;}
+  .days{display:flex;}
+  .days > *{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray);text-decoration:none;font-size:15px;border-bottom:3px solid transparent;line-height:1.2;}
+  .days .n{font-family:var(--mono);font-size:16px;font-weight:500;}
+  .days a{color:var(--navy);}
+  .days a .dn{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;}
+  .days .on{color:var(--dnavy);font-weight:600;border-bottom-color:var(--gold);}
+  .days .on .n{font-weight:600;}
+  .days .off{color:#9aa2b3;}
+
+  /* Day mover — at the very top (Sanjay 2026-11-22: "at the top — need access
+     to scroll the days so we can move between weeks"). Prev/next day buttons
+     flank the shown day; the week strip's end chevrons jump a whole week.
+     Every day is reachable — a day with nothing published renders honestly
+     as an empty day instead of blocking or erroring. */
+  .daynav{display:flex;align-items:stretch;gap:8px;margin-bottom:10px;}
+  .daynav a,.daynav .dn-cur{display:flex;align-items:center;justify-content:center;min-height:52px;border:1px solid var(--line);border-radius:var(--r2);background:#fff;color:var(--navy);text-decoration:none;font:600 16px/1.2 var(--body);}
+  .daynav a{flex:none;padding:0 16px;}
+  .daynav a:active{background:var(--dnavy);color:#fff;}
+  .daynav .dn-cur{flex:1;flex-direction:column;gap:1px;color:var(--dnavy);padding:6px 8px;text-align:center;cursor:default;}
+  .daynav .dn-cur .t{font:700 18px/1.15 var(--head);text-transform:uppercase;letter-spacing:.03em;}
+  .daynav .dn-cur .s{font-size:13px;color:var(--gray);font-weight:500;}
+  .days .wk{flex:0 0 42px;font-size:22px;color:var(--navy);text-decoration:none;}
+  .days a.off{color:#9aa2b3;}
+  .days a.off .dn{text-decoration-style:dashed;}
+
+  /* Masthead */
+  .mast{text-align:center;background:#fff;border:1px solid var(--line);border-bottom:3px solid var(--dnavy);border-radius:var(--r2) var(--r2) 0 0;padding:14px 16px 12px;}
+  .mast .paper{font:700 14px/1 var(--head);letter-spacing:.18em;color:var(--gray);text-transform:uppercase;}
+  .mast .paperlogo{height:96px;width:auto;max-width:78vw;display:block;margin:0 auto;}
+  .mast .title{font:700 48px/.95 var(--head);margin:8px 0 6px;letter-spacing:.02em;color:var(--dnavy);text-transform:uppercase;}
+  .mast .rule{height:2px;background:var(--gold);margin:8px 0;}
+  .mast .dateline{font:500 13px/1.5 var(--mono);color:var(--gray);display:flex;flex-direction:column;align-items:center;gap:1px;text-transform:uppercase;letter-spacing:.02em;}
+  .mast .dateline .ed{color:var(--dnavy);font-weight:600;}
+  @media (min-width:900px){ .mast .title{font-size:64px;} .mast .dateline{font-size:14px;} }
+
+  /* Lead story = first stop */
+  .lead{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r2) var(--r2);padding:16px;}
+  .kicker{font:700 13px/1 var(--head);color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px;}
+  .lead h2{font:700 32px/1.05 var(--head);color:var(--dnavy);margin:0 0 8px;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere;}
+  .lead .deck{font-size:18px;line-height:1.45;color:var(--ink);margin:0 0 4px;}
+  .lead .who{font-size:16px;color:var(--ink);margin-top:4px;}
+  @media (min-width:900px){ .lead{padding:20px 24px;} .lead h2{font-size:40px;} .lead .deck{font-size:19px;max-width:860px;} }
+
+  .fact{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;}
+  .fact .k{font:600 14px/1.5 var(--mono);color:var(--dnavy);white-space:nowrap;}
+  .fact .k small{display:block;font-size:13px;font-weight:500;color:var(--gray);}
+  .fact > div:last-child{min-width:0;}
+  .lead .fact{margin-top:14px;}
+
   /* Buttons */
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 18px;border:1px solid var(--navy);border-radius:var(--r2);background:#fff;color:var(--navy);font:600 16px/1 var(--body);text-decoration:none;cursor:pointer;white-space:nowrap;}
   .btn.solid{background:var(--navy);color:#fff;}
