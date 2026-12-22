@@ -22,7 +22,8 @@
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
           "livingSf": 2325,
-          "underRoofSf": 3076
+          "underRoofSf": 3076,
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
         },
         {
           "title": "14065 SW 48th Avenue Rd — Lot 4 Milano — Downpipe, sweep & strap",
@@ -40,39 +41,8 @@
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
           "livingSf": 2123,
-          "underRoofSf": 2788
-        },
-        {
-          "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-          "who": "Roberto",
-          "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
-          "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/"
-        },
-        {
-          "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
-          "who": "Roberto",
-          "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
-          "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/"
-        },
-        {
-          "title": "601 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-          "who": "Roberto",
-          "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103 ·",
-          "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/"
-        },
-        {
-          "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-          "who": "Roberto",
-          "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
-          "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/"
+          "underRoofSf": 2788,
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
         },
         {
           "title": "15133 SW 27th Ct — Morgan Weston TUG (done)",
@@ -80,7 +50,17 @@
           "address": "15133 SW 27th Ct, Ocala, FL 34473",
           "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3136 sent Dec 17, 2026 ·",
           "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+        },
+        {
+          "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
+          "who": "Roberto",
+          "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
+          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
+          "materials": [],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
         },
         {
           "title": "2670 SW 177th Place Rd — Morgan Weston TUG (done)",
@@ -88,15 +68,46 @@
           "address": "2670 SW 177th Place Rd, Ocala, FL 34473",
           "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3137 sent Dec 18, 2026 ·",
           "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/"
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+        },
+        {
+          "title": "601 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+          "who": "Roberto",
+          "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
+          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103 ·",
+          "materials": [],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+        },
+        {
+          "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+          "who": "Roberto",
+          "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
+          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
+          "materials": [],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+        },
+        {
+          "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+          "who": "Roberto",
+          "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
+          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
+          "materials": [],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
+          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-21T20:00:00-05:00"
+      "updatedAt": "2026-12-21T20:20:00-05:00"
     },
     "tasks": {
       "date": "2026-12-22",
       "tasks": [
+        {
+          "text": "📸 REMINDER — Send Sanjay a picture after every property."
+        },
         {
           "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
         },
@@ -316,7 +327,8 @@
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
             "livingSf": 2325,
-            "underRoofSf": 3076
+            "underRoofSf": 3076,
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
           },
           {
             "title": "14065 SW 48th Avenue Rd — Lot 4 Milano — Downpipe, sweep & strap",
@@ -334,39 +346,8 @@
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
             "livingSf": 2123,
-            "underRoofSf": 2788
-          },
-          {
-            "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-            "who": "Roberto",
-            "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
-            "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/"
-          },
-          {
-            "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
-            "who": "Roberto",
-            "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
-            "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/"
-          },
-          {
-            "title": "601 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-            "who": "Roberto",
-            "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103 ·",
-            "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/"
-          },
-          {
-            "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
-            "who": "Roberto",
-            "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
-            "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/"
+            "underRoofSf": 2788,
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
           },
           {
             "title": "15133 SW 27th Ct — Morgan Weston TUG (done)",
@@ -374,7 +355,17 @@
             "address": "15133 SW 27th Ct, Ocala, FL 34473",
             "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3136 sent Dec 17, 2026 ·",
             "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          },
+          {
+            "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
+            "who": "Roberto",
+            "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
+            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
+            "materials": [],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
           },
           {
             "title": "2670 SW 177th Place Rd — Morgan Weston TUG (done)",
@@ -382,15 +373,46 @@
             "address": "2670 SW 177th Place Rd, Ocala, FL 34473",
             "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3137 sent Dec 18, 2026 ·",
             "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/"
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          },
+          {
+            "title": "601 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+            "who": "Roberto",
+            "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
+            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103 ·",
+            "materials": [],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          },
+          {
+            "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+            "who": "Roberto",
+            "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
+            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
+            "materials": [],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          },
+          {
+            "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+            "who": "Roberto",
+            "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
+            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
+            "materials": [],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
+            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-21T20:00:00-05:00"
+        "updatedAt": "2026-12-21T20:20:00-05:00"
       },
       "tasks": {
         "date": "2026-12-22",
         "tasks": [
+          {
+            "text": "📸 REMINDER — Send Sanjay a picture after every property."
+          },
           {
             "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
           },
