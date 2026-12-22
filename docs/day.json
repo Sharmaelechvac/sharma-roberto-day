@@ -7,7 +7,7 @@
       "start": "",
       "stops": [
         {
-          "title": "City Electric Supply — Parts Pickup",
+          "title": "City Electric Supply",
           "who": "Roberto",
           "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
           "note": "",
@@ -39,33 +39,14 @@
           "who": "Roberto",
           "address": "14065 SW 48th Avenue Rd, Ocala, FL 34473",
           "note": "",
-          "materials": [
-            "2\" PVC downpipe × 1",
-            "2\" coupling × 1",
-            "2\" 90° sweep × 1",
-            "2\" straps × 2",
-            "2\" male adapter × 1",
-            "2\" locknut × 1",
-            "2\" bushing × 1"
-          ],
+          "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "down",
-              "t": "🔧 Install downpipe"
-            },
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔧 Install 2\" PVC downpipe",
-            "🔩 Add 90° sweep at the bottom",
-            "📎 Put on 2 straps",
-            "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
-            "📸 Send Sanjay a photo before leaving"
+            "🔧 Install 2\" downpipe + sweep + 2 straps",
+            "🔍 Downpipe check",
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -73,38 +54,15 @@
           "who": "Roberto",
           "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
           "note": "",
-          "materials": [
-            "2\" PVC downpipe × 1",
-            "2\" coupling × 1",
-            "2\" 90° sweep × 1",
-            "2\" straps × 2",
-            "2\" male adapter × 1",
-            "2\" locknut × 1",
-            "2\" bushing × 1"
-          ],
+          "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "down",
-              "t": "🔧 Install downpipe"
-            },
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            },
-            {
-              "k": "gfi",
-              "t": "🛁 Move master bath GFI"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔧 Install 2\" PVC downpipe",
-            "🔩 Add 90° sweep at the bottom",
-            "📎 Put on 2 straps",
-            "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+            "🔧 Install 2\" downpipe + sweep + 2 straps",
+            "🔍 Downpipe check",
             "🛁 Move master bath GFI",
-            "📸 Send Sanjay a photo before leaving"
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -115,20 +73,11 @@
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            },
-            {
-              "k": "gfi",
-              "t": "🛁 Move master bath GFI"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "🔍 Downpipe check",
             "🛁 Move master bath GFI",
-            "📸 Send Sanjay a photo before leaving"
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -139,15 +88,10 @@
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-            "📸 Send Sanjay a photo before leaving"
+            "🔍 Downpipe check",
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -158,15 +102,10 @@
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-            "📸 Send Sanjay a photo before leaving"
+            "🔍 Downpipe check",
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -177,15 +116,10 @@
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-            "📸 Send Sanjay a photo before leaving"
+            "🔍 Downpipe check",
+            "📸 Photo for Sanjay before leaving"
           ]
         },
         {
@@ -193,25 +127,14 @@
           "who": "Roberto",
           "address": "15133 SW 27th Ct, Ocala, FL 34473",
           "note": "",
-          "materials": [
-            "12 AWG wire for GFI"
-          ],
+          "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
           "purpose": "",
-          "chips": [
-            {
-              "k": "check",
-              "t": "🔍 Downpipe check"
-            },
-            {
-              "k": "wire",
-              "t": "🔌 12 AWG for GFI"
-            }
-          ],
+          "chips": [],
           "steps": [
-            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "🔍 Downpipe check",
             "🔌 Bring 12 AWG wire — fix GFI",
-            "📸 Send Sanjay a photo before leaving"
+            "📸 Photo for Sanjay before leaving"
           ]
         }
       ],
@@ -275,28 +198,17 @@
             "Send to Sanjay"
           ]
         ]
-      }
+      },
+      "simpleCards": true
     },
     "tasks": {
       "date": "2026-12-22",
       "tasks": [
         {
-          "text": "📸 Send Sanjay a photo before leaving every house"
+          "text": "📸 Photo for Sanjay before leaving every property"
         },
         {
-          "text": "🛒 City Electric Supply — pick up 5 sticks 2\" PVC, 10 couplings, 4 90s"
-        },
-        {
-          "text": "🔍 Check the downpipe at all 7 houses"
-        },
-        {
-          "text": "🔌 15133 SW 27th Ct — bring 12 AWG wire for GFI"
-        },
-        {
-          "text": "🛁 601 Marion Oaks Golf Rd — move master bath GFI"
-        },
-        {
-          "text": "🛁 498 Marion Oaks Golf Rd — move master bath GFI"
+          "text": "🔍 Downpipe check at all 7 houses"
         }
       ]
     }
@@ -478,7 +390,7 @@
         "start": "",
         "stops": [
           {
-            "title": "City Electric Supply — Parts Pickup",
+            "title": "City Electric Supply",
             "who": "Roberto",
             "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
             "note": "",
@@ -510,33 +422,14 @@
             "who": "Roberto",
             "address": "14065 SW 48th Avenue Rd, Ocala, FL 34473",
             "note": "",
-            "materials": [
-              "2\" PVC downpipe × 1",
-              "2\" coupling × 1",
-              "2\" 90° sweep × 1",
-              "2\" straps × 2",
-              "2\" male adapter × 1",
-              "2\" locknut × 1",
-              "2\" bushing × 1"
-            ],
+            "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "down",
-                "t": "🔧 Install downpipe"
-              },
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔧 Install 2\" PVC downpipe",
-              "🔩 Add 90° sweep at the bottom",
-              "📎 Put on 2 straps",
-              "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
-              "📸 Send Sanjay a photo before leaving"
+              "🔧 Install 2\" downpipe + sweep + 2 straps",
+              "🔍 Downpipe check",
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -544,38 +437,15 @@
             "who": "Roberto",
             "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
             "note": "",
-            "materials": [
-              "2\" PVC downpipe × 1",
-              "2\" coupling × 1",
-              "2\" 90° sweep × 1",
-              "2\" straps × 2",
-              "2\" male adapter × 1",
-              "2\" locknut × 1",
-              "2\" bushing × 1"
-            ],
+            "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "down",
-                "t": "🔧 Install downpipe"
-              },
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              },
-              {
-                "k": "gfi",
-                "t": "🛁 Move master bath GFI"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔧 Install 2\" PVC downpipe",
-              "🔩 Add 90° sweep at the bottom",
-              "📎 Put on 2 straps",
-              "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+              "🔧 Install 2\" downpipe + sweep + 2 straps",
+              "🔍 Downpipe check",
               "🛁 Move master bath GFI",
-              "📸 Send Sanjay a photo before leaving"
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -586,20 +456,11 @@
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              },
-              {
-                "k": "gfi",
-                "t": "🛁 Move master bath GFI"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "🔍 Downpipe check",
               "🛁 Move master bath GFI",
-              "📸 Send Sanjay a photo before leaving"
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -610,15 +471,10 @@
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-              "📸 Send Sanjay a photo before leaving"
+              "🔍 Downpipe check",
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -629,15 +485,10 @@
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-              "📸 Send Sanjay a photo before leaving"
+              "🔍 Downpipe check",
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -648,15 +499,10 @@
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
-              "📸 Send Sanjay a photo before leaving"
+              "🔍 Downpipe check",
+              "📸 Photo for Sanjay before leaving"
             ]
           },
           {
@@ -664,25 +510,14 @@
             "who": "Roberto",
             "address": "15133 SW 27th Ct, Ocala, FL 34473",
             "note": "",
-            "materials": [
-              "12 AWG wire for GFI"
-            ],
+            "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
             "purpose": "",
-            "chips": [
-              {
-                "k": "check",
-                "t": "🔍 Downpipe check"
-              },
-              {
-                "k": "wire",
-                "t": "🔌 12 AWG for GFI"
-              }
-            ],
+            "chips": [],
             "steps": [
-              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "🔍 Downpipe check",
               "🔌 Bring 12 AWG wire — fix GFI",
-              "📸 Send Sanjay a photo before leaving"
+              "📸 Photo for Sanjay before leaving"
             ]
           }
         ],
@@ -746,28 +581,17 @@
               "Send to Sanjay"
             ]
           ]
-        }
+        },
+        "simpleCards": true
       },
       "tasks": {
         "date": "2026-12-22",
         "tasks": [
           {
-            "text": "📸 Send Sanjay a photo before leaving every house"
+            "text": "📸 Photo for Sanjay before leaving every property"
           },
           {
-            "text": "🛒 City Electric Supply — pick up 5 sticks 2\" PVC, 10 couplings, 4 90s"
-          },
-          {
-            "text": "🔍 Check the downpipe at all 7 houses"
-          },
-          {
-            "text": "🔌 15133 SW 27th Ct — bring 12 AWG wire for GFI"
-          },
-          {
-            "text": "🛁 601 Marion Oaks Golf Rd — move master bath GFI"
-          },
-          {
-            "text": "🛁 498 Marion Oaks Golf Rd — move master bath GFI"
+            "text": "🔍 Downpipe check at all 7 houses"
           }
         ]
       }

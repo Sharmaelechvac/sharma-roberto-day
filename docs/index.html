@@ -324,6 +324,30 @@
   .pickup .ck{align-items:center;}
   .pickup .qpill{min-width:56px;font-size:20px;padding:9px 10px;}
   .pickup .ptxt{font-size:19px;font-weight:700;}
+  /* Simple cards (2026-12-21 polish): calm, high-contrast, glanceable */
+  body.simple .rsum{border:1px solid #d6ddea;border-top:5px solid var(--navy);box-shadow:none;border-radius:14px;padding:16px 14px;}
+  body.simple .rsum h2{font-size:21px;}
+  body.simple .rchip{border-width:1px;font-weight:700;}
+  body.simple .fact.stop{display:block;background:#fff;border:1px solid #d6ddea;border-radius:14px;padding:14px 14px 12px;margin:12px 0;}
+  body.simple .fact.stop > .k{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  body.simple .stopnum{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:30px;padding:0 10px;border-radius:999px;background:var(--navy);color:#fff;font:800 14px/1 var(--head);letter-spacing:.04em;}
+  body.simple .stop.next .stopnum{background:var(--dnavy);}
+  body.simple .stop .nm b{font-size:21px;line-height:1.25;color:var(--dnavy);}
+  body.simple .stop .job{font-size:16px;}
+  body.simple .stop .addr{font-size:16px;margin-top:2px;}
+  body.simple .stop .navrow{margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  body.simple .stop .navrow .btn{flex:1 1 160px;text-align:center;background:var(--navy);color:#fff;border-color:var(--navy);font-size:18px;font-weight:800;padding:13px 16px;border-radius:10px;}
+  body.simple .stop .navrow .lnk{font-size:14px;color:var(--gray);}
+  body.simple .steps{margin-top:12px;}
+  body.simple .steps .mlabel, body.simple .pickup .mlabel{border-bottom:none;color:var(--gray);font-size:12px;margin-bottom:2px;}
+  body.simple .steps li{border-bottom:none;background:#f6f8fc;border-radius:10px;margin:6px 0;padding:0 10px;}
+  body.simple .steps li.photo{background:#fff0f4;}
+  body.simple .steps .txt{font-size:18px;font-weight:600;}
+  body.simple .photopill{background:transparent;border:none;padding:0;color:#8a1538;}
+  body.simple .col > h3{font-size:18px;}
+  body.simple .dpd{border-radius:14px;}
+  body.simple #drivect{display:none;}
+  body.simple .stop .addr{font-size:15px;}
 </style>
 </head>
 <body>
@@ -521,6 +545,7 @@ const callLabel = c => {
 };
 
 function render(d, tasksObj, idx, mode) {
+  document.body.classList.toggle('simple', !!d.simpleCards);
   const isLive = mode === 'live';
   const isEmpty = mode === 'empty';
   const liveDate = idx ? idx.liveDate : null;
@@ -640,24 +665,24 @@ function render(d, tasksObj, idx, mode) {
   h += '</article>';
 
   /* Column 1 — The run */
-  let run = '<section class="col"><h3>The run<small class="mono">' + totalDrive + ' min driving' + (unknownLegs ? ' +' + unknownLegs + ' leg?' : '') + '</small></h3>';
+  let run = '<section class="col"><h3>The run' + (d.simpleCards ? '<small>' + stops.length + ' stops</small>' : '<small class="mono">' + totalDrive + ' min driving' + (unknownLegs ? ' +' + unknownLegs + ' leg?' : '') + '</small>') + '</h3>';
   if (d.start) run += '<div class="fact"><div class="k">Start</div><div>' + esc(d.start) + '</div></div>';
   const stopCard = (s, i, groupFirst) => {
     const t = splitTitle(s);
-    if (!groupFirst || (i === o0 && d.start)) {
+    if ((!groupFirst || (i === o0 && d.start)) && !(d.simpleCards && !s.driveFromPrev)) {
       run += '<div class="fact"><div class="k">Drive</div><div class="drive' + (s.driveFromPrev ? '' : ' unk') + '">' +
              (s.driveFromPrev ? s.driveFromPrev + ' min to ' + esc(t.name) : 'drive time not set') + '</div></div>';
     }
     const icon = /TUG/i.test(s.title) ? 'icons/tug.png' : /underground/i.test(s.title) ? 'icons/underground.png' : /walk/i.test(s.title) ? 'icons/walk.png' : null;
     const banner = icon ? icon.replace('.png', '-banner.png') : null;
-    run += '<div class="fact stop" id="stop-' + i + '"><div class="k">' + esc(s.start || '') + (s.end ? '<small>to ' + esc(s.end) + '</small>' : '') + '<span class="nexttag" hidden>NEXT</span></div><div>';
+    run += '<div class="fact stop" id="stop-' + i + '"><div class="k">' + esc(s.start || '') + (s.end ? '<small>to ' + esc(s.end) + '</small>' : '') + '<span class="nexttag" hidden>NEXT</span>' + (d.simpleCards ? '<span class="stopnum">STOP ' + (i + 1) + '</span>' : '') + '</div><div>';
     if (banner) run += '<img class="taskbanner" src="' + banner + '" alt="">';
     run += '<div class="nm"><label class="ck stopck" title="Mark done"><input type="checkbox" class="chk" data-done="' + i + '"' + (doneSet.has(i) ? ' checked' : '') + ' aria-label="Done"></label>' +
            (icon ? '<img class="taskicon" src="' + icon + '" alt="">' : '') + '<b>' + esc(t.name) + '</b></div>';
     if (t.job) run += '<div class="job">' + esc(t.job) + '</div>';
     run += '<div class="addr">' + esc(s.address || '') + '</div>';
     run += rChipsHTML(s.chips);
-    if (s.who) run += '<div><b>' + esc(s.who) + '</b></div>';
+    if (s.who && !d.simpleCards) run += '<div><b>' + esc(s.who) + '</b></div>';
     if (s.purpose) run += '<div>' + telify(s.purpose) + '</div>';
     if (s.note) run += '<div>' + telify(s.note) + '</div>';
     if (needsPurpose(s)) run += '<span class="flag">Purpose / contact not set</span>';
@@ -673,7 +698,7 @@ function render(d, tasksObj, idx, mode) {
     if (b) run += '<div class="brand">' + (b.logo ? '<img src="' + b.logo + '" alt="' + esc(b.alt) + '">' : '<span class="bbadge">' + esc(b.badge) + '</span>') + '</div>';
     run += rPickupHTML(s.pickup, i, checkSet);
     run += rStepsHTML(s.steps, i, checkSet);
-    const mats = s.materials || [];
+    const mats = d.simpleCards ? [] : (s.materials || []);
     if (mats.length) {
       run += '<div class="mats"><div class="mlabel">Materials</div><ul class="list">';
       mats.forEach(m => {
@@ -770,6 +795,7 @@ function render(d, tasksObj, idx, mode) {
     '<div class="sharebox"><button type="button" class="bigbtn" id="trkUnlockBtn">Unlock tracker (office code)</button>' +
     '<button type="button" class="bigbtn" id="trkShareBtn">Start sharing my location</button>' +
     '<div class="tstatus" id="trkShareStatus">Roberto: tap Start sharing at the beginning of the run. Keep the app open while sharing.</div></div></section>';
+  if (d.simpleCards && !insps.length) ins = '';
   app.innerHTML = h + '<div class="brief-grid">' + run + ins + desk + '</div>' + trk;
 
   const paintCounts = () => {
