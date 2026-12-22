@@ -7,135 +7,296 @@
       "start": "",
       "stops": [
         {
-          "title": "14065 SW 48th Avenue Rd — Lot 4 Milano — Downpipe, sweep & strap",
+          "title": "City Electric Supply — Parts Pickup",
+          "who": "Roberto",
+          "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
+          "note": "",
+          "purpose": "",
+          "chips": [
+            {
+              "k": "pick",
+              "t": "🛒 Parts pickup"
+            }
+          ],
+          "pickup": [
+            {
+              "q": "5×",
+              "t": "2\" PVC pipe sticks"
+            },
+            {
+              "q": "10×",
+              "t": "2\" couplings"
+            },
+            {
+              "q": "4×",
+              "t": "2\" 90s"
+            }
+          ],
+          "materials": []
+        },
+        {
+          "title": "14065 SW 48th Avenue Rd — Lot 4 Milano",
           "who": "Roberto",
           "address": "14065 SW 48th Avenue Rd, Ocala, FL 34473",
-          "note": "Infinity Homes Developments · EXJ Root · SECO Energy · SECO hold (Dec 21): meter can installed, sweep and downpipe missing. Install sweep, downpipe and strap; photo of the complete meter can assembly to Fernando so he can forward it to SECO. Mr. Sharma replied: expect this done by tomorrow.",
+          "note": "",
           "materials": [
-            "2-in PVC downpipe × 1 (Schedule 40)",
-            "2-in coupling × 1",
-            "2-in 90° sweep × 1",
-            "2-in straps × 2",
-            "2-in male adapter × 1",
-            "2-in locknut × 1",
-            "2-in bushing × 1"
+            "2\" PVC downpipe × 1",
+            "2\" coupling × 1",
+            "2\" 90° sweep × 1",
+            "2\" straps × 2",
+            "2\" male adapter × 1",
+            "2\" locknut × 1",
+            "2\" bushing × 1"
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
-          "livingSf": 2123,
-          "underRoofSf": 2788,
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "down",
+              "t": "🔧 Install downpipe"
+            },
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            }
+          ],
+          "steps": [
+            "🔧 Install 2\" PVC downpipe",
+            "🔩 Add 90° sweep at the bottom",
+            "📎 Put on 2 straps",
+            "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "601 Marion Oaks Golf Rd — Downpipe, sweep & strap",
+          "title": "601 Marion Oaks Golf Rd",
           "who": "Roberto",
           "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103. · TASK: Move master bath GFI.",
+          "note": "",
           "materials": [
-            "2-in PVC downpipe × 1 (Schedule 40)",
-            "2-in coupling × 1",
-            "2-in 90° sweep × 1",
-            "2-in straps × 2",
-            "2-in male adapter × 1",
-            "2-in locknut × 1",
-            "2-in bushing × 1",
-            "☐ Move master bath GFI"
+            "2\" PVC downpipe × 1",
+            "2\" coupling × 1",
+            "2\" 90° sweep × 1",
+            "2\" straps × 2",
+            "2\" male adapter × 1",
+            "2\" locknut × 1",
+            "2\" bushing × 1"
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
-          "livingSf": 2325,
-          "underRoofSf": 3076,
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "down",
+              "t": "🔧 Install downpipe"
+            },
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            },
+            {
+              "k": "gfi",
+              "t": "🛁 Move master bath GFI"
+            }
+          ],
+          "steps": [
+            "🔧 Install 2\" PVC downpipe",
+            "🔩 Add 90° sweep at the bottom",
+            "📎 Put on 2 straps",
+            "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+            "🛁 Move master bath GFI",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+          "title": "498 Marion Oaks Golf Rd",
           "who": "Roberto",
           "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 · TASK: Move master bath GFI.",
-          "materials": [
-            "☐ Move master bath GFI"
-          ],
+          "note": "",
+          "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            },
+            {
+              "k": "gfi",
+              "t": "🛁 Move master bath GFI"
+            }
+          ],
+          "steps": [
+            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "🛁 Move master bath GFI",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+          "title": "212 Marion Oaks Golf Rd",
           "who": "Roberto",
           "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
+          "note": "",
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            }
+          ],
+          "steps": [
+            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "2670 SW 177th Place Rd — Morgan Weston TUG (done)",
+          "title": "2670 SW 177th Place Rd",
           "who": "Roberto",
           "address": "2670 SW 177th Place Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3137 sent Dec 18, 2026 ·",
+          "note": "",
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            }
+          ],
+          "steps": [
+            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
+          "title": "16321 SW 26th Terrace Rd",
           "who": "Roberto",
           "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
+          "note": "",
           "materials": [],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            }
+          ],
+          "steps": [
+            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         },
         {
-          "title": "15133 SW 27th Ct — Morgan Weston TUG (done)",
+          "title": "15133 SW 27th Ct",
           "who": "Roberto",
           "address": "15133 SW 27th Ct, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3136 sent Dec 17, 2026 · NEEDS: 12 AWG wire for GFI.",
+          "note": "",
           "materials": [
             "12 AWG wire for GFI"
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
-          "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+          "purpose": "",
+          "chips": [
+            {
+              "k": "check",
+              "t": "🔍 Downpipe check"
+            },
+            {
+              "k": "wire",
+              "t": "🔌 12 AWG for GFI"
+            }
+          ],
+          "steps": [
+            "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+            "🔌 Bring 12 AWG wire — fix GFI",
+            "📸 Send Sanjay a photo before leaving"
+          ]
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-21T20:35:00-05:00"
+      "updatedAt": "2026-12-21T21:10:00-05:00",
+      "downpipeDiagram": true,
+      "summary": {
+        "title": "Today at a glance",
+        "stats": [
+          [
+            "📍",
+            "8",
+            "stops"
+          ],
+          [
+            "🛒",
+            "1",
+            "parts pickup"
+          ],
+          [
+            "🏠",
+            "7",
+            "homes"
+          ]
+        ],
+        "chips": [
+          [
+            "pick",
+            "🛒",
+            "Stop 1: Parts pickup",
+            "City Electric Supply, Orlando"
+          ],
+          [
+            "down",
+            "🔧",
+            "2 downpipe installs",
+            "14065 & 601"
+          ],
+          [
+            "check",
+            "🔍",
+            "Downpipe check at all 7 houses",
+            ""
+          ],
+          [
+            "gfi",
+            "🛁",
+            "2 master bath GFIs",
+            "601 & 498"
+          ],
+          [
+            "wire",
+            "🔌",
+            "12 AWG wire for GFI",
+            "15133"
+          ],
+          [
+            "photo",
+            "📸",
+            "Photo after every property",
+            "Send to Sanjay"
+          ]
+        ]
+      }
     },
     "tasks": {
       "date": "2026-12-22",
       "tasks": [
         {
-          "text": "📸 REMINDER — Send Sanjay a picture after every property."
+          "text": "📸 Send Sanjay a photo before leaving every house"
         },
         {
-          "text": "15133 SW 27th Ct — needs 12 AWG wire for GFI."
+          "text": "🛒 City Electric Supply — pick up 5 sticks 2\" PVC, 10 couplings, 4 90s"
         },
         {
-          "text": "601 Marion Oaks Golf Rd — Move master bath GFI."
+          "text": "🔍 Check the downpipe at all 7 houses"
         },
         {
-          "text": "498 Marion Oaks Golf Rd — Move master bath GFI."
+          "text": "🔌 15133 SW 27th Ct — bring 12 AWG wire for GFI"
         },
         {
-          "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
+          "text": "🛁 601 Marion Oaks Golf Rd — move master bath GFI"
         },
         {
-          "text": "TOTAL — 2-in coupling × 2"
-        },
-        {
-          "text": "TOTAL — 2-in 90° sweep × 2"
-        },
-        {
-          "text": "TOTAL — 2-in straps × 4"
-        },
-        {
-          "text": "TOTAL — 2-in male adapter × 2"
-        },
-        {
-          "text": "TOTAL — 2-in locknut × 2"
-        },
-        {
-          "text": "TOTAL — 2-in bushing × 2"
-        },
-        {
-          "text": "Full check on all Morgan Weston houses before the holidays — confirm each meter can has downpipe, sweep and strap; photo the complete meter can assembly for SECO."
+          "text": "🛁 498 Marion Oaks Golf Rd — move master bath GFI"
         }
       ]
     }
@@ -317,135 +478,296 @@
         "start": "",
         "stops": [
           {
-            "title": "14065 SW 48th Avenue Rd — Lot 4 Milano — Downpipe, sweep & strap",
+            "title": "City Electric Supply — Parts Pickup",
+            "who": "Roberto",
+            "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
+            "note": "",
+            "purpose": "",
+            "chips": [
+              {
+                "k": "pick",
+                "t": "🛒 Parts pickup"
+              }
+            ],
+            "pickup": [
+              {
+                "q": "5×",
+                "t": "2\" PVC pipe sticks"
+              },
+              {
+                "q": "10×",
+                "t": "2\" couplings"
+              },
+              {
+                "q": "4×",
+                "t": "2\" 90s"
+              }
+            ],
+            "materials": []
+          },
+          {
+            "title": "14065 SW 48th Avenue Rd — Lot 4 Milano",
             "who": "Roberto",
             "address": "14065 SW 48th Avenue Rd, Ocala, FL 34473",
-            "note": "Infinity Homes Developments · EXJ Root · SECO Energy · SECO hold (Dec 21): meter can installed, sweep and downpipe missing. Install sweep, downpipe and strap; photo of the complete meter can assembly to Fernando so he can forward it to SECO. Mr. Sharma replied: expect this done by tomorrow.",
+            "note": "",
             "materials": [
-              "2-in PVC downpipe × 1 (Schedule 40)",
-              "2-in coupling × 1",
-              "2-in 90° sweep × 1",
-              "2-in straps × 2",
-              "2-in male adapter × 1",
-              "2-in locknut × 1",
-              "2-in bushing × 1"
+              "2\" PVC downpipe × 1",
+              "2\" coupling × 1",
+              "2\" 90° sweep × 1",
+              "2\" straps × 2",
+              "2\" male adapter × 1",
+              "2\" locknut × 1",
+              "2\" bushing × 1"
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/14065/",
-            "livingSf": 2123,
-            "underRoofSf": 2788,
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "down",
+                "t": "🔧 Install downpipe"
+              },
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              }
+            ],
+            "steps": [
+              "🔧 Install 2\" PVC downpipe",
+              "🔩 Add 90° sweep at the bottom",
+              "📎 Put on 2 straps",
+              "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "601 Marion Oaks Golf Rd — Downpipe, sweep & strap",
+            "title": "601 Marion Oaks Golf Rd",
             "who": "Roberto",
             "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103. · TASK: Move master bath GFI.",
+            "note": "",
             "materials": [
-              "2-in PVC downpipe × 1 (Schedule 40)",
-              "2-in coupling × 1",
-              "2-in 90° sweep × 1",
-              "2-in straps × 2",
-              "2-in male adapter × 1",
-              "2-in locknut × 1",
-              "2-in bushing × 1",
-              "☐ Move master bath GFI"
+              "2\" PVC downpipe × 1",
+              "2\" coupling × 1",
+              "2\" 90° sweep × 1",
+              "2\" straps × 2",
+              "2\" male adapter × 1",
+              "2\" locknut × 1",
+              "2\" bushing × 1"
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
-            "livingSf": 2325,
-            "underRoofSf": 3076,
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "down",
+                "t": "🔧 Install downpipe"
+              },
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              },
+              {
+                "k": "gfi",
+                "t": "🛁 Move master bath GFI"
+              }
+            ],
+            "steps": [
+              "🔧 Install 2\" PVC downpipe",
+              "🔩 Add 90° sweep at the bottom",
+              "📎 Put on 2 straps",
+              "🔍 Downpipe check — downpipe, sweep + 2 straps all on?",
+              "🛁 Move master bath GFI",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+            "title": "498 Marion Oaks Golf Rd",
             "who": "Roberto",
             "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 · TASK: Move master bath GFI.",
-            "materials": [
-              "☐ Move master bath GFI"
-            ],
+            "note": "",
+            "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              },
+              {
+                "k": "gfi",
+                "t": "🛁 Move master bath GFI"
+              }
+            ],
+            "steps": [
+              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "🛁 Move master bath GFI",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "212 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
+            "title": "212 Marion Oaks Golf Rd",
             "who": "Roberto",
             "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 9, 2026 · inspection passed Tue Nov 10 · INV-3091b ·",
+            "note": "",
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/",
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              }
+            ],
+            "steps": [
+              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "2670 SW 177th Place Rd — Morgan Weston TUG (done)",
+            "title": "2670 SW 177th Place Rd",
             "who": "Roberto",
             "address": "2670 SW 177th Place Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3137 sent Dec 18, 2026 ·",
+            "note": "",
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/2670/",
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              }
+            ],
+            "steps": [
+              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "16321 SW 26th Terrace Rd — Morgan Weston TUG (done)",
+            "title": "16321 SW 26th Terrace Rd",
             "who": "Roberto",
             "address": "16321 SW 26th Terrace Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3102 ·",
+            "note": "",
             "materials": [],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/16321/",
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              }
+            ],
+            "steps": [
+              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           },
           {
-            "title": "15133 SW 27th Ct — Morgan Weston TUG (done)",
+            "title": "15133 SW 27th Ct",
             "who": "Roberto",
             "address": "15133 SW 27th Ct, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · Temporary Meter (TUG) Set · INV-3136 sent Dec 17, 2026 · NEEDS: 12 AWG wire for GFI.",
+            "note": "",
             "materials": [
               "12 AWG wire for GFI"
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
-            "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
+            "purpose": "",
+            "chips": [
+              {
+                "k": "check",
+                "t": "🔍 Downpipe check"
+              },
+              {
+                "k": "wire",
+                "t": "🔌 12 AWG for GFI"
+              }
+            ],
+            "steps": [
+              "🔍 Downpipe check — is the downpipe, sweep + strap there?",
+              "🔌 Bring 12 AWG wire — fix GFI",
+              "📸 Send Sanjay a photo before leaving"
+            ]
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-21T20:35:00-05:00"
+        "updatedAt": "2026-12-21T21:10:00-05:00",
+        "downpipeDiagram": true,
+        "summary": {
+          "title": "Today at a glance",
+          "stats": [
+            [
+              "📍",
+              "8",
+              "stops"
+            ],
+            [
+              "🛒",
+              "1",
+              "parts pickup"
+            ],
+            [
+              "🏠",
+              "7",
+              "homes"
+            ]
+          ],
+          "chips": [
+            [
+              "pick",
+              "🛒",
+              "Stop 1: Parts pickup",
+              "City Electric Supply, Orlando"
+            ],
+            [
+              "down",
+              "🔧",
+              "2 downpipe installs",
+              "14065 & 601"
+            ],
+            [
+              "check",
+              "🔍",
+              "Downpipe check at all 7 houses",
+              ""
+            ],
+            [
+              "gfi",
+              "🛁",
+              "2 master bath GFIs",
+              "601 & 498"
+            ],
+            [
+              "wire",
+              "🔌",
+              "12 AWG wire for GFI",
+              "15133"
+            ],
+            [
+              "photo",
+              "📸",
+              "Photo after every property",
+              "Send to Sanjay"
+            ]
+          ]
+        }
       },
       "tasks": {
         "date": "2026-12-22",
         "tasks": [
           {
-            "text": "📸 REMINDER — Send Sanjay a picture after every property."
+            "text": "📸 Send Sanjay a photo before leaving every house"
           },
           {
-            "text": "15133 SW 27th Ct — needs 12 AWG wire for GFI."
+            "text": "🛒 City Electric Supply — pick up 5 sticks 2\" PVC, 10 couplings, 4 90s"
           },
           {
-            "text": "601 Marion Oaks Golf Rd — Move master bath GFI."
+            "text": "🔍 Check the downpipe at all 7 houses"
           },
           {
-            "text": "498 Marion Oaks Golf Rd — Move master bath GFI."
+            "text": "🔌 15133 SW 27th Ct — bring 12 AWG wire for GFI"
           },
           {
-            "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
+            "text": "🛁 601 Marion Oaks Golf Rd — move master bath GFI"
           },
           {
-            "text": "TOTAL — 2-in coupling × 2"
-          },
-          {
-            "text": "TOTAL — 2-in 90° sweep × 2"
-          },
-          {
-            "text": "TOTAL — 2-in straps × 4"
-          },
-          {
-            "text": "TOTAL — 2-in male adapter × 2"
-          },
-          {
-            "text": "TOTAL — 2-in locknut × 2"
-          },
-          {
-            "text": "TOTAL — 2-in bushing × 2"
-          },
-          {
-            "text": "Full check on all Morgan Weston houses before the holidays — confirm each meter can has downpipe, sweep and strap; photo the complete meter can assembly for SECO."
+            "text": "🛁 498 Marion Oaks Golf Rd — move master bath GFI"
           }
         ]
       }
