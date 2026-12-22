@@ -29,7 +29,7 @@
           "title": "601 Marion Oaks Golf Rd — Downpipe, sweep & strap",
           "who": "Roberto",
           "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103.",
+          "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103. · TASK: Move master bath GFI.",
           "materials": [
             "2-in PVC downpipe × 1 (Schedule 40)",
             "2-in coupling × 1",
@@ -37,7 +37,8 @@
             "2-in straps × 2",
             "2-in male adapter × 1",
             "2-in locknut × 1",
-            "2-in bushing × 1"
+            "2-in bushing × 1",
+            "☐ Move master bath GFI"
           ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
           "livingSf": 2325,
@@ -48,8 +49,10 @@
           "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
           "who": "Roberto",
           "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
-          "materials": [],
+          "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 · TASK: Move master bath GFI.",
+          "materials": [
+            "☐ Move master bath GFI"
+          ],
           "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
           "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
         },
@@ -93,7 +96,7 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-21T20:30:00-05:00"
+      "updatedAt": "2026-12-21T20:35:00-05:00"
     },
     "tasks": {
       "date": "2026-12-22",
@@ -103,6 +106,12 @@
         },
         {
           "text": "15133 SW 27th Ct — needs 12 AWG wire for GFI."
+        },
+        {
+          "text": "601 Marion Oaks Golf Rd — Move master bath GFI."
+        },
+        {
+          "text": "498 Marion Oaks Golf Rd — Move master bath GFI."
         },
         {
           "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
@@ -330,7 +339,7 @@
             "title": "601 Marion Oaks Golf Rd — Downpipe, sweep & strap",
             "who": "Roberto",
             "address": "601 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103.",
+            "note": "Morgan Weston Development · EXJ Root · SECO Energy · Permit BLDR-26-09-23992 · SECO hold (Dec 21, 12:12 PM ET): meter can installed, sweep and downpipe missing. Install downpipe, sweep and strap, then photo of the full meter can assembly (downpipe, sweep, strap) for SECO at tssnorth@secoenergy.com. Also on the Morgan Weston TUG list: TUG set Mon Nov 16, 2026 · inspection passed Tue Nov 17 · INV-3103. · TASK: Move master bath GFI.",
             "materials": [
               "2-in PVC downpipe × 1 (Schedule 40)",
               "2-in coupling × 1",
@@ -338,7 +347,8 @@
               "2-in straps × 2",
               "2-in male adapter × 1",
               "2-in locknut × 1",
-              "2-in bushing × 1"
+              "2-in bushing × 1",
+              "☐ Move master bath GFI"
             ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/601/",
             "livingSf": 2325,
@@ -349,8 +359,10 @@
             "title": "498 Marion Oaks Golf Rd — Morgan Weston TUG (done)",
             "who": "Roberto",
             "address": "498 Marion Oaks Golf Rd, Ocala, FL 34473",
-            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 ·",
-            "materials": [],
+            "note": "Reference list — Morgan Weston houses we did a TUG on · TUG set Mon Nov 23, 2026 · inspection approved Wed Nov 25 · INV-3108 · TASK: Move master bath GFI.",
+            "materials": [
+              "☐ Move master bath GFI"
+            ],
             "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/498/",
             "purpose": "📸 REMINDER: Send Sanjay a picture after this property."
           },
@@ -394,7 +406,7 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-21T20:30:00-05:00"
+        "updatedAt": "2026-12-21T20:35:00-05:00"
       },
       "tasks": {
         "date": "2026-12-22",
@@ -404,6 +416,12 @@
           },
           {
             "text": "15133 SW 27th Ct — needs 12 AWG wire for GFI."
+          },
+          {
+            "text": "601 Marion Oaks Golf Rd — Move master bath GFI."
+          },
+          {
+            "text": "498 Marion Oaks Golf Rd — Move master bath GFI."
           },
           {
             "text": "TOTAL for 2 downpipe houses — 2-in PVC downpipe × 2 (length not given)"
