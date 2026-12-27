@@ -351,18 +351,31 @@
   body.simple .dpd{border-radius:14px;}
   body.simple #drivect{display:none;}
   body.simple .stop .addr{font-size:15px;}
+
+  /* --- Staged audit fixes (2026-12-27) --- */
+  /* Top bar = the shared 55px navy kit header + gold hairline + white logo (same as Finance / SHARMA360). */
+  header.sk-header{background:#264387;color:#fff;border-bottom:1px solid #F0A846;}
+  header.sk-header .sk-header__title{color:#fff;}
+  header.sk-header .sk-header__btn{color:#fff;}
+  html[data-scheme="dark"] header.sk-header{background:#1a2f61;}
+  /* Floating SHARMA360 corner badge removed: it covered stops and part names. */
+  .wm360{display:none !important;}
+  /* Masthead: drop the repeated big logo + "THE DAY" so the route starts near the top. */
+  .mast .paperlogo, .mast .title, .mast .rule{display:none !important;}
+  .mast{padding:10px 14px 8px !important;}
+  .mast .dateline{font-size:13px;}
 </style>
 </head>
 <body>
 <div class="sk-offline"></div>
 <div id="splash360" role="presentation"><img src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC" width="1400" height="360"></div>
 <script>(function(){try{if(sessionStorage.getItem('md-splash')){var s=document.getElementById('splash360');if(s)s.remove();}}catch(e){}})()</script>
-<img class="wm360" src="sharma360-logo.png" alt="" aria-hidden="true">
-<header class="top"><div class="wrap">
-  <img class="brand360" src="sharma360-logo.png" alt="SHARMA360 — Sharma Electric & HVAC" width="180" height="46">
-  <div class="t"><h1>Roberto's Day</h1><div class="d" id="hdrDate">&nbsp;</div></div>
-  <button class="sk-header__btn" id="gearBtn" aria-label="More" style="margin-left:auto"><svg class="sk-icon"><use href="#i-more"/></svg></button>
+<header class="sk-header"><div class="sk-header__bar">
+  <div class="sk-header__lead"><a class="sk-header__logo" href="./"><img src="https://sharma-kit.sharma-crew.workers.dev/assets/logo-white-header.png" alt="Sharma Electric &amp; HVAC" width="103" height="20"></a></div>
+  <div class="sk-header__title">Roberto's Day</div>
+  <div class="sk-header__trail"><button class="sk-header__btn" id="gearBtn" aria-label="More"><svg class="sk-icon"><use href="#i-more"/></svg></button></div>
 </div></header>
+<span id="hdrDate" hidden></span>
 
 <main class="wrap">
   <nav class="daynav" id="daynav" aria-label="Day" hidden></nav>
@@ -520,14 +533,20 @@ fetch('day.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) 
      or — for any other date — an honestly empty day, so the day mover at the
      top can flip across weeks without ever hitting a wall or an error. */
   const liveDate = (bundle.index || {}).liveDate || ((bundle.live || {}).data || {}).date;
-  let mode = 'live', raw = bundle.live;
-  if (DAYPARAM && DAYPARAM !== liveDate) {
-    if (bundle.days && bundle.days[DAYPARAM]) { mode = 'saved'; raw = bundle.days[DAYPARAM]; }
-    else {
-      mode = 'empty';
-      const dt0 = new Date(DAYPARAM + 'T12:00:00');
-      raw = { data: { date: DAYPARAM, dayLabel: isNaN(dt0) ? DAYPARAM : dt0.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), start: '', stops: [], inspections: [], updatedAt: '' }, tasks: null };
-    }
+  /* Always open on today's real date in Orlando (America/New_York), audit 2026-12-27.
+     The published "live" day is only called live when it IS today. If today has no
+     published route, show today with a "Not published yet" state instead of an old day. */
+  const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const want = DAYPARAM || todayNY;
+  let mode, raw;
+  const liveDay = (bundle.live || {}).data || bundle.live || {};
+  if (want === liveDate && bundle.live) { mode = (liveDate === todayNY) ? 'live' : 'saved'; raw = bundle.live; }
+  else if (bundle.days && bundle.days[want]) { mode = 'saved'; raw = bundle.days[want]; }
+  else if (bundle.live && liveDay.date === want) { mode = (want === todayNY) ? 'live' : 'saved'; raw = bundle.live; }
+  else {
+    mode = 'empty';
+    const dt0 = new Date(want + 'T12:00:00');
+    raw = { data: { date: want, dayLabel: isNaN(dt0) ? want : dt0.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), start: '', stops: [], inspections: [], updatedAt: '' }, tasks: null };
   }
   const d = raw.data || raw;
   const tasksObj = raw.tasks || null;
@@ -556,11 +575,12 @@ const callLabel = c => {
 function render(d, tasksObj, idx, mode) {
   document.body.classList.toggle('simple', !!d.simpleCards);
   const isLive = mode === 'live';
+  const todayNY = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
   const isEmpty = mode === 'empty';
   const liveDate = idx ? idx.liveDate : null;
   const isoOf = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
   const shiftISO = (iso, n) => { const x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() + n); return isoOf(x); };
-  const hrefFor = iso => iso === liveDate ? './' : '?day=' + iso;
+  const hrefFor = iso => iso === todayNY ? './' : '?day=' + iso;
   const stops = d.stops || [];
   const insps = d.inspections || [];
   /* Sanjay's own stops vs crew work — crew shows separately (Sanjay, 2026-11-25) */
@@ -600,7 +620,7 @@ function render(d, tasksObj, idx, mode) {
      Always shown; every date is reachable (unpublished days render empty). */
   {
     const lbl = isNaN(dt) ? (d.dayLabel || d.date || '') : dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    const tag = isLive ? 'Live day' : isEmpty ? 'No published day yet' : 'Saved day';
+    const tag = isLive ? 'Live day' : isEmpty ? (d.date === todayNY ? 'Not published yet' : 'No published day') : (d.date === todayNY ? 'Today' : 'Saved day');
     document.getElementById('daynav').innerHTML =
       '<a href="' + hrefFor(shiftISO(d.date, -1)) + '" aria-label="Previous day">‹ Day</a>' +
       '<div class="dn-cur"><span class="t">' + esc(lbl) + '</span><span class="s">' + tag + '</span></div>' +
