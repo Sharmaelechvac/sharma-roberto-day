@@ -622,6 +622,25 @@ function render(d, tasksObj, idx, mode) {
   const unknownLegs = stops.filter((s, i) => s.driveFromPrev == null && (i > 0 || d.start)).length;
   const lsGet = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  /* Preserve progress saved before the Dec 29 meter stop was inserted as Stop 2. */
+  if (d.date === '2026-12-29' && d.routeRevision === '2026-12-29-inserted-6188') {
+    const mk = 'myday-' + d.date + '-revision';
+    if (lsGet(mk, '') !== d.routeRevision) {
+      const dk = 'myday-' + d.date + '-done', ck = 'myday-' + d.date + '-check';
+      try {
+        const oldDone = lsGet(dk, []), oldChecks = lsGet(ck, []);
+        const nextDone = oldDone.map(i => Number(i) >= 1 ? Number(i) + 1 : Number(i));
+        const nextChecks = oldChecks.map(c => {
+          if (typeof c !== 'string') return c;
+          const m = /^(step|pick|s)([0-9]+)\|(.*)$/s.exec(c);
+          return m && Number(m[2]) >= 1 ? m[1] + (Number(m[2]) + 1) + '|' + m[3] : c;
+        });
+        localStorage.setItem(dk, JSON.stringify(nextDone));
+        localStorage.setItem(ck, JSON.stringify(nextChecks));
+        localStorage.setItem(mk, JSON.stringify(d.routeRevision));
+      } catch {}
+    }
+  }
   const doneSet = new Set(lsGet('myday-' + d.date + '-done', []));
   const checkSet = new Set(lsGet('myday-' + d.date + '-check', []));
   const doneCount = () => stops.filter((_, i) => doneSet.has(i)).length;
