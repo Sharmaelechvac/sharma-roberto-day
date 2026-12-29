@@ -364,6 +364,34 @@
   .mast .paperlogo, .mast .title, .mast .rule{display:none !important;}
   .mast{padding:10px 14px 8px !important;}
   .mast .dateline{font-size:13px;}
+  .tmrw{background:#fff;border:1px solid #d6ddea;border-left:5px solid var(--navy);border-radius:14px;padding:14px;margin:16px 0 4px;}
+  .tmrw .mlabel{border-bottom:none;color:var(--gray);font-size:12px;margin-bottom:2px;}
+  .tmrw-t b{font-size:19px;color:var(--dnavy);}
+  .tmrw .addr{font-size:16px;margin-top:2px;}
+  .tmrw .navrow{margin-top:12px;display:flex;}
+  .tmrw .navrow .btn{flex:1 1 160px;text-align:center;}
+  html[data-scheme="dark"] .tmrw{background:#1c2230;border-color:#2e3850;color:#e6e9f0;}
+  html[data-scheme="dark"] .tmrw-t b{color:#fff;}
+
+  /* Dark mode readability (Dec 29): the kit turns text light, so the day cards go dark too */
+  html[data-scheme="dark"] body{background:#000;color:#f2f2f7;}
+  html[data-scheme="dark"] .rsum, html[data-scheme="dark"] .lead, html[data-scheme="dark"] .col,
+  html[data-scheme="dark"] body.simple .fact.stop, html[data-scheme="dark"] .fact, html[data-scheme="dark"] .days-wrap,
+  html[data-scheme="dark"] .trk, html[data-scheme="dark"] .insp{background:#1c1c1e;border-color:#2e3850;color:#f2f2f7;}
+  html[data-scheme="dark"] .lead h2, html[data-scheme="dark"] .rsum h2, html[data-scheme="dark"] body.simple .stop .nm b,
+  html[data-scheme="dark"] .stop .nm b, html[data-scheme="dark"] .fact b, html[data-scheme="dark"] .col h3{color:#ffffff;}
+  html[data-scheme="dark"] .lead .deck, html[data-scheme="dark"] .stop div, html[data-scheme="dark"] .fact div{color:#e6e9f0;}
+  html[data-scheme="dark"] .stop .job{color:#9db8f0;}
+  html[data-scheme="dark"] .stop .addr, html[data-scheme="dark"] .muted, html[data-scheme="dark"] .tmeta, html[data-scheme="dark"] .mlabel{color:#b4bdd0;}
+  html[data-scheme="dark"] body.simple .steps li, html[data-scheme="dark"] .steps li{background:#2a2f3b;}
+  html[data-scheme="dark"] body.simple .steps li.photo{background:#3a2230;}
+  html[data-scheme="dark"] body.simple .photopill{color:#ffb3c6;}
+  html[data-scheme="dark"] .steps .txt, html[data-scheme="dark"] .task .txt b{color:#f2f2f7;}
+  html[data-scheme="dark"] .daynav, html[data-scheme="dark"] .days-wrap a, html[data-scheme="dark"] .dn-cur .t{color:#f2f2f7;}
+  html[data-scheme="dark"] .mast{color:#e6e9f0;}
+  html[data-scheme="dark"] footer{color:#b4bdd0;}
+  html[data-scheme="dark"] a.tel{color:#8cc4f5;}
+  html[data-scheme="dark"] .daynav .dn-cur .s{color:#3a4256;}
 </style>
 </head>
 <body>
@@ -746,6 +774,15 @@ function render(d, tasksObj, idx, mode) {
     crewIdx.forEach((i, k) => stopCard(stops[i], i, k === 0));
   }
   if (!stops.length) run += '<div class="fact"><div class="k">—</div><div class="muted">No stops on the route.</div></div>';
+  /* Tomorrow preview (optional, data.tomorrow) */
+  if (d.tomorrow && d.tomorrow.address) {
+    const tm = d.tomorrow;
+    run += '<div class="tmrw"><div class="mlabel">' + esc(tm.label || 'Tomorrow') + '</div>' +
+           (tm.title ? '<div class="tmrw-t"><b>' + esc(tm.title) + '</b></div>' : '') +
+           '<div class="addr">' + esc(tm.address) + '</div>' +
+           (tm.note ? '<div>' + telify(tm.note) + '</div>' : '') +
+           '<div class="navrow"><a class="btn" href="' + mapsDir(tm.address) + '">Navigate</a></div></div>';
+  }
   run += '</section>';
 
   /* Column 2 — Inspections, split by trade: Electrical and HVAC separately (Sanjay, 2026-11-17) */
