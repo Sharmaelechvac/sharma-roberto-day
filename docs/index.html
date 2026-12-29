@@ -392,6 +392,279 @@
   html[data-scheme="dark"] footer{color:#b4bdd0;}
   html[data-scheme="dark"] a.tel{color:#8cc4f5;}
   html[data-scheme="dark"] .daynav .dn-cur .s{color:#3a4256;}
+
+  /* ===== Jony Ive Locked UI Tokens & Roberto Photo/Notes + Office Live View ===== */
+  :root{
+    --sharma-navy:#162B5A;
+    --sharma-gold:#E5A93B;
+    --sharma-accent:#264387;
+    --sharma-accent-soft:#A9BCE8;
+    --sharma-emerald:#1E6F50;
+    --sharma-emerald-bg:#E8F5EE;
+    --sharma-emerald-border:#B7DFC9;
+  }
+  header.sk-header{height:55px;min-height:55px;background:#162B5A;color:#fff;border-bottom:1px solid #E5A93B;}
+  header.sk-header .sk-header__bar{height:55px;min-height:55px;}
+  html[data-scheme="dark"] header.sk-header{background:#162B5A;border-bottom:1px solid #E5A93B;}
+  .rb-office-hdr-btn{
+    appearance:none;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.1);color:#fff;
+    font:600 12px/1 var(--body);padding:0 10px;height:32px;min-height:32px;border-radius:8px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;margin-right:6px;white-space:nowrap;
+  }
+  .rb-office-hdr-btn:active{background:rgba(255,255,255,.22);}
+  .rb-office-hdr-btn.is-active{background:#E5A93B;border-color:#E5A93B;color:#162B5A;}
+
+  /* Dark mode SHARMA360 tokens (#111622 / #181F2E / #2A3347) */
+  html[data-scheme="dark"] body{background:#111622;color:#F3F6FC;}
+  html[data-scheme="dark"] .rsum,
+  html[data-scheme="dark"] .lead,
+  html[data-scheme="dark"] .col,
+  html[data-scheme="dark"] body.simple .fact.stop,
+  html[data-scheme="dark"] .fact,
+  html[data-scheme="dark"] .days-wrap,
+  html[data-scheme="dark"] .daynav a,
+  html[data-scheme="dark"] .daynav .dn-cur,
+  html[data-scheme="dark"] .trk,
+  html[data-scheme="dark"] .insp,
+  html[data-scheme="dark"] .mast{background:#181F2E;border-color:#2A3347;color:#F3F6FC;}
+  html[data-scheme="dark"] .daynav .dn-cur .s{color:#A9BCE8;}
+  html[data-scheme="dark"] .stop .job{color:#A9BCE8;}
+  html[data-scheme="dark"] .stop .addr,
+  html[data-scheme="dark"] .muted,
+  html[data-scheme="dark"] .mlabel{color:#B9C6DF;}
+  html[data-scheme="dark"] .navrow .btn{border-color:#2A3347;background:#111622;color:#F3F6FC;}
+  html[data-scheme="dark"] .navrow .btn.solid{background:#264387;border-color:#264387;color:#fff;}
+
+  /* Toast banner */
+  .rb-toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1200;
+    background:#162B5A;color:#fff;border:1px solid #E5A93B;border-radius:10px;
+    padding:12px 16px;font:600 14px/1.3 var(--body);box-shadow:0 8px 24px rgba(0,0,0,.22);
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+
+  /* Per-stop dirty-hands field UX */
+  .fact.stop.done, body.simple .fact.stop.done{opacity:1 !important;}
+  .fact.stop.done .nm b{opacity:.65;}
+  .fact.stop.done .rb-field-wrap, .fact.stop.done .rb-actions, .fact.stop.done .rb-btn{opacity:1 !important;}
+  .rb-field-wrap{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  html[data-scheme="dark"] .rb-field-wrap{border-top-color:#2A3347;}
+
+  /* 64x64 rounded-square thumbnail strip */
+  .rb-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+  .rb-thumbs::-webkit-scrollbar{display:none;}
+  .rb-thumbs:empty{display:none;padding:0;}
+  .rb-thumb{
+    position:relative;flex:0 0 64px;width:64px;height:64px;border-radius:8px;overflow:hidden;
+    border:1px solid var(--line);background:#e9eef8;padding:0;cursor:pointer;
+  }
+  html[data-scheme="dark"] .rb-thumb{border-color:#2A3347;background:#111622;}
+  .rb-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .rb-thumb-badge{
+    position:absolute;right:4px;bottom:4px;width:20px;height:20px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--body);
+    color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35);
+  }
+  .rb-thumb-badge.ok{background:#1E6F50;}
+  .rb-thumb-badge.syncing{background:#264387;}
+  .rb-thumb-badge.err{background:#B42318;}
+  .rb-spin{
+    width:11px;height:11px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+    border-radius:50%;animation:rbspin .75s linear infinite;display:block;
+  }
+  @keyframes rbspin{to{transform:rotate(360deg);}}
+
+  /* Single-line tap-to-expand Field Note tucked above action row */
+  .rb-note-wrap{margin-bottom:10px;position:relative;}
+  .rb-note-input{
+    width:100%;min-height:44px;height:44px;padding:10px 12px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;
+    border:1px solid var(--line);background:#F8FAFD;color:#111827;
+    font:500 15px/1.35 var(--body);resize:none;transition:height .15s ease, border-color .15s ease, background .15s ease;
+    display:block;
+  }
+  .rb-note-input::placeholder{color:#52607A;}
+  .rb-note-input.has-text{height:auto;min-height:44px;overflow:hidden;}
+  .rb-note-input:focus{outline:none;border-color:#264387;background:#fff;min-height:76px;}
+  html[data-scheme="dark"] .rb-note-input{background:#111622;border-color:#2A3347;color:#F3F6FC;}
+  html[data-scheme="dark"] .rb-note-input::placeholder{color:#8FA2C6;}
+  html[data-scheme="dark"] .rb-note-input:focus{border-color:#A9BCE8;background:#0D121D;}
+  .rb-note-status{
+    font:600 12px/1 var(--body);color:#1E6F50;margin-top:4px;min-height:14px;display:block;
+  }
+  html[data-scheme="dark"] .rb-note-status{color:#7EE0B5;}
+
+  /* 2-button dirty-hands action row (min-height 48px) */
+  .rb-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:stretch;}
+  .rb-btn{
+    appearance:none;min-height:48px;padding:10px 12px;border-radius:10px;
+    font:700 15px/1.2 var(--body);cursor:pointer;display:inline-flex;align-items:center;
+    justify-content:center;gap:6px;text-align:center;border:1px solid transparent;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rb-btn-photo{background:#264387;color:#fff;border-color:#162B5A;}
+  .rb-btn-photo:active{background:#162B5A;}
+  html[data-scheme="dark"] .rb-btn-photo{background:#264387;color:#fff;border-color:#A9BCE8;}
+  .rb-btn-done{background:#fff;color:#162B5A;border-color:#264387;}
+  .rb-btn-done:active{background:#EEF2FA;}
+  html[data-scheme="dark"] .rb-btn-done{background:#111622;color:#F3F6FC;border-color:#A9BCE8;}
+  .rb-done-pill{
+    min-height:48px;padding:8px 10px;border-radius:10px;
+    background:var(--sharma-emerald-bg);border:1px solid var(--sharma-emerald-border);color:#134E38;
+    display:flex;align-items:center;justify-content:space-between;gap:6px;font:700 14px/1.2 var(--body);
+  }
+  html[data-scheme="dark"] .rb-done-pill{background:#132E24;border-color:#275C47;color:#A7F3D0;}
+  .rb-undo-link{
+    appearance:none;background:none;border:0;color:inherit;text-decoration:underline;
+    font:600 13px/1 var(--body);cursor:pointer;padding:6px 4px;opacity:.85;
+  }
+
+  /* ===== Office Live View (#office) ===== */
+  .rb-office-root{max-width:1120px;margin:0 auto;padding:8px 0 28px;}
+  .rb-pass-card{
+    max-width:360px;margin:36px auto;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:24px 20px;text-align:center;box-shadow:0 4px 18px rgba(22,43,90,.06);
+  }
+  html[data-scheme="dark"] .rb-pass-card{background:#181F2E;border-color:#2A3347;color:#F3F6FC;}
+  .rb-pass-card h2{font:700 20px/1.2 var(--head);color:#162B5A;margin:0 0 6px;}
+  html[data-scheme="dark"] .rb-pass-card h2{color:#fff;}
+  .rb-pass-card p{font:500 14px/1.4 var(--body);color:#4A5568;margin:0 0 18px;}
+  html[data-scheme="dark"] .rb-pass-card p{color:#B9C6DF;}
+  .rb-pass-input{
+    width:100%;height:52px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);
+    background:#F8FAFD;color:#111827;font:700 22px/1 var(--mono);letter-spacing:.28em;
+    text-align:center;margin-bottom:12px;
+  }
+  .rb-pass-input:focus{outline:none;border-color:#264387;background:#fff;}
+  html[data-scheme="dark"] .rb-pass-input{background:#111622;border-color:#2A3347;color:#fff;}
+  .rb-pass-err{color:#B42318;font:600 13px/1.35 var(--body);min-height:18px;margin-top:8px;}
+  html[data-scheme="dark"] .rb-pass-err{color:#FDA29B;}
+
+  /* Office top bar + 3-stat tabular strip */
+  .rb-off-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+  .rb-off-title{font:700 22px/1.15 var(--head);color:#162B5A;}
+  html[data-scheme="dark"] .rb-off-title{color:#fff;}
+  .rb-off-sub{font:500 14px/1.3 var(--body);color:#4A5568;}
+  html[data-scheme="dark"] .rb-off-sub{color:#B9C6DF;}
+  .rb-off-bar-acts{display:flex;gap:8px;flex-wrap:wrap;}
+  .rb-off-mini-btn{
+    appearance:none;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:#162B5A;font:600 14px/1 var(--body);cursor:pointer;
+  }
+  html[data-scheme="dark"] .rb-off-mini-btn{background:#181F2E;border-color:#2A3347;color:#F3F6FC;}
+
+  .rb-stats-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+  .rb-stat-card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 12px;
+  }
+  html[data-scheme="dark"] .rb-stat-card{background:#181F2E;border-color:#2A3347;}
+  .rb-stat-lbl{font:600 12px/1.2 var(--body);text-transform:uppercase;letter-spacing:.06em;color:#4A5568;margin-bottom:4px;}
+  html[data-scheme="dark"] .rb-stat-lbl{color:#A9BCE8;}
+  .rb-stat-val{font:700 clamp(18px,4.5vw,24px)/1.15 var(--head);font-variant-numeric:tabular-nums;color:#162B5A;white-space:nowrap;}
+  html[data-scheme="dark"] .rb-stat-val{color:#fff;}
+
+  /* Office stop cards */
+  .rb-off-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  @media (min-width:960px){ .rb-off-grid{grid-template-columns:1fr 1fr;} }
+  .rb-off-card{
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;
+    display:flex;flex-direction:column;gap:10px;
+  }
+  html[data-scheme="dark"] .rb-off-card{background:#181F2E;border-color:#2A3347;}
+  .rb-off-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .rb-off-stop-num{font:700 12px/1 var(--mono);color:#264387;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;}
+  html[data-scheme="dark"] .rb-off-stop-num{color:#A9BCE8;}
+  .rb-off-stop-title{font:700 18px/1.2 var(--head);color:#111827;}
+  html[data-scheme="dark"] .rb-off-stop-title{color:#fff;}
+  .rb-off-stop-addr{font:500 14px/1.35 var(--body);color:#4A5568;margin-top:2px;}
+  html[data-scheme="dark"] .rb-off-stop-addr{color:#B9C6DF;}
+  .rb-pill{
+    flex:none;font:700 12px/1 var(--body);padding:6px 10px;border-radius:999px;white-space:nowrap;
+  }
+  .rb-pill-done{background:var(--sharma-emerald-bg);color:#134E38;border:1px solid var(--sharma-emerald-border);}
+  html[data-scheme="dark"] .rb-pill-done{background:#132E24;color:#A7F3D0;border-color:#275C47;}
+  .rb-pill-open{background:#EEF2FA;color:#162B5A;border:1px solid #C9D6F0;}
+  html[data-scheme="dark"] .rb-pill-open{background:#222C42;color:#A9BCE8;border-color:#2A3347;}
+
+  /* Quiet proof line: Timestamp ET · GPS verified + Map link */
+  .rb-proof-line{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    font:500 13px/1.35 var(--body);color:#334155;background:#F8FAFD;border:1px solid var(--line);
+    border-radius:8px;padding:8px 10px;
+  }
+  html[data-scheme="dark"] .rb-proof-line{background:#111622;border-color:#2A3347;color:#D6E0F5;}
+  .rb-proof-ok{color:#1E6F50;font-weight:700;}
+  html[data-scheme="dark"] .rb-proof-ok{color:#7EE0B5;}
+  .rb-map-lnk{color:#264387;font-weight:700;text-decoration:none;white-space:nowrap;}
+  html[data-scheme="dark"] .rb-map-lnk{color:#A9BCE8;}
+
+  .rb-off-note{
+    font:500 15px/1.45 var(--body);color:#111827;background:#FFFDF7;border-left:3px solid #E5A93B;
+    padding:8px 12px;border-radius:0 8px 8px 0;
+  }
+  html[data-scheme="dark"] .rb-off-note{background:#1F2433;color:#F3F6FC;border-left-color:#E5A93B;}
+  .rb-off-note-empty{font:500 14px/1.4 var(--body);color:#64748B;font-style:italic;}
+  html[data-scheme="dark"] .rb-off-note-empty{color:#8FA2C6;}
+
+  /* 3-column square photo grid */
+  .rb-photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .rb-grid-tile{
+    position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;border:1px solid var(--line);
+    background:#EEF2FA;padding:0;cursor:pointer;
+  }
+  html[data-scheme="dark"] .rb-grid-tile{border-color:#2A3347;background:#111622;}
+  .rb-grid-tile img{width:100%;height:100%;object-fit:cover;display:block;}
+  .rb-grid-cap{
+    position:absolute;left:0;right:0;bottom:0;padding:4px 6px;
+    background:linear-gradient(transparent,rgba(16,24,40,.78));color:#fff;
+    font:600 11px/1.15 var(--mono);text-align:left;
+  }
+
+  /* Device Pairing & Access panel */
+  .rb-dev-panel{
+    margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;
+  }
+  html[data-scheme="dark"] .rb-dev-panel{background:#181F2E;border-color:#2A3347;}
+  .rb-dev-panel h3{font:700 16px/1.2 var(--head);color:#162B5A;margin:0 0 6px;}
+  html[data-scheme="dark"] .rb-dev-panel h3{color:#fff;}
+  .rb-pair-box{
+    margin-top:12px;padding:12px;border-radius:10px;background:#F8FAFD;border:1px solid #C9D6F0;
+  }
+  html[data-scheme="dark"] .rb-pair-box{background:#111622;border-color:#2A3347;}
+  .rb-pair-url{
+    font:500 12px/1.4 var(--mono);word-break:break-all;color:#162B5A;margin-bottom:8px;
+  }
+  html[data-scheme="dark"] .rb-pair-url{color:#A9BCE8;}
+  .rb-dev-list{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;}
+  .rb-dev-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;
+    padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#F8FAFD;
+  }
+  .rb-dev-row > div{min-width:0;flex:1 1 auto;}
+  html[data-scheme="dark"] .rb-dev-row{background:#111622;border-color:#2A3347;}
+  .rb-btn-danger{
+    appearance:none;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #F04438;
+    background:#FEF3F2;color:#B42318;font:700 13px/1 var(--body);cursor:pointer;
+    white-space:nowrap;flex-shrink:0;
+  }
+  html[data-scheme="dark"] .rb-btn-danger{background:#3A1719;color:#FDA29B;border-color:#B42318;}
+
+  /* Full-res Lightbox */
+  .rb-lightbox{
+    position:fixed;inset:0;z-index:1500;background:rgba(10,16,30,.92);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;
+  }
+  .rb-lightbox img{
+    max-width:100%;max-height:76vh;border-radius:10px;object-fit:contain;box-shadow:0 12px 36px rgba(0,0,0,.5);
+  }
+  .rb-lb-meta{
+    margin-top:12px;color:#fff;text-align:center;font:500 14px/1.4 var(--body);max-width:600px;
+  }
+  .rb-lb-close{
+    position:fixed;top:16px;right:16px;min-width:48px;min-height:48px;border-radius:999px;
+    border:1px solid rgba(255,255,255,.35);background:rgba(22,43,90,.85);color:#fff;
+    font:700 22px/1 var(--body);cursor:pointer;
+  }
+
 </style>
 </head>
 <body>
@@ -401,7 +674,7 @@
 <header class="sk-header"><div class="sk-header__bar">
   <div class="sk-header__lead"><a class="sk-header__logo" href="./"><img src="https://sharma-kit.sharma-crew.workers.dev/assets/logo-white-header.png" alt="Sharma Electric &amp; HVAC" width="103" height="20"></a></div>
   <div class="sk-header__title">Roberto's Day</div>
-  <div class="sk-header__trail"><button class="sk-header__btn" id="gearBtn" aria-label="More"><svg class="sk-icon"><use href="#i-more"/></svg></button></div>
+  <div class="sk-header__trail"><button class="rb-office-hdr-btn" id="officeViewBtn" type="button" aria-label="Office Live View">Office</button><button class="sk-header__btn" id="gearBtn" aria-label="More"><svg class="sk-icon"><use href="#i-more"/></svg></button></div>
 </div></header>
 <span id="hdrDate" hidden></span>
 
@@ -416,6 +689,7 @@
       <button class="btn" type="button" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
+  <section id="officeRoot" class="rb-office-root" hidden></section>
 </main>
 
 <footer><div class="wrap">
@@ -784,6 +1058,18 @@ function render(d, tasksObj, idx, mode) {
       });
       run += '</ul></div>';
     }
+    run += '<div class="rb-field-wrap" data-stop-wrap="' + i + '">' +
+      '<div class="rb-thumbs" id="rb-thumbs-' + i + '" aria-label="Stop photos"></div>' +
+      '<div class="rb-note-wrap">' +
+        '<textarea class="rb-note-input" id="rb-note-' + i + '" data-stop-note="' + i + '" rows="1" placeholder="Add quick note..." aria-label="Field note for stop ' + (i + 1) + '"></textarea>' +
+        '<span class="rb-note-status" id="rb-note-st-' + i + '" aria-live="polite"></span>' +
+      '</div>' +
+      '<div class="rb-actions">' +
+        '<button type="button" class="rb-btn rb-btn-photo" data-add-photo="' + i + '">+ Add Photo</button>' +
+        '<div class="rb-done-slot" id="rb-done-slot-' + i + '"></div>' +
+      '</div>' +
+      '<input type="file" accept="image/*" capture="environment" class="rb-file-inp" id="rb-file-' + i + '" data-stop-file="' + i + '" hidden>' +
+    '</div>';
     run += '</div></div>';
   };
   ownIdx.forEach((i, k) => stopCard(stops[i], i, k === 0));
@@ -907,6 +1193,8 @@ function render(d, tasksObj, idx, mode) {
     paintCounts();
   };
   paintDay();
+  window.__RB_DAY__ = { d, stops, doneSet, checkSet, paintDay, lsGet, lsSet };
+  if (window.RB_SYNC && typeof window.RB_SYNC.onRender === 'function') { window.RB_SYNC.onRender(window.__RB_DAY__); }
 
   app.addEventListener('click', e => {
     const p = e.target.closest('.plus');
@@ -938,6 +1226,7 @@ function render(d, tasksObj, idx, mode) {
       if (cb.checked) doneSet.add(i); else doneSet.delete(i);
       lsSet('myday-' + d.date + '-done', [...doneSet]);
       paintDay();
+      if (window.RB_SYNC && typeof window.RB_SYNC.onDoneToggle === 'function') { window.RB_SYNC.onDoneToggle(i, cb.checked); }
     }
   });
 }
@@ -1175,5 +1464,826 @@ document.addEventListener("DOMContentLoaded", function(){
   var wait = setInterval(function () { var el = $('trkMap'); if (el) { clearInterval(wait); boot(el); } }, 600);
 })();
 </script>
+
+<script>
+/* ============================================================================
+ * Roberto's Day — Private Photo Upload, Field Notes, Zero-PIN Pairing & Office Live View
+ * ============================================================================ */
+(function () {
+  'use strict';
+
+  // Configure live API endpoint via window.ROBERTO_API_BASE or ?api= (same-origin/dev testing)
+  const qs = new URLSearchParams(location.search);
+  const API_BASE = String(
+    window.ROBERTO_API_BASE ||
+    qs.get('api') ||
+    localStorage.getItem('rb-api-base') ||
+    'https://sharma-roberto-day-api.sharma-crew.workers.dev'
+  ).replace(/\/+$/, '');
+
+  const CREW_KEY = 'rb-crew-device';
+  const OFFICE_KEY = 'rb-office-session';
+
+  const state = {
+    dayCtx: null,
+    device: readJson(CREW_KEY, null),
+    officeToken: readOfficeToken(),
+    stopStates: {},      // { [stopId]: { done, doneAt, fieldNote } }
+    photosByStop: {},    // { [stopId]: [{ id, url, status, uploadedAt, caption, gpsLat, gpsLon }] }
+    blobUrls: new Map(), // photoId -> objectURL
+    officeMode: location.hash === '#office' || qs.get('view') === 'office',
+    officeData: null,
+    officeDevices: [],
+    lastPairLink: null
+  };
+
+  function readJson(k, fallback) {
+    try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; }
+  }
+  function writeJson(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+  }
+  function readOfficeToken() {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(OFFICE_KEY));
+      if (s && s.token && s.expiresAt && Date.parse(s.expiresAt) > Date.now()) return s.token;
+    } catch {}
+    return null;
+  }
+  function saveOfficeToken(token, expiresAt) {
+    state.officeToken = token;
+    try { sessionStorage.setItem(OFFICE_KEY, JSON.stringify({ token, expiresAt })); } catch {}
+  }
+  function clearOfficeToken() {
+    state.officeToken = null;
+    try { sessionStorage.removeItem(OFFICE_KEY); } catch {}
+  }
+
+  function autoGrowNote(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(44, el.scrollHeight) + 'px';
+  }
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function fmtTimeET(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function showToast(msg, ms) {
+    const prev = document.querySelector('.rb-toast');
+    if (prev) prev.remove();
+    const el = document.createElement('div');
+    el.className = 'rb-toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, ms || 3400);
+  }
+
+  // ---- 1. Zero-PIN #pair= fragment exchange (never ?token= in URL) ----
+  async function checkPairFragment() {
+    const hash = location.hash || '';
+    if (!hash.startsWith('#pair=')) return;
+    const pairToken = decodeURIComponent(hash.slice(6)).trim();
+    // Immediately strip token from URL history before network call
+    try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    if (!pairToken || !API_BASE) return;
+
+    try {
+      const res = await fetch(API_BASE + '/api/pair/exchange', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pairToken })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.deviceToken) {
+        showToast(data.error || 'Pairing link expired — ask office for a fresh link.', 5000);
+        return;
+      }
+      state.device = {
+        deviceToken: data.deviceToken,
+        deviceId: data.deviceId,
+        crewName: data.crewName || 'Roberto',
+        deviceLabel: data.deviceLabel || 'Roberto Phone'
+      };
+      writeJson(CREW_KEY, state.device);
+      showToast('Phone paired — live photo & note sync active.');
+      if (state.dayCtx) await syncCrewToday();
+    } catch {
+      showToast('Could not reach sync server — check signal and try again.', 4500);
+    }
+  }
+
+  // ---- 2. Authenticated photo fetch -> Blob URL (private R2 proxy) ----
+  async function loadPhotoBlobUrl(photoId, useOffice) {
+    if (state.blobUrls.has(photoId)) return state.blobUrls.get(photoId);
+    if (!API_BASE) return null;
+    const tok = useOffice ? state.officeToken : (state.device && state.device.deviceToken);
+    if (!tok) return null;
+    try {
+      const res = await fetch(API_BASE + '/api/photos/' + encodeURIComponent(photoId), {
+        headers: { Authorization: 'Bearer ' + tok }
+      });
+      if (!res.ok) return null;
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      state.blobUrls.set(photoId, url);
+      return url;
+    } catch {
+      return null;
+    }
+  }
+
+  // ---- 3. Client-side EXIF strip (canvas re-encode) + GPS capture ----
+  function captureGps() {
+    return new Promise(resolve => {
+      if (!navigator.geolocation) return resolve(null);
+      navigator.geolocation.getCurrentPosition(
+        pos => resolve({
+          lat: pos.coords.latitude,
+          lon: pos.coords.longitude,
+          accuracyM: Math.round(pos.coords.accuracy || 0)
+        }),
+        () => resolve(null),
+        { enableHighAccuracy: true, timeout: 4500, maximumAge: 30000 }
+      );
+    });
+  }
+
+  async function stripExifToJpeg(file) {
+    // Re-encoding via Canvas guarantees raw EXIF metadata is stripped before upload
+    return new Promise(resolve => {
+      const img = new Image();
+      const tmpUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          const maxDim = 2048;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          canvas.toBlob(blob => {
+            URL.revokeObjectURL(tmpUrl);
+            if (blob) {
+              resolve({ blob, exifStripped: true, previewUrl: URL.createObjectURL(blob) });
+            } else {
+              resolve({ blob: file, exifStripped: false, previewUrl: URL.createObjectURL(file) });
+            }
+          }, 'image/jpeg', 0.86);
+        } catch {
+          URL.revokeObjectURL(tmpUrl);
+          resolve({ blob: file, exifStripped: false, previewUrl: URL.createObjectURL(file) });
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(tmpUrl);
+        resolve({ blob: file, exifStripped: false, previewUrl: URL.createObjectURL(file) });
+      };
+      img.src = tmpUrl;
+    });
+  }
+
+  // ---- 4. Roberto's Field View Rendering & Sync ----
+  function renderStopDoneSlot(i) {
+    const slot = document.getElementById('rb-done-slot-' + i);
+    if (!slot || !state.dayCtx) return;
+    const isDone = state.dayCtx.doneSet.has(i);
+    const st = state.stopStates[String(i)] || {};
+    if (isDone) {
+      const when = st.doneAt ? ' · ' + fmtTimeET(st.doneAt) : '';
+      slot.innerHTML =
+        '<div class="rb-done-pill">' +
+          '<span>Done' + escHtml(when) + '</span>' +
+          '<button type="button" class="rb-undo-link" data-undo-done="' + i + '">Undo</button>' +
+        '</div>';
+    } else {
+      slot.innerHTML = '<button type="button" class="rb-btn rb-btn-done" data-mark-done="' + i + '">Mark Done</button>';
+    }
+  }
+
+  function renderStopThumbs(i) {
+    const strip = document.getElementById('rb-thumbs-' + i);
+    if (!strip) return;
+    const list = state.photosByStop[String(i)] || [];
+    strip.innerHTML = list.map((p, idx) => {
+      const badge = p.status === 'syncing'
+        ? '<span class="rb-thumb-badge syncing" aria-label="Uploading"><span class="rb-spin"></span></span>'
+        : p.status === 'err'
+          ? '<span class="rb-thumb-badge err" aria-label="Upload failed">!</span>'
+          : '<span class="rb-thumb-badge ok" aria-label="Saved">✓</span>';
+      const src = p.previewUrl || state.blobUrls.get(p.id) || '';
+      return '<button type="button" class="rb-thumb" data-open-photo="' + escHtml(p.id) + '" data-stop-idx="' + i + '" data-photo-idx="' + idx + '" aria-label="View jobsite photo">' +
+        (src ? '<img src="' + escHtml(src) + '" alt="Jobsite photo">' : '<span style="font-size:11px;color:#52607A">Photo</span>') +
+        badge +
+      '</button>';
+    }).join('');
+  }
+
+  async function hydrateStopPhotoBlobs(i, useOffice) {
+    const list = state.photosByStop[String(i)] || [];
+    for (const p of list) {
+      if (!p.previewUrl && !state.blobUrls.has(p.id) && p.id) {
+        const url = await loadPhotoBlobUrl(p.id, useOffice);
+        if (url) renderStopThumbs(i);
+      }
+    }
+  }
+
+  async function syncCrewToday() {
+    if (!API_BASE || !state.device || !state.device.deviceToken || !state.dayCtx) return;
+    try {
+      const res = await fetch(API_BASE + '/api/crew/today', {
+        headers: { Authorization: 'Bearer ' + state.device.deviceToken }
+      });
+      if (res.status === 401) {
+        showToast('Device access expired — ask office for a fresh link.', 4500);
+        return;
+      }
+      if (!res.ok) return;
+      const data = await res.json();
+      const { d, stops, doneSet, paintDay, lsSet } = state.dayCtx;
+
+      // Merge server stop states
+      Object.entries(data.stopStates || {}).forEach(([sid, st]) => {
+        state.stopStates[sid] = st;
+        const idx = Number(sid);
+        if (Number.isInteger(idx)) {
+          if (st.done) doneSet.add(idx); else doneSet.delete(idx);
+          const topCb = document.querySelector('input[data-done="' + idx + '"]');
+          if (topCb) topCb.checked = Boolean(st.done);
+          const noteEl = document.getElementById('rb-note-' + idx);
+          if (noteEl && document.activeElement !== noteEl) { noteEl.value = st.fieldNote || ''; noteEl.classList.toggle('has-text', Boolean(st.fieldNote)); autoGrowNote(noteEl); }
+        }
+      });
+      lsSet('myday-' + d.date + '-done', [...doneSet]);
+      paintDay();
+
+      // Merge server photos
+      Object.entries(data.photosByStop || {}).forEach(([sid, list]) => {
+        state.photosByStop[sid] = list.map(p => ({ ...p, status: 'ok' }));
+      });
+
+      stops.forEach((_, i) => {
+        renderStopDoneSlot(i);
+        renderStopThumbs(i);
+        hydrateStopPhotoBlobs(i, false);
+      });
+    } catch {
+      // Offline / weak signal fallback — local state stays intact
+    }
+  }
+
+  async function pushStopState(i, patch) {
+    if (!state.dayCtx) return;
+    const sid = String(i);
+    const cur = state.stopStates[sid] || { done: false, doneAt: null, fieldNote: '' };
+    const next = { ...cur, ...patch };
+    state.stopStates[sid] = next;
+
+    // Persist locally as offline backup
+    const date = state.dayCtx.d.date;
+    writeJson('rb-local-state-' + date, state.stopStates);
+
+    if (!API_BASE || !state.device || !state.device.deviceToken) return true;
+    try {
+      const res = await fetch(API_BASE + '/api/crew/stops/' + encodeURIComponent(sid), {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + state.device.deviceToken
+        },
+        body: JSON.stringify({
+          done: next.done,
+          doneAt: next.doneAt,
+          fieldNote: next.fieldNote
+        })
+      });
+      return res.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function handlePhotoSelected(i, file) {
+    if (!file) return;
+    const sid = String(i);
+    const capturedAt = new Date().toISOString();
+    const tempId = 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+
+    // Run EXIF strip + GPS capture in parallel
+    const [stripped, gps] = await Promise.all([stripExifToJpeg(file), captureGps()]);
+
+    if (!state.photosByStop[sid]) state.photosByStop[sid] = [];
+    const entry = {
+      id: tempId,
+      stopId: sid,
+      previewUrl: stripped.previewUrl,
+      status: API_BASE && state.device && state.device.deviceToken ? 'syncing' : 'ok',
+      uploadedAt: capturedAt
+    };
+    state.photosByStop[sid].push(entry);
+    renderStopThumbs(i);
+
+    if (!API_BASE || !state.device || !state.device.deviceToken) {
+      showToast('Photo saved on device (connect office link for live sync).');
+      return;
+    }
+
+    const fd = new FormData();
+    fd.append('photo', stripped.blob, 'jobsite.jpg');
+    fd.append('captured_at', capturedAt);
+    fd.append('exif_stripped', stripped.exifStripped ? '1' : '0');
+    if (gps) {
+      fd.append('gps_lat', String(gps.lat));
+      fd.append('gps_lon', String(gps.lon));
+      fd.append('gps_accuracy_m', String(gps.accuracyM));
+    }
+
+    try {
+      const res = await fetch(API_BASE + '/api/crew/stops/' + encodeURIComponent(sid) + '/photos', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + state.device.deviceToken },
+        body: fd
+      });
+      const data = await res.json();
+      if (!res.ok || !data.photo) {
+        entry.status = 'err';
+        renderStopThumbs(i);
+        showToast(data.error || 'Upload failed — check signal and retry.', 4500);
+        return;
+      }
+      entry.id = data.photo.id;
+      entry.uploadedAt = data.photo.uploadedAt;
+      entry.status = 'ok';
+      state.blobUrls.set(entry.id, stripped.previewUrl);
+      renderStopThumbs(i);
+    } catch {
+      entry.status = 'err';
+      renderStopThumbs(i);
+      showToast('Weak signal — photo could not upload yet.', 4500);
+    }
+  }
+
+  function openLightbox({ url, title, uploadedAt, gpsLat, gpsLon, showGps }) {
+    const prev = document.querySelector('.rb-lightbox');
+    if (prev) prev.remove();
+    const box = document.createElement('div');
+    box.className = 'rb-lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    const hasGps = showGps && typeof gpsLat === 'number' && typeof gpsLon === 'number';
+    const mapUrl = hasGps ? 'https://maps.google.com/?q=' + encodeURIComponent(gpsLat + ',' + gpsLon) : '';
+    box.innerHTML =
+      '<button type="button" class="rb-lb-close" aria-label="Close">×</button>' +
+      '<img src="' + escHtml(url) + '" alt="Jobsite photo">' +
+      '<div class="rb-lb-meta">' +
+        '<div><b>' + escHtml(title || 'Jobsite Photo') + '</b></div>' +
+        '<div>' + escHtml(fmtTimeET(uploadedAt)) + ' ET' +
+          (hasGps ? ' · <span class="rb-proof-ok">GPS verified</span> · <a class="rb-map-lnk" style="color:#E5A93B" target="_blank" rel="noopener" href="' + escHtml(mapUrl) + '">View Map ↗</a>' : '') +
+        '</div>' +
+      '</div>';
+    box.addEventListener('click', e => {
+      if (e.target === box || e.target.closest('.rb-lb-close')) box.remove();
+    });
+    document.body.appendChild(box);
+  }
+
+  // ---- 5. Office Live View (#office) ----
+  function setOfficeMode(on) {
+    state.officeMode = Boolean(on);
+    const appEl = document.getElementById('app');
+    const daynav = document.getElementById('daynav');
+    const weeknav = document.getElementById('weeknav');
+    const util = document.getElementById('util');
+    const officeRoot = document.getElementById('officeRoot');
+    const hdrBtn = document.getElementById('officeViewBtn');
+
+    if (appEl) appEl.hidden = state.officeMode;
+    if (daynav) daynav.hidden = state.officeMode;
+    if (weeknav) weeknav.hidden = state.officeMode;
+    if (util) util.hidden = state.officeMode;
+    if (officeRoot) officeRoot.hidden = !state.officeMode;
+    if (hdrBtn) {
+      hdrBtn.classList.toggle('is-active', state.officeMode);
+      hdrBtn.textContent = state.officeMode ? 'Route' : 'Office';
+    }
+
+    if (state.officeMode) {
+      if (location.hash !== '#office') {
+        try { history.replaceState(null, '', location.pathname + location.search + '#office'); } catch {}
+      }
+      renderOfficeView();
+    } else if (location.hash === '#office') {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch {}
+    }
+  }
+
+  async function loadOfficeData() {
+    if (!API_BASE || !state.officeToken) return;
+    const dateParam = state.dayCtx && state.dayCtx.d && state.dayCtx.d.date ? ('?date=' + encodeURIComponent(state.dayCtx.d.date)) : '';
+    try {
+      const [dayRes, devRes] = await Promise.all([
+        fetch(API_BASE + '/api/office/day' + dateParam, { headers: { Authorization: 'Bearer ' + state.officeToken } }),
+        fetch(API_BASE + '/api/office/devices', { headers: { Authorization: 'Bearer ' + state.officeToken } })
+      ]);
+      if (dayRes.status === 401) {
+        clearOfficeToken();
+        renderOfficeView();
+        return;
+      }
+      if (dayRes.ok) state.officeData = await dayRes.json();
+      if (devRes.ok) {
+        const dj = await devRes.json();
+        state.officeDevices = dj.devices || [];
+      }
+      renderOfficeView();
+      // Hydrate authenticated Office photo blobs
+      const pbs = (state.officeData && state.officeData.photosByStop) || {};
+      for (const list of Object.values(pbs)) {
+        for (const p of list) {
+          if (!state.blobUrls.has(p.id)) {
+            const u = await loadPhotoBlobUrl(p.id, true);
+            if (u) {
+              const img = document.querySelector('img[data-office-photo="' + p.id + '"]');
+              if (img) img.src = u;
+            }
+          }
+        }
+      }
+    } catch {
+      showToast('Could not refresh office feed.');
+    }
+  }
+
+  function renderOfficeView() {
+    const root = document.getElementById('officeRoot');
+    if (!root) return;
+
+    // Minimal centered numeric passcode card (zero clutter)
+    if (!state.officeToken) {
+      root.innerHTML =
+        '<div class="rb-pass-card">' +
+          '<h2>Office Live View</h2>' +
+          '<p>Enter office passcode to view live jobsite photos, notes, and GPS proof.</p>' +
+          '<form id="rbOfficeLoginForm" autocomplete="off">' +
+            '<input type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" class="rb-pass-input" id="rbOfficePass" placeholder="••••••" aria-label="Office passcode" required>' +
+            '<button type="submit" class="rb-btn rb-btn-photo" style="width:100%">Unlock Office View</button>' +
+            '<div class="rb-pass-err" id="rbOfficeErr" aria-live="polite"></div>' +
+          '</form>' +
+        '</div>';
+
+      const form = document.getElementById('rbOfficeLoginForm');
+      if (form) {
+        form.addEventListener('submit', async e => {
+          e.preventDefault();
+          const inp = document.getElementById('rbOfficePass');
+          const errEl = document.getElementById('rbOfficeErr');
+          const code = (inp && inp.value || '').trim();
+          if (!code) return;
+          if (!API_BASE) {
+            if (errEl) errEl.textContent = 'Sync server URL not configured yet.';
+            return;
+          }
+          if (errEl) errEl.textContent = '';
+          try {
+            const res = await fetch(API_BASE + '/api/office/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ passcode: code })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.token) {
+              if (errEl) errEl.textContent = data.error || 'Invalid passcode.';
+              return;
+            }
+            saveOfficeToken(data.token, data.expiresAt);
+            await loadOfficeData();
+          } catch {
+            if (errEl) errEl.textContent = 'Could not reach sync server.';
+          }
+        });
+      }
+      return;
+    }
+
+    const od = state.officeData || { stats: { stopsDone: 0, stopsTotal: 0, photoCount: 0, lastSyncAt: null }, stopStates: {}, photosByStop: {} };
+    const routeData = (od.route && (od.route.data || od.route)) || (state.dayCtx && state.dayCtx.d) || { dayLabel: 'Today', stops: [] };
+    const stops = routeData.stops || [];
+    const stats = od.stats || {};
+    const stopsTotal = stats.stopsTotal || stops.length;
+    const stopsDone = stats.stopsDone || 0;
+    const photoCount = stats.photoCount || 0;
+    const lastSyncStr = stats.lastSyncAt ? fmtTimeET(stats.lastSyncAt) : '—';
+
+    let cardsHtml = '';
+    stops.forEach((s, i) => {
+      const sid = String(i);
+      const st = (od.stopStates && od.stopStates[sid]) || {};
+      const photos = (od.photosByStop && od.photosByStop[sid]) || [];
+      const pill = st.done
+        ? '<span class="rb-pill rb-pill-done">Done' + (st.doneAt ? ' · ' + escHtml(fmtTimeET(st.doneAt)) : '') + '</span>'
+        : '<span class="rb-pill rb-pill-open">In Progress</span>';
+
+      // Quiet proof line: Timestamp ET · GPS verified + View Map link (no raw lat/long wall)
+      const gpsPhoto = photos.find(p => typeof p.gpsLat === 'number' && typeof p.gpsLon === 'number');
+      const latestTs = (photos.length ? photos[photos.length - 1].uploadedAt : null) || st.updatedAt || st.doneAt;
+      let proofHtml = '';
+      if (gpsPhoto) {
+        const mapUrl = 'https://maps.google.com/?q=' + encodeURIComponent(gpsPhoto.gpsLat + ',' + gpsPhoto.gpsLon);
+        proofHtml =
+          '<div class="rb-proof-line">' +
+            '<span>' + escHtml(fmtTimeET(gpsPhoto.capturedAt || gpsPhoto.uploadedAt)) + ' ET · <span class="rb-proof-ok">GPS verified</span></span>' +
+            '<a class="rb-map-lnk" href="' + escHtml(mapUrl) + '" target="_blank" rel="noopener">View Map ↗</a>' +
+          '</div>';
+      } else if (latestTs) {
+        proofHtml = '<div class="rb-proof-line"><span>Last activity ' + escHtml(fmtTimeET(latestTs)) + ' ET</span></div>';
+      }
+
+      const noteHtml = st.fieldNote
+        ? '<div class="rb-off-note">' + escHtml(st.fieldNote) + '</div>'
+        : '<div class="rb-off-note-empty">No field note yet.</div>';
+
+      const photosHtml = photos.length
+        ? '<div class="rb-photo-grid">' + photos.map((p, idx) => {
+            const cached = state.blobUrls.get(p.id) || '';
+            return '<button type="button" class="rb-grid-tile" data-office-open="' + escHtml(p.id) + '" data-stop-idx="' + i + '" data-photo-idx="' + idx + '">' +
+              '<img data-office-photo="' + escHtml(p.id) + '" src="' + escHtml(cached) + '" alt="Jobsite photo">' +
+              '<span class="rb-grid-cap">' + escHtml(fmtTimeET(p.capturedAt || p.uploadedAt)) + '</span>' +
+            '</button>';
+          }).join('') + '</div>'
+        : '';
+
+      cardsHtml +=
+        '<article class="rb-off-card">' +
+          '<div class="rb-off-card-top">' +
+            '<div>' +
+              '<div class="rb-off-stop-num">STOP ' + (i + 1) + '</div>' +
+              '<div class="rb-off-stop-title">' + escHtml(s.title || 'Stop ' + (i + 1)) + '</div>' +
+              '<div class="rb-off-stop-addr">' + escHtml(s.address || '') + '</div>' +
+            '</div>' +
+            pill +
+          '</div>' +
+          proofHtml +
+          noteHtml +
+          photosHtml +
+        '</article>';
+    });
+
+    const pairHtml = state.lastPairLink
+      ? '<div class="rb-pair-box">' +
+          '<div class="rb-pair-url" id="rbPairUrlTxt">' + escHtml(state.lastPairLink.pairUrl) + '</div>' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
+            '<span class="muted" style="font-size:13px">Single-use · Expires in 30 min · Zero PIN for Roberto</span>' +
+            '<button type="button" class="rb-off-mini-btn" id="rbCopyPairBtn">Copy Link</button>' +
+          '</div>' +
+        '</div>'
+      : '';
+
+    const activeDevices = (state.officeDevices || []).filter(d => !d.revoked_at);
+    const devListHtml = activeDevices.length
+      ? '<ul class="rb-dev-list">' + activeDevices.map(dev =>
+          '<li class="rb-dev-row">' +
+            '<div><b>' + escHtml(dev.device_label || dev.crew_name) + '</b><div class="muted" style="font-size:13px">Last seen ' + escHtml(fmtTimeET(dev.last_seen_at || dev.created_at)) + ' ET</div></div>' +
+            '<button type="button" class="rb-btn-danger" data-revoke-dev="' + escHtml(dev.id) + '">Revoke Device</button>' +
+          '</li>'
+        ).join('') + '</ul>'
+      : '<div class="muted" style="font-size:14px;margin-top:10px">No active crew phones paired yet.</div>';
+
+    root.innerHTML =
+      '<div class="rb-off-bar">' +
+        '<div>' +
+          '<div class="rb-off-title">Office Live View</div>' +
+          '<div class="rb-off-sub">' + escHtml(routeData.dayLabel || od.dayDate || 'Today') + ' · Roberto</div>' +
+        '</div>' +
+        '<div class="rb-off-bar-acts">' +
+          '<button type="button" class="rb-off-mini-btn" id="rbOffRefreshBtn">Refresh</button>' +
+          '<button type="button" class="rb-off-mini-btn" id="rbOffSignOutBtn">Lock</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rb-stats-3">' +
+        '<div class="rb-stat-card"><div class="rb-stat-lbl">Stops Done</div><div class="rb-stat-val">' + stopsDone + ' / ' + stopsTotal + '</div></div>' +
+        '<div class="rb-stat-card"><div class="rb-stat-lbl">Photos</div><div class="rb-stat-val">' + photoCount + '</div></div>' +
+        '<div class="rb-stat-card"><div class="rb-stat-lbl">Last Sync ET</div><div class="rb-stat-val">' + escHtml(lastSyncStr) + '</div></div>' +
+      '</div>' +
+      '<div class="rb-off-grid">' + cardsHtml + '</div>' +
+      '<section class="rb-dev-panel">' +
+        '<h3>Roberto Phone Access</h3>' +
+        '<p class="muted" style="font-size:14px;margin-bottom:12px">Send a one-time private link to Roberto — no PIN or password needed on his phone.</p>' +
+        '<button type="button" class="rb-btn rb-btn-photo" id="rbGenPairBtn">Generate Roberto Private Link</button>' +
+        pairHtml +
+        devListHtml +
+      '</section>';
+
+    // Wire Office controls
+    const refBtn = document.getElementById('rbOffRefreshBtn');
+    if (refBtn) refBtn.addEventListener('click', loadOfficeData);
+    const outBtn = document.getElementById('rbOffSignOutBtn');
+    if (outBtn) outBtn.addEventListener('click', () => { clearOfficeToken(); renderOfficeView(); });
+
+    const genBtn = document.getElementById('rbGenPairBtn');
+    if (genBtn) {
+      genBtn.addEventListener('click', async () => {
+        try {
+          const res = await fetch(API_BASE + '/api/office/pair', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + state.officeToken, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ crewName: 'Roberto', deviceLabel: 'Roberto Phone' })
+          });
+          const data = await res.json();
+          if (res.ok && data.pairUrl) {
+            state.lastPairLink = data;
+            renderOfficeView();
+            showToast('Private pairing link generated (valid 30 min).');
+          }
+        } catch {
+          showToast('Could not generate link.');
+        }
+      });
+    }
+
+    const copyBtn = document.getElementById('rbCopyPairBtn');
+    if (copyBtn && state.lastPairLink) {
+      copyBtn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(state.lastPairLink.pairUrl); showToast('Link copied.'); }
+        catch { showToast('Tap and hold the link to copy.'); }
+      });
+    }
+
+    root.querySelectorAll('[data-revoke-dev]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-revoke-dev');
+        try {
+          await fetch(API_BASE + '/api/office/devices/' + encodeURIComponent(id) + '/revoke', {
+            method: 'POST',
+            headers: { Authorization: 'Bearer ' + state.officeToken }
+          });
+          showToast('Device revoked.');
+          await loadOfficeData();
+        } catch {
+          showToast('Could not revoke device.');
+        }
+      });
+    });
+
+    root.querySelectorAll('[data-office-open]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const pid = btn.getAttribute('data-office-open');
+        const sIdx = Number(btn.getAttribute('data-stop-idx'));
+        const pIdx = Number(btn.getAttribute('data-photo-idx'));
+        const p = ((od.photosByStop || {})[String(sIdx)] || [])[pIdx];
+        const url = state.blobUrls.get(pid) || await loadPhotoBlobUrl(pid, true);
+        if (url && p) {
+          openLightbox({
+            url,
+            title: (stops[sIdx] && stops[sIdx].title) || ('Stop ' + (sIdx + 1)),
+            uploadedAt: p.capturedAt || p.uploadedAt,
+            gpsLat: p.gpsLat,
+            gpsLon: p.gpsLon,
+            showGps: true
+          });
+        }
+      });
+    });
+  }
+
+  // ---- 6. Global Event Delegation for Roberto's Field Controls ----
+  document.addEventListener('click', e => {
+    const officeBtn = e.target.closest('#officeViewBtn');
+    if (officeBtn) {
+      setOfficeMode(!state.officeMode);
+      if (state.officeMode && state.officeToken) loadOfficeData();
+      return;
+    }
+    const addPhotoBtn = e.target.closest('[data-add-photo]');
+    if (addPhotoBtn) {
+      const i = addPhotoBtn.getAttribute('data-add-photo');
+      const inp = document.getElementById('rb-file-' + i);
+      if (inp) inp.click();
+      return;
+    }
+    const markDoneBtn = e.target.closest('[data-mark-done]');
+    if (markDoneBtn && state.dayCtx) {
+      const i = Number(markDoneBtn.getAttribute('data-mark-done'));
+      state.dayCtx.doneSet.add(i);
+      const cb = document.querySelector('input[data-done="' + i + '"]');
+      if (cb) cb.checked = true;
+      state.dayCtx.lsSet('myday-' + state.dayCtx.d.date + '-done', [...state.dayCtx.doneSet]);
+      state.dayCtx.paintDay();
+      const nowIso = new Date().toISOString();
+      pushStopState(i, { done: true, doneAt: nowIso });
+      renderStopDoneSlot(i);
+      return;
+    }
+    const undoBtn = e.target.closest('[data-undo-done]');
+    if (undoBtn && state.dayCtx) {
+      const i = Number(undoBtn.getAttribute('data-undo-done'));
+      state.dayCtx.doneSet.delete(i);
+      const cb = document.querySelector('input[data-done="' + i + '"]');
+      if (cb) cb.checked = false;
+      state.dayCtx.lsSet('myday-' + state.dayCtx.d.date + '-done', [...state.dayCtx.doneSet]);
+      state.dayCtx.paintDay();
+      pushStopState(i, { done: false, doneAt: null });
+      renderStopDoneSlot(i);
+      return;
+    }
+    const thumbBtn = e.target.closest('[data-open-photo]');
+    if (thumbBtn && state.dayCtx) {
+      const sIdx = Number(thumbBtn.getAttribute('data-stop-idx'));
+      const pIdx = Number(thumbBtn.getAttribute('data-photo-idx'));
+      const p = (state.photosByStop[String(sIdx)] || [])[pIdx];
+      const url = p && (p.previewUrl || state.blobUrls.get(p.id));
+      if (url) {
+        openLightbox({
+          url,
+          title: (state.dayCtx.stops[sIdx] && state.dayCtx.stops[sIdx].title) || ('Stop ' + (sIdx + 1)),
+          uploadedAt: p.uploadedAt,
+          showGps: false
+        });
+      }
+    }
+  });
+
+  document.addEventListener('change', e => {
+    const fileInp = e.target.closest('[data-stop-file]');
+    if (fileInp && fileInp.files && fileInp.files[0]) {
+      const i = Number(fileInp.getAttribute('data-stop-file'));
+      const f = fileInp.files[0];
+      fileInp.value = '';
+      handlePhotoSelected(i, f);
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const noteEl = e.target.closest('[data-stop-note]');
+    if (noteEl) { noteEl.classList.toggle('has-text', Boolean(noteEl.value.trim())); autoGrowNote(noteEl); }
+  });
+
+  document.addEventListener('focusout', async e => {
+    const noteEl = e.target.closest('[data-stop-note]');
+    if (!noteEl) return;
+    const i = Number(noteEl.getAttribute('data-stop-note'));
+    const val = noteEl.value.trim();
+    const cur = (state.stopStates[String(i)] || {}).fieldNote || '';
+    if (val === cur) return;
+    const stEl = document.getElementById('rb-note-st-' + i);
+    if (stEl) stEl.textContent = 'Saving…';
+    const ok = await pushStopState(i, { fieldNote: val });
+    if (stEl) {
+      stEl.textContent = ok ? 'Saved' : 'Saved on phone';
+      setTimeout(() => { if (stEl.textContent === 'Saved' || stEl.textContent === 'Saved on phone') stEl.textContent = ''; }, 2400);
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#office') {
+      setOfficeMode(true);
+      if (state.officeToken) loadOfficeData();
+    } else if (location.hash.startsWith('#pair=')) {
+      checkPairFragment();
+    }
+  });
+
+  window.RB_SYNC = {
+    onRender(ctx) {
+      state.dayCtx = ctx;
+      const savedLocal = readJson('rb-local-state-' + ctx.d.date, {});
+      state.stopStates = { ...savedLocal, ...state.stopStates };
+      ctx.stops.forEach((_, i) => {
+        const st = state.stopStates[String(i)] || {};
+        const noteEl = document.getElementById('rb-note-' + i);
+        if (noteEl && st.fieldNote) { noteEl.value = st.fieldNote; noteEl.classList.add('has-text'); autoGrowNote(noteEl); }
+        renderStopDoneSlot(i);
+        renderStopThumbs(i);
+      });
+      syncCrewToday();
+      if (state.officeMode) {
+        setOfficeMode(true);
+        if (state.officeToken) loadOfficeData();
+      }
+    },
+    onDoneToggle(i, checked) {
+      pushStopState(i, { done: checked, doneAt: checked ? new Date().toISOString() : null });
+      renderStopDoneSlot(i);
+    }
+  };
+
+  checkPairFragment();
+})();
+</script>
+
 </body>
 </html>
