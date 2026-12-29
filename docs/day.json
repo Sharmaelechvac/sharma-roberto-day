@@ -24,6 +24,24 @@
           "materials": []
         },
         {
+          "title": "6188 SW 154th Place Rd — Install meter",
+          "who": "Roberto",
+          "address": "6188 SW 154th Place Rd, Ocala, FL",
+          "purpose": "Morgan Weston Development",
+          "note": "📷 Reminder: take pictures of everything and send them to Sanjay.",
+          "chips": [
+            {
+              "k": "down",
+              "t": "⚡ Install meter"
+            }
+          ],
+          "steps": [
+            "⚡ Install meter",
+            "📷 Take pictures of everything and send them to Sanjay"
+          ],
+          "materials": []
+        },
+        {
           "title": "McKay Residence — Homeowner Extras Change Order",
           "who": "Roberto",
           "address": "5111 Valley Oak St, Weirsdale, FL",
@@ -62,19 +80,19 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-29T08:15:00-05:00",
+      "updatedAt": "2026-12-29T13:10:31-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
           [
             "📍",
-            "3",
-            "stops"
+            "4",
+            "Stops"
           ],
           [
             "⚡",
-            "1",
-            "TUG install"
+            "2",
+            "Meter / TUG installs"
           ],
           [
             "🏠",
@@ -90,15 +108,21 @@
             "16463 SE 89th Terrace, Summerfield"
           ],
           [
+            "down",
+            "⚡",
+            "Stop 2: Install meter",
+            "6188 SW 154th Place Rd, Ocala · Morgan Weston Development"
+          ],
+          [
             "gfi",
             "🏠",
-            "Stop 2: McKay homeowner extras",
+            "Stop 3: McKay homeowner extras",
             "5111 Valley Oak St, Weirsdale"
           ],
           [
             "photo",
             "⚠️",
-            "Stop 3: Rehfeldt solo check",
+            "Stop 4: Rehfeldt solo check",
             "Do not knock"
           ],
           [
@@ -115,7 +139,8 @@
         "title": "Maitland commercial demo start",
         "address": "2250 Lucien Way, Maitland, FL",
         "note": "Clear for the commercial demo start (Suite 305 FiveShine / Ellie & Suite 301 Metro Consulting)."
-      }
+      },
+      "routeRevision": "2026-12-29-inserted-6188"
     },
     "tasks": {
       "date": "2026-12-29",
@@ -560,6 +585,24 @@
             "materials": []
           },
           {
+            "title": "6188 SW 154th Place Rd — Install meter",
+            "who": "Roberto",
+            "address": "6188 SW 154th Place Rd, Ocala, FL",
+            "purpose": "Morgan Weston Development",
+            "note": "📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "chips": [
+              {
+                "k": "down",
+                "t": "⚡ Install meter"
+              }
+            ],
+            "steps": [
+              "⚡ Install meter",
+              "📷 Take pictures of everything and send them to Sanjay"
+            ],
+            "materials": []
+          },
+          {
             "title": "McKay Residence — Homeowner Extras Change Order",
             "who": "Roberto",
             "address": "5111 Valley Oak St, Weirsdale, FL",
@@ -598,19 +641,19 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-29T08:15:00-05:00",
+        "updatedAt": "2026-12-29T13:10:31-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
             [
               "📍",
-              "3",
-              "stops"
+              "4",
+              "Stops"
             ],
             [
               "⚡",
-              "1",
-              "TUG install"
+              "2",
+              "Meter / TUG installs"
             ],
             [
               "🏠",
@@ -626,15 +669,21 @@
               "16463 SE 89th Terrace, Summerfield"
             ],
             [
+              "down",
+              "⚡",
+              "Stop 2: Install meter",
+              "6188 SW 154th Place Rd, Ocala · Morgan Weston Development"
+            ],
+            [
               "gfi",
               "🏠",
-              "Stop 2: McKay homeowner extras",
+              "Stop 3: McKay homeowner extras",
               "5111 Valley Oak St, Weirsdale"
             ],
             [
               "photo",
               "⚠️",
-              "Stop 3: Rehfeldt solo check",
+              "Stop 4: Rehfeldt solo check",
               "Do not knock"
             ],
             [
@@ -651,7 +700,8 @@
           "title": "Maitland commercial demo start",
           "address": "2250 Lucien Way, Maitland, FL",
           "note": "Clear for the commercial demo start (Suite 305 FiveShine / Ellie & Suite 301 Metro Consulting)."
-        }
+        },
+        "routeRevision": "2026-12-29-inserted-6188"
       },
       "tasks": {
         "date": "2026-12-29",
