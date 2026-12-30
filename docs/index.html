@@ -665,6 +665,27 @@
     font:700 22px/1 var(--body);cursor:pointer;
   }
 
+
+  .stop-drawing{margin:14px 0;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#fff;}
+  .stop-drawing .stop-drawing-title{padding:12px 12px 4px;font-size:18px;font-weight:800;color:#142448!important;}
+  .stop-drawing .stop-drawing-caption{padding:0 12px 10px;font-size:14px;color:#475569!important;}
+  .stop-drawing-open{display:block;width:100%;padding:0;margin:0;border:0;background:#fff;cursor:zoom-in;touch-action:manipulation;}
+  .stop-drawing-open img{display:block;width:100%;height:auto;background:#fff;}
+  .stop-drawing .stop-drawing-hint{padding:11px 12px;background:#142448;color:#fff!important;text-align:center;font-weight:700;font-size:15px;}
+  .drawing-dialog{position:fixed;inset:0;margin:0;padding:0;border:0;width:100vw;width:100dvw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#111827;color:#fff;}
+  .drawing-dialog[open]{display:flex;flex-direction:column;}
+  .drawing-dialog::backdrop{background:#111827;}
+  .drawing-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:#142448;flex:none;}
+  .drawing-toolbar button{min-width:44px;min-height:44px;padding:6px 10px;border:1px solid #ffffff66;border-radius:9px;background:#243961;color:#fff;font:700 16px/1.2 system-ui,sans-serif;cursor:pointer;}
+  .drawing-toolbar .drawing-close{margin-left:auto;background:#fff;color:#111827;}
+  .drawing-stage{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#fff;touch-action:pan-x pan-y;text-align:center;}
+  .drawing-stage img{display:block;max-width:none;height:auto;margin:0 auto;background:#fff;}
+  .drawing-toolbar-title{width:100%;font:700 15px/1.3 system-ui,sans-serif;color:#fff;}
+  .drawing-toolbar{display:grid;grid-template-columns:44px 1fr 44px 1.25fr 1.35fr;}
+  .drawing-toolbar-title{grid-column:1 / 5;grid-row:1;align-self:center;}
+  .drawing-toolbar .drawing-close{grid-column:5;grid-row:1;margin:0;}
+  .drawing-toolbar button{padding-left:5px;padding-right:5px;font-size:14px;}
+  .drawing-toolbar [data-z="out"], .drawing-toolbar [data-z="in"]{font-size:20px;}
 </style>
 </head>
 <body>
@@ -1032,6 +1053,13 @@ function render(d, tasksObj, idx, mode) {
     if (t.job) run += '<div class="job">' + esc(t.job) + '</div>';
     run += '<div class="addr">' + esc(s.address || '') + '</div>';
     run += rChipsHTML(s.chips);
+    if (s.drawing && s.drawing.src) {
+      run += '<div class="stop-drawing"><div class="stop-drawing-title">📐 ' + esc(s.drawing.title || 'Drawing') + '</div>' +
+        '<a class="stop-drawing-open" data-drawing href="' + esc(s.drawing.src) + '" target="_blank" rel="noopener" data-drawing-title="' + esc(s.drawing.title || 'Drawing') + '" data-drawing-mckay="' + (s.drawing.src === 'plans/mckay-a2-from-brooke.svg' ? '1' : '0') + '">' +
+        '<img src="' + esc(s.drawing.src) + '" alt="' + esc(s.drawing.title || 'Drawing') + '" decoding="async">' +
+        '<div class="stop-drawing-hint">Tap to enlarge &amp; zoom</div></a>' +
+        (s.drawing.caption ? '<div class="stop-drawing-caption" style="padding-top:10px">' + esc(s.drawing.caption) + '</div>' : '') + '</div>';
+    }
     if (s.who && !d.simpleCards) run += '<div><b>' + esc(s.who) + '</b></div>';
     if (s.purpose) run += '<div>' + telify(s.purpose) + '</div>';
     if (s.note) run += '<div>' + telify(s.note) + '</div>';
@@ -1044,7 +1072,7 @@ function render(d, tasksObj, idx, mode) {
     const jobUrl = s.trackUrl || (b && b.link);
     run += '<div class="navrow"><a class="btn" data-nav="' + i + '" href="' + mapsDir(s.address, i === o0 ? d.start : undefined) + '">Navigate</a>' +
            (jobUrl ? '<a class="lnk" href="' + esc(jobUrl) + '">SHARMATRACK job page</a>' : '') +
-           (s.drawingsUrl ? '<a class="lnk" href="' + esc(s.drawingsUrl) + '">Drawings</a>' : '') + '</div>';
+           (s.drawingsUrl && !s.drawing ? '<a class="lnk" href="' + esc(s.drawingsUrl) + '">Drawings</a>' : '') + '</div>';
     if (b) run += '<div class="brand">' + (b.logo ? '<img src="' + b.logo + '" alt="' + esc(b.alt) + '">' : '<span class="bbadge">' + esc(b.badge) + '</span>') + '</div>';
     run += rPickupHTML(s.pickup, i, checkSet);
     run += rStepsHTML(s.steps, i, checkSet);
@@ -2285,5 +2313,105 @@ document.addEventListener("DOMContentLoaded", function(){
 })();
 </script>
 
+
+<script>
+(() => {
+  let active = null;
+  let lastFocus = null;
+  function openDrawing(link) {
+    if (active) active.close();
+    lastFocus = link;
+    const dlg = document.createElement('dialog');
+    dlg.className = 'drawing-dialog';
+    dlg.setAttribute('aria-label', link.dataset.drawingTitle || 'Drawing');
+    dlg.innerHTML = '<div class="drawing-toolbar"><div class="drawing-toolbar-title"></div>' +
+      '<button type="button" data-z="out" aria-label="Zoom out">−</button>' +
+      '<button type="button" data-z="fit">Fit</button>' +
+      '<button type="button" data-z="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" data-z="left">Electrical</button>' +
+      '<button type="button" data-z="right">Floor plan</button>' +
+      '<button type="button" class="drawing-close" data-z="close">Close</button></div>' +
+      '<div class="drawing-stage"><img alt=""></div>';
+    dlg.querySelector('.drawing-toolbar-title').textContent = link.dataset.drawingTitle || 'Drawing';
+    const stage = dlg.querySelector('.drawing-stage');
+    const img = stage.querySelector('img');
+    img.alt = link.dataset.drawingTitle || 'Drawing';
+    img.src = link.getAttribute('href');
+    let zoom = 1;
+    const setZoom = (z, cx, cy) => {
+      if (cx == null) cx = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(img.offsetWidth, 1);
+      if (cy == null) cy = (stage.scrollTop + stage.clientHeight / 2) / Math.max(img.offsetHeight, 1);
+      zoom = Math.max(1, Math.min(16, z));
+      const ratio = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1.5;
+      const fit = Math.min(stage.clientWidth, stage.clientHeight * ratio);
+      img.style.width = (fit * zoom) + 'px';
+      stage.scrollLeft = cx * img.offsetWidth - stage.clientWidth / 2;
+      stage.scrollTop = cy * img.offsetHeight - stage.clientHeight / 2;
+    };
+    const setMckay = link.dataset.drawingMckay === '1';
+    if (!setMckay) dlg.querySelectorAll('[data-z="left"],[data-z="right"]').forEach(e => e.remove());
+    const goRegion = side => {
+      const w = stage.clientWidth;
+      const ratio = (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : 1.5;
+      const fit = Math.min(stage.clientWidth, stage.clientHeight * ratio);
+      const targetWidth = side === 'left' ? w / .40 : w / .52;
+      setZoom(targetWidth / fit, side === 'left' ? .225 : .65, .34);
+    };
+    dlg.querySelector('.drawing-toolbar').addEventListener('click', e => {
+      const btn = e.target.closest('[data-z]');
+      if (!btn) return;
+      const z = btn.dataset.z;
+      if (z === 'close') dlg.close();
+      else if (z === 'fit') setZoom(1, .5, .5);
+      else if (z === 'left' || z === 'right') goRegion(z);
+      else setZoom(z === 'in' ? zoom * 1.6 : zoom / 1.6);
+    });
+    let pinch = null;
+    const dist = t => Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+    stage.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        const r = img.getBoundingClientRect();
+        pinch = {d:dist(e.touches),z:zoom,
+          x:((e.touches[0].clientX+e.touches[1].clientX)/2-r.left)/r.width,
+          y:((e.touches[0].clientY+e.touches[1].clientY)/2-r.top)/r.height};
+      }
+    }, {passive:true});
+    stage.addEventListener('touchmove', e => {
+      if (pinch && e.touches.length === 2) {
+        e.preventDefault();
+        setZoom(pinch.z * dist(e.touches) / pinch.d, pinch.x, pinch.y);
+      }
+    }, {passive:false});
+    stage.addEventListener('touchend', e => { if(e.touches.length < 2) pinch=null; });
+    stage.addEventListener('touchcancel', () => { pinch=null; });
+    img.addEventListener('dblclick', e => {
+      const r=img.getBoundingClientRect();
+      setZoom(zoom > 1.2 ? 1 : 3,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+    });
+    const resize = () => setZoom(zoom);
+    window.addEventListener('resize',resize);
+    dlg.addEventListener('close', () => {
+      window.removeEventListener('resize',resize);
+      dlg.remove();
+      if(active===dlg) active=null;
+      document.documentElement.style.overflow='';
+      if(lastFocus) lastFocus.focus({preventScroll:true});
+    });
+    document.body.appendChild(dlg);
+    active=dlg;
+    dlg.showModal();
+    document.documentElement.style.overflow='hidden';
+    setZoom(1,.5,.5);
+    img.addEventListener('load',()=>setZoom(zoom),{once:true});
+  }
+  document.addEventListener('click', e => {
+    const link=e.target.closest('a[data-drawing]');
+    if(!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if(typeof HTMLDialogElement==='undefined') return;
+    e.preventDefault();
+    openDrawing(link);
+  });
+})();
+</script>
 </body>
 </html>

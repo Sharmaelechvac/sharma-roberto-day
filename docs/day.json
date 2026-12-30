@@ -24,7 +24,13 @@
             "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
             "📷 Take pictures of everything and send them to Sanjay"
           ],
-          "materials": []
+          "materials": [],
+          "drawingsUrl": "plans/mckay-a2-from-brooke.svg",
+          "drawing": {
+            "src": "plans/mckay-a2-from-brooke.svg",
+            "title": "McKay drawing from Brooke",
+            "caption": "Original A-2 · Electrical plan and floor plan"
+          }
         },
         {
           "title": "15133 SW 27th Ct — Downpipe Strap Repair",
@@ -48,7 +54,7 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-30T16:42:55-05:00",
+      "updatedAt": "2026-12-30T17:06:22-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -680,7 +686,13 @@
               "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
               "📷 Take pictures of everything and send them to Sanjay"
             ],
-            "materials": []
+            "materials": [],
+            "drawingsUrl": "plans/mckay-a2-from-brooke.svg",
+            "drawing": {
+              "src": "plans/mckay-a2-from-brooke.svg",
+              "title": "McKay drawing from Brooke",
+              "caption": "Original A-2 · Electrical plan and floor plan"
+            }
           },
           {
             "title": "15133 SW 27th Ct — Downpipe Strap Repair",
@@ -704,7 +716,7 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-30T16:42:55-05:00",
+        "updatedAt": "2026-12-30T17:06:22-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
