@@ -2,51 +2,16 @@
   "bundle": "sharma-my-day-v1",
   "live": {
     "data": {
-      "date": "2026-12-29",
-      "dayLabel": "Tuesday, December 29",
+      "date": "2026-12-31",
+      "dayLabel": "Thursday, December 31",
       "start": "",
       "stops": [
         {
-          "title": "Ocala / Summerfield TUG — Meter Install",
-          "who": "Roberto",
-          "address": "16463 SE 89th Terrace, Summerfield, FL",
-          "purpose": "Infinity Homes — Florence 2 · Permit BLDR-26-09-24223",
-          "note": "Confirm with Sanjay if a different Ocala TUG lot applies before rolling.",
-          "chips": [
-            {
-              "k": "down",
-              "t": "⚡ TUG · Meter install"
-            }
-          ],
-          "steps": [
-            "⚡ Install temporary underground (TUG) at the meter location"
-          ],
-          "materials": []
-        },
-        {
-          "title": "6188 SW 154th Place Rd — Install meter",
-          "who": "Roberto",
-          "address": "6188 SW 154th Place Rd, Ocala, FL",
-          "purpose": "Morgan Weston Development",
-          "note": "📷 Reminder: take pictures of everything and send them to Sanjay.",
-          "chips": [
-            {
-              "k": "down",
-              "t": "⚡ Install meter"
-            }
-          ],
-          "steps": [
-            "⚡ Install meter",
-            "📷 Take pictures of everything and send them to Sanjay"
-          ],
-          "materials": []
-        },
-        {
           "title": "McKay Residence — Homeowner Extras Change Order",
           "who": "Roberto",
-          "address": "5111 Valley Oak St, Weirsdale, FL",
-          "purpose": "LCI Built · Brooke Springstead 352-603-4403",
-          "note": "Approved homeowner extras change order (materials included, approved by Brooke Dec 28).",
+          "address": "5111 Valley Oak St, Weirsdale, FL 32195",
+          "purpose": "LCI Built · Brooke Springstead 352-603-4403 · Permit BLDR-26-07-20555",
+          "note": "Approved homeowner extras change order (materials included, approved by Brooke Dec 28). Continue and finish the remaining work. 📷 Reminder: take pictures of everything and send them to Sanjay.",
           "chips": [
             {
               "k": "gfi",
@@ -56,103 +21,78 @@
           "steps": [
             "💡 4 corner flood lights (each corner of house), switch in garage",
             "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
-            "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)"
+            "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
+            "📷 Take pictures of everything and send them to Sanjay"
           ],
           "materials": []
         },
         {
-          "title": "Rehfeldt Garage — Solo Panel & Underground Check",
+          "title": "15133 SW 27th Ct — Downpipe Strap Repair",
           "who": "Roberto",
-          "address": "38675 Grays Airport Rd, Lady Lake, FL",
-          "purpose": "LCI Built · Brooke Springstead 352-603-4403",
-          "note": "~7 mi / 12–15 min from McKay. Solo check of existing electrical panel and detached garage area for underground feed / rough readiness. No gate code needed (\"good to go\" per Brooke Dec 28). ⚠️ Homeowner just had a baby — solo visit only, do not knock or schedule a meeting.",
+          "address": "15133 SW 27th Ct, Ocala, FL 34473",
+          "purpose": "Morgan Weston Development · Wendell Caliman · Permit BLDR-26-09-25416",
+          "note": "One downpipe strap is missing and another is loose. 📷 Reminder: take pictures of everything and send them to Sanjay.",
           "chips": [
             {
-              "k": "photo",
-              "t": "⚠️ Solo visit · Do not knock"
+              "k": "down",
+              "t": "🔧 Downpipe straps"
             }
           ],
           "steps": [
-            "🔍 Check existing electrical panel and detached garage area for underground feed / rough readiness",
-            "🚫 Solo visit only — do not knock or schedule a meeting"
+            "🔧 Tighten the loose downpipe strap",
+            "🔧 Bring and install a replacement downpipe strap",
+            "📷 Take pictures of everything and send them to Sanjay"
           ],
-          "materials": []
+          "materials": [],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-29T13:10:31-05:00",
+      "updatedAt": "2026-12-30T16:42:55-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
           [
             "📍",
-            "4",
+            "2",
             "Stops"
           ],
           [
-            "⚡",
-            "2",
-            "Meter / TUG installs"
+            "🏠",
+            "1",
+            "LCI Built homes"
           ],
           [
-            "🏠",
-            "2",
-            "LCI Built homes"
+            "🔧",
+            "1",
+            "Downpipe repair"
           ]
         ],
         "chips": [
           [
-            "down",
-            "⚡",
-            "Stop 1: TUG at meter",
-            "16463 SE 89th Terrace, Summerfield"
-          ],
-          [
-            "down",
-            "⚡",
-            "Stop 2: Install meter",
-            "6188 SW 154th Place Rd, Ocala · Morgan Weston Development"
-          ],
-          [
             "gfi",
             "🏠",
-            "Stop 3: McKay homeowner extras",
+            "Stop 1: Finish McKay homeowner extras",
             "5111 Valley Oak St, Weirsdale"
           ],
           [
-            "photo",
-            "⚠️",
-            "Stop 4: Rehfeldt solo check",
-            "Do not knock"
-          ],
-          [
-            "check",
-            "📅",
-            "Tomorrow · Wed, Dec 30",
-            "2250 Lucien Way, Maitland — commercial demo start"
+            "down",
+            "🔧",
+            "Stop 2: Downpipe strap repair",
+            "15133 SW 27th Ct, Ocala · Morgan Weston Development"
           ]
         ]
       },
       "simpleCards": true,
-      "tomorrow": {
-        "label": "Tomorrow · Wednesday, December 30",
-        "title": "Maitland commercial demo start",
-        "address": "2250 Lucien Way, Maitland, FL",
-        "note": "Clear for the commercial demo start (Suite 305 FiveShine / Ellie & Suite 301 Metro Consulting)."
-      },
-      "routeRevision": "2026-12-29-inserted-6188"
+      "routeRevision": "2026-12-31-mckay-first"
     },
     "tasks": {
-      "date": "2026-12-29",
-      "tasks": [
-        {
-          "text": "📅 Tomorrow · Wednesday, December 30 — Clear for 2250 Lucien Way, Maitland, FL commercial demo start (Suite 305 FiveShine / Ellie & Suite 301 Metro Consulting)"
-        }
-      ]
+      "date": "2026-12-31",
+      "tasks": []
     }
   },
   "index": {
-    "liveDate": "2026-12-29",
+    "liveDate": "2026-12-31",
     "days": [
       {
         "date": "2026-11-30",
@@ -169,6 +109,10 @@
       {
         "date": "2026-12-29",
         "dayLabel": "Tuesday, December 29"
+      },
+      {
+        "date": "2026-12-31",
+        "dayLabel": "Thursday, December 31"
       }
     ]
   },
@@ -710,6 +654,97 @@
             "text": "📅 Tomorrow · Wednesday, December 30 — Clear for 2250 Lucien Way, Maitland, FL commercial demo start (Suite 305 FiveShine / Ellie & Suite 301 Metro Consulting)"
           }
         ]
+      }
+    },
+    "2026-12-31": {
+      "data": {
+        "date": "2026-12-31",
+        "dayLabel": "Thursday, December 31",
+        "start": "",
+        "stops": [
+          {
+            "title": "McKay Residence — Homeowner Extras Change Order",
+            "who": "Roberto",
+            "address": "5111 Valley Oak St, Weirsdale, FL 32195",
+            "purpose": "LCI Built · Brooke Springstead 352-603-4403 · Permit BLDR-26-07-20555",
+            "note": "Approved homeowner extras change order (materials included, approved by Brooke Dec 28). Continue and finish the remaining work. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "chips": [
+              {
+                "k": "gfi",
+                "t": "🏠 Homeowner extras"
+              }
+            ],
+            "steps": [
+              "💡 4 corner flood lights (each corner of house), switch in garage",
+              "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
+              "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
+              "📷 Take pictures of everything and send them to Sanjay"
+            ],
+            "materials": []
+          },
+          {
+            "title": "15133 SW 27th Ct — Downpipe Strap Repair",
+            "who": "Roberto",
+            "address": "15133 SW 27th Ct, Ocala, FL 34473",
+            "purpose": "Morgan Weston Development · Wendell Caliman · Permit BLDR-26-09-25416",
+            "note": "One downpipe strap is missing and another is loose. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "chips": [
+              {
+                "k": "down",
+                "t": "🔧 Downpipe straps"
+              }
+            ],
+            "steps": [
+              "🔧 Tighten the loose downpipe strap",
+              "🔧 Bring and install a replacement downpipe strap",
+              "📷 Take pictures of everything and send them to Sanjay"
+            ],
+            "materials": [],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
+          }
+        ],
+        "inspections": [],
+        "updatedAt": "2026-12-30T16:42:55-05:00",
+        "summary": {
+          "title": "Today at a glance",
+          "stats": [
+            [
+              "📍",
+              "2",
+              "Stops"
+            ],
+            [
+              "🏠",
+              "1",
+              "LCI Built homes"
+            ],
+            [
+              "🔧",
+              "1",
+              "Downpipe repair"
+            ]
+          ],
+          "chips": [
+            [
+              "gfi",
+              "🏠",
+              "Stop 1: Finish McKay homeowner extras",
+              "5111 Valley Oak St, Weirsdale"
+            ],
+            [
+              "down",
+              "🔧",
+              "Stop 2: Downpipe strap repair",
+              "15133 SW 27th Ct, Ocala · Morgan Weston Development"
+            ]
+          ]
+        },
+        "simpleCards": true,
+        "routeRevision": "2026-12-31-mckay-first"
+      },
+      "tasks": {
+        "date": "2026-12-31",
+        "tasks": []
       }
     }
   }
