@@ -115,7 +115,7 @@
           "who": "Roberto",
           "address": "15133 SW 27th Ct, Ocala, FL 34473",
           "purpose": "Morgan Weston Development · Wendell Caliman · Permit BLDR-26-09-25416",
-          "note": "One downpipe strap is missing and another is loose. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+          "note": "Add 2 downpipe straps and tighten the loose strap. 📷 Reminder: take pictures of everything and send them to Sanjay.",
           "chips": [
             {
               "k": "down",
@@ -123,16 +123,29 @@
             }
           ],
           "steps": [
+            "🚚 Load on truck before heading out: 2× 2\" downpipe straps",
             "🔧 Tighten the loose downpipe strap",
-            "🔧 Bring and install a replacement downpipe strap",
+            "🔧 Add 2 straps on the downpipe",
             "📷 Take pictures of everything and send them to Sanjay"
           ],
-          "materials": [],
-          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
+          "materials": [
+            "2× 2\" downpipe straps"
+          ],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
+          "pickup": [
+            {
+              "q": "Bring 2×",
+              "t": "2\" downpipe straps",
+              "img": "mat/strap.jpg"
+            }
+          ],
+          "priorityNotes": [
+            "🔧 Add 2 straps on the downpipe at 15133 SW 27th Ct"
+          ]
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-30T20:30:54-05:00",
+      "updatedAt": "2026-12-31T04:30:43-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -157,7 +170,7 @@
             "pick",
             "🚚",
             "Load on truck before heading out",
-            "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder"
+            "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stop 3 · 15133: 2× 2\" straps"
           ],
           [
             "gfi",
@@ -174,7 +187,7 @@
           [
             "down",
             "🔧",
-            "Stop 3: Downpipe strap repair",
+            "Stop 3: Add 2 downpipe straps",
             "15133 SW 27th Ct, Ocala · Morgan Weston Development"
           ]
         ]
@@ -867,7 +880,7 @@
             "who": "Roberto",
             "address": "15133 SW 27th Ct, Ocala, FL 34473",
             "purpose": "Morgan Weston Development · Wendell Caliman · Permit BLDR-26-09-25416",
-            "note": "One downpipe strap is missing and another is loose. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "note": "Add 2 downpipe straps and tighten the loose strap. 📷 Reminder: take pictures of everything and send them to Sanjay.",
             "chips": [
               {
                 "k": "down",
@@ -875,16 +888,29 @@
               }
             ],
             "steps": [
+              "🚚 Load on truck before heading out: 2× 2\" downpipe straps",
               "🔧 Tighten the loose downpipe strap",
-              "🔧 Bring and install a replacement downpipe strap",
+              "🔧 Add 2 straps on the downpipe",
               "📷 Take pictures of everything and send them to Sanjay"
             ],
-            "materials": [],
-            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/"
+            "materials": [
+              "2× 2\" downpipe straps"
+            ],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/15133/",
+            "pickup": [
+              {
+                "q": "Bring 2×",
+                "t": "2\" downpipe straps",
+                "img": "mat/strap.jpg"
+              }
+            ],
+            "priorityNotes": [
+              "🔧 Add 2 straps on the downpipe at 15133 SW 27th Ct"
+            ]
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-30T20:30:54-05:00",
+        "updatedAt": "2026-12-31T04:30:43-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
@@ -909,7 +935,7 @@
               "pick",
               "🚚",
               "Load on truck before heading out",
-              "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder"
+              "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stop 3 · 15133: 2× 2\" straps"
             ],
             [
               "gfi",
@@ -926,7 +952,7 @@
             [
               "down",
               "🔧",
-              "Stop 3: Downpipe strap repair",
+              "Stop 3: Add 2 downpipe straps",
               "15133 SW 27th Ct, Ocala · Morgan Weston Development"
             ]
           ]
