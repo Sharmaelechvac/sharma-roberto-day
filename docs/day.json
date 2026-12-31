@@ -142,10 +142,42 @@
           "priorityNotes": [
             "🔧 Add 2 straps on the downpipe at 15133 SW 27th Ct"
           ]
+        },
+        {
+          "title": "212 Marion Oaks Golf Rd — Downpipe Strap",
+          "who": "Roberto",
+          "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
+          "purpose": "Morgan Weston Development · 3 mi (9 min) from 15133 SW 27th Ct",
+          "note": "Needs 1 downpipe strap installed. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+          "chips": [
+            {
+              "k": "down",
+              "t": "🔧 Downpipe strap"
+            }
+          ],
+          "priorityNotes": [
+            "🔧 Install 1 downpipe strap at 212 Marion Oaks Golf Rd (3 mi from 15133)"
+          ],
+          "pickup": [
+            {
+              "q": "Bring 1×",
+              "t": "2\" downpipe strap",
+              "img": "mat/strap.jpg"
+            }
+          ],
+          "materials": [
+            "1× 2\" downpipe strap"
+          ],
+          "steps": [
+            "🚚 Load on truck before heading out: 1× 2\" downpipe strap (3 total for both Marion Oaks stops)",
+            "🔧 Install 1 strap on the downpipe",
+            "📷 Take pictures of everything and send them to Sanjay"
+          ],
+          "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/"
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-31T04:30:43-05:00",
+      "updatedAt": "2026-12-31T05:05:10-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -170,7 +202,7 @@
             "pick",
             "🚚",
             "Load on truck before heading out",
-            "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stop 3 · 15133: 2× 2\" straps"
+            "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stops 3 & 4 · Marion Oaks (15133 + 212): 3× 2\" downpipe straps (2 at 15133, 1 at 212)"
           ],
           [
             "gfi",
@@ -189,6 +221,12 @@
             "🔧",
             "Stop 3: Add 2 downpipe straps",
             "15133 SW 27th Ct, Ocala · Morgan Weston Development"
+          ],
+          [
+            "down",
+            "🔧",
+            "Stop 4: Add 1 downpipe strap",
+            "212 Marion Oaks Golf Rd, Ocala · 3 mi from 15133 · Morgan Weston Development"
           ]
         ]
       },
@@ -907,10 +945,42 @@
             "priorityNotes": [
               "🔧 Add 2 straps on the downpipe at 15133 SW 27th Ct"
             ]
+          },
+          {
+            "title": "212 Marion Oaks Golf Rd — Downpipe Strap",
+            "who": "Roberto",
+            "address": "212 Marion Oaks Golf Rd, Ocala, FL 34473",
+            "purpose": "Morgan Weston Development · 3 mi (9 min) from 15133 SW 27th Ct",
+            "note": "Needs 1 downpipe strap installed. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "chips": [
+              {
+                "k": "down",
+                "t": "🔧 Downpipe strap"
+              }
+            ],
+            "priorityNotes": [
+              "🔧 Install 1 downpipe strap at 212 Marion Oaks Golf Rd (3 mi from 15133)"
+            ],
+            "pickup": [
+              {
+                "q": "Bring 1×",
+                "t": "2\" downpipe strap",
+                "img": "mat/strap.jpg"
+              }
+            ],
+            "materials": [
+              "1× 2\" downpipe strap"
+            ],
+            "steps": [
+              "🚚 Load on truck before heading out: 1× 2\" downpipe strap (3 total for both Marion Oaks stops)",
+              "🔧 Install 1 strap on the downpipe",
+              "📷 Take pictures of everything and send them to Sanjay"
+            ],
+            "trackUrl": "https://sharmaelechvac.github.io/exj-root-tracker/212/"
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-31T04:30:43-05:00",
+        "updatedAt": "2026-12-31T05:05:10-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
@@ -935,7 +1005,7 @@
               "pick",
               "🚚",
               "Load on truck before heading out",
-              "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stop 3 · 15133: 2× 2\" straps"
+              "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder · Stops 3 & 4 · Marion Oaks (15133 + 212): 3× 2\" downpipe straps (2 at 15133, 1 at 212)"
             ],
             [
               "gfi",
@@ -954,6 +1024,12 @@
               "🔧",
               "Stop 3: Add 2 downpipe straps",
               "15133 SW 27th Ct, Ocala · Morgan Weston Development"
+            ],
+            [
+              "down",
+              "🔧",
+              "Stop 4: Add 1 downpipe strap",
+              "212 Marion Oaks Golf Rd, Ocala · 3 mi from 15133 · Morgan Weston Development"
             ]
           ]
         },
