@@ -49,7 +49,7 @@
           "who": "Roberto",
           "address": "5111 Valley Oak St, Weirsdale, FL 32195",
           "purpose": "LCI Built · Brooke Springstead 352-603-4403 · Permit BLDR-26-07-20555",
-          "note": "Approved homeowner extras change order (materials included, approved by Brooke Dec 28). Continue and finish the remaining work. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+          "note": "EXACT SCOPE TO FINISH AT McKAY (3 items total): 1) 4 exterior flood lights — ONE at each of the 4 outside corners of the house, all controlled by ONE switch inside the garage. 2) 2 exterior soffit outlets — ONE in the middle of the front soffit and ONE in the middle of the back soffit (where soffit is pulled). 3) 2 garage ceiling lights — TWO regular round screw-in bulb sockets centered in the garage bay (NOT a long light bar). 📷 Take clear photos of every box, switch, outlet, and socket and send them to Sanjay before leaving.",
           "chips": [
             {
               "k": "gfi",
@@ -61,13 +61,16 @@
             }
           ],
           "steps": [
-            "🚚 Load on truck before heading out: Round nail-on boxes",
-            "🚚 Load on truck before heading out: 1-gang boxes",
-            "🚚 Load on truck before heading out: Ladder",
-            "💡 4 corner flood lights (each corner of house), switch in garage",
-            "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
-            "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
-            "📷 Take pictures of everything and send them to Sanjay"
+            "🚚 Confirm on truck: 14-2 Romex, 4× nail-on round boxes, 1-gang boxes, and ladder",
+            "💡 Corner Flood #1 (Front-Left corner) — install round box & wire back toward garage switch",
+            "💡 Corner Flood #2 (Front-Right corner) — install round box & wire back toward garage switch",
+            "💡 Corner Flood #3 (Back-Left corner) — install round box & wire back toward garage switch",
+            "💡 Corner Flood #4 (Back-Right corner) — install round box & wire back toward garage switch",
+            "🔘 Garage Switch — install 1-gang switch box inside the garage controlling all 4 corner flood lights",
+            "🔌 Front Soffit Outlet — install 1 outlet in the MIDDLE of the front soffit (where soffit is pulled)",
+            "🔌 Back Soffit Outlet — install 1 outlet in the MIDDLE of the back soffit (where soffit is pulled)",
+            "💡 Garage Ceiling Lights — install 2 regular screw-in bulb sockets CENTERED in the garage bay (no long light bar)",
+            "📷 Take clear pictures of EVERY item installed and send them to Sanjay before leaving"
           ],
           "materials": [
             "Round nail-on boxes",
@@ -96,10 +99,11 @@
             }
           ],
           "priorityNotes": [
-            "🚚 Load on the truck before heading out:",
-            "🔵 Round nail-on boxes",
-            "🔌 1-gang boxes",
-            "🪜 Ladder"
+            "📋 EXACT SCOPE AT McKAY — READ CAREFULLY:",
+            "1. 💡 4 FLOOD LIGHTS: Install 1 flood light box at EACH of the 4 outside corners of the house. Wire all 4 to 1 switch inside the garage.",
+            "2. 🔌 2 SOFFIT OUTLETS: Install 1 outlet in the CENTER of the FRONT soffit and 1 outlet in the CENTER of the BACK soffit (where the soffit is pulled out).",
+            "3. 💡 2 GARAGE LIGHT SOCKETS: Install 2 regular round screw-in bulb sockets CENTERED in the garage bay (do NOT install a long light bar).",
+            "4. 📷 PHOTOS: Take clear pictures of every corner flood box, garage switch, front & back soffit outlets, and both garage sockets, and send them to Sanjay before leaving."
           ]
         },
         {
@@ -215,7 +219,7 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-31T08:19:57-05:00",
+      "updatedAt": "2026-12-31T08:22:27-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -896,7 +900,7 @@
             "who": "Roberto",
             "address": "5111 Valley Oak St, Weirsdale, FL 32195",
             "purpose": "LCI Built · Brooke Springstead 352-603-4403 · Permit BLDR-26-07-20555",
-            "note": "Approved homeowner extras change order (materials included, approved by Brooke Dec 28). Continue and finish the remaining work. 📷 Reminder: take pictures of everything and send them to Sanjay.",
+            "note": "EXACT SCOPE TO FINISH AT McKAY (3 items total): 1) 4 exterior flood lights — ONE at each of the 4 outside corners of the house, all controlled by ONE switch inside the garage. 2) 2 exterior soffit outlets — ONE in the middle of the front soffit and ONE in the middle of the back soffit (where soffit is pulled). 3) 2 garage ceiling lights — TWO regular round screw-in bulb sockets centered in the garage bay (NOT a long light bar). 📷 Take clear photos of every box, switch, outlet, and socket and send them to Sanjay before leaving.",
             "chips": [
               {
                 "k": "gfi",
@@ -908,13 +912,16 @@
               }
             ],
             "steps": [
-              "🚚 Load on truck before heading out: Round nail-on boxes",
-              "🚚 Load on truck before heading out: 1-gang boxes",
-              "🚚 Load on truck before heading out: Ladder",
-              "💡 4 corner flood lights (each corner of house), switch in garage",
-              "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
-              "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
-              "📷 Take pictures of everything and send them to Sanjay"
+              "🚚 Confirm on truck: 14-2 Romex, 4× nail-on round boxes, 1-gang boxes, and ladder",
+              "💡 Corner Flood #1 (Front-Left corner) — install round box & wire back toward garage switch",
+              "💡 Corner Flood #2 (Front-Right corner) — install round box & wire back toward garage switch",
+              "💡 Corner Flood #3 (Back-Left corner) — install round box & wire back toward garage switch",
+              "💡 Corner Flood #4 (Back-Right corner) — install round box & wire back toward garage switch",
+              "🔘 Garage Switch — install 1-gang switch box inside the garage controlling all 4 corner flood lights",
+              "🔌 Front Soffit Outlet — install 1 outlet in the MIDDLE of the front soffit (where soffit is pulled)",
+              "🔌 Back Soffit Outlet — install 1 outlet in the MIDDLE of the back soffit (where soffit is pulled)",
+              "💡 Garage Ceiling Lights — install 2 regular screw-in bulb sockets CENTERED in the garage bay (no long light bar)",
+              "📷 Take clear pictures of EVERY item installed and send them to Sanjay before leaving"
             ],
             "materials": [
               "Round nail-on boxes",
@@ -943,10 +950,11 @@
               }
             ],
             "priorityNotes": [
-              "🚚 Load on the truck before heading out:",
-              "🔵 Round nail-on boxes",
-              "🔌 1-gang boxes",
-              "🪜 Ladder"
+              "📋 EXACT SCOPE AT McKAY — READ CAREFULLY:",
+              "1. 💡 4 FLOOD LIGHTS: Install 1 flood light box at EACH of the 4 outside corners of the house. Wire all 4 to 1 switch inside the garage.",
+              "2. 🔌 2 SOFFIT OUTLETS: Install 1 outlet in the CENTER of the FRONT soffit and 1 outlet in the CENTER of the BACK soffit (where the soffit is pulled out).",
+              "3. 💡 2 GARAGE LIGHT SOCKETS: Install 2 regular round screw-in bulb sockets CENTERED in the garage bay (do NOT install a long light bar).",
+              "4. 📷 PHOTOS: Take clear pictures of every corner flood box, garage switch, front & back soffit outlets, and both garage sockets, and send them to Sanjay before leaving."
             ]
           },
           {
@@ -1062,7 +1070,7 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-31T08:19:57-05:00",
+        "updatedAt": "2026-12-31T08:22:27-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
