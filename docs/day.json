@@ -16,21 +16,53 @@
             {
               "k": "gfi",
               "t": "🏠 Homeowner extras"
+            },
+            {
+              "k": "pick",
+              "t": "🚚 Load truck before leaving"
             }
           ],
           "steps": [
+            "🚚 Load on truck before heading out: Round nail-on boxes",
+            "🚚 Load on truck before heading out: 1-gang boxes",
+            "🚚 Load on truck before heading out: Ladder",
             "💡 4 corner flood lights (each corner of house), switch in garage",
             "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
             "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
             "📷 Take pictures of everything and send them to Sanjay"
           ],
-          "materials": [],
+          "materials": [
+            "Round nail-on boxes",
+            "1-gang boxes",
+            "Ladder"
+          ],
           "drawingsUrl": "plans/mckay-a2-from-brooke.svg",
           "drawing": {
             "src": "plans/mckay-a2-from-brooke.svg",
             "title": "McKay drawing from Brooke",
             "caption": "Original A-2 · Electrical plan and floor plan"
-          }
+          },
+          "pickup": [
+            {
+              "q": "Bring",
+              "t": "Round nail-on boxes",
+              "img": "mat/round-ceiling-box-psbr20.webp"
+            },
+            {
+              "q": "Bring",
+              "t": "1-gang boxes"
+            },
+            {
+              "q": "Bring",
+              "t": "Ladder"
+            }
+          ],
+          "priorityNotes": [
+            "🚚 Load on the truck before heading out:",
+            "🔵 Round nail-on boxes",
+            "🔌 1-gang boxes",
+            "🪜 Ladder"
+          ]
         },
         {
           "title": "Rehfeldt Garage — Measure & Photo Scope Visit",
@@ -100,7 +132,7 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-30T20:25:36-05:00",
+      "updatedAt": "2026-12-30T20:30:54-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -121,6 +153,12 @@
           ]
         ],
         "chips": [
+          [
+            "pick",
+            "🚚",
+            "Load on truck before heading out",
+            "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder"
+          ],
           [
             "gfi",
             "🏠",
@@ -730,21 +768,53 @@
               {
                 "k": "gfi",
                 "t": "🏠 Homeowner extras"
+              },
+              {
+                "k": "pick",
+                "t": "🚚 Load truck before leaving"
               }
             ],
             "steps": [
+              "🚚 Load on truck before heading out: Round nail-on boxes",
+              "🚚 Load on truck before heading out: 1-gang boxes",
+              "🚚 Load on truck before heading out: Ladder",
               "💡 4 corner flood lights (each corner of house), switch in garage",
               "🔌 2 soffit outlets (front & back middle where soffit is pulled) — confirm Richard pulled soffit first",
               "💡 2 regular screw-in light sockets centered in garage bay (instead of long light bar)",
               "📷 Take pictures of everything and send them to Sanjay"
             ],
-            "materials": [],
+            "materials": [
+              "Round nail-on boxes",
+              "1-gang boxes",
+              "Ladder"
+            ],
             "drawingsUrl": "plans/mckay-a2-from-brooke.svg",
             "drawing": {
               "src": "plans/mckay-a2-from-brooke.svg",
               "title": "McKay drawing from Brooke",
               "caption": "Original A-2 · Electrical plan and floor plan"
-            }
+            },
+            "pickup": [
+              {
+                "q": "Bring",
+                "t": "Round nail-on boxes",
+                "img": "mat/round-ceiling-box-psbr20.webp"
+              },
+              {
+                "q": "Bring",
+                "t": "1-gang boxes"
+              },
+              {
+                "q": "Bring",
+                "t": "Ladder"
+              }
+            ],
+            "priorityNotes": [
+              "🚚 Load on the truck before heading out:",
+              "🔵 Round nail-on boxes",
+              "🔌 1-gang boxes",
+              "🪜 Ladder"
+            ]
           },
           {
             "title": "Rehfeldt Garage — Measure & Photo Scope Visit",
@@ -814,7 +884,7 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-30T20:25:36-05:00",
+        "updatedAt": "2026-12-30T20:30:54-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
@@ -835,6 +905,12 @@
             ]
           ],
           "chips": [
+            [
+              "pick",
+              "🚚",
+              "Load on truck before heading out",
+              "Stop 1 · McKay: Round nail-on boxes · 1-gang boxes · Ladder"
+            ],
             [
               "gfi",
               "🏠",
