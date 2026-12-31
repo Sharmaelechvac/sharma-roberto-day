@@ -686,6 +686,9 @@
   .drawing-toolbar .drawing-close{grid-column:5;grid-row:1;margin:0;}
   .drawing-toolbar button{padding-left:5px;padding-right:5px;font-size:14px;}
   .drawing-toolbar [data-z="out"], .drawing-toolbar [data-z="in"]{font-size:20px;}
+  .priority-notes{margin:12px 0;padding:10px;border:2px solid #d97706;border-radius:12px;background:#fffbeb;}
+  .priority-notes .priority-notes-title{font-size:14px;font-weight:800;color:#92400e!important;margin-bottom:8px;}
+  .priority-notes .priority-note{font-size:16px;line-height:1.4;font-weight:600;color:#1f2937!important;background:#fff;border-radius:8px;padding:10px;margin-top:6px;}
 </style>
 </head>
 <body>
@@ -1053,6 +1056,10 @@ function render(d, tasksObj, idx, mode) {
     if (t.job) run += '<div class="job">' + esc(t.job) + '</div>';
     run += '<div class="addr">' + esc(s.address || '') + '</div>';
     run += rChipsHTML(s.chips);
+    if (s.priorityNotes && s.priorityNotes.length) {
+      run += '<div class="priority-notes"><div class="priority-notes-title">📋 REQUIRED AT THIS STOP</div>' +
+        s.priorityNotes.map(t => '<div class="priority-note">' + esc(t) + '</div>').join('') + '</div>';
+    }
     if (s.drawing && s.drawing.src) {
       run += '<div class="stop-drawing"><div class="stop-drawing-title">📐 ' + esc(s.drawing.title || 'Drawing') + '</div>' +
         '<a class="stop-drawing-open" data-drawing href="' + esc(s.drawing.src) + '" target="_blank" rel="noopener" data-drawing-title="' + esc(s.drawing.title || 'Drawing') + '" data-drawing-mckay="' + (s.drawing.src === 'plans/mckay-a2-from-brooke.svg' ? '1' : '0') + '">' +

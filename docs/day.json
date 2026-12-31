@@ -33,6 +33,52 @@
           }
         },
         {
+          "title": "Rehfeldt Garage — Measure & Photo Scope Visit",
+          "who": "Roberto",
+          "address": "38675 Grays Airport Rd, Lady Lake, FL 32159",
+          "purpose": "LCI Built · Brooke Springstead 352-603-4403",
+          "note": "✓ No gate code — good to go (per Brooke, Dec 28). ⚠️ Solo visit only — homeowner just had a baby; do not knock or schedule a meeting. Site visit: check the existing house panel and detached garage for a garage subpanel fed from the existing house. Outlets are surface-mounted in conduit on block walls. Homeowner's rough idea: two outlets on each wall, some near doors. 📏 Measure the exact distance from the existing meter to the new garage and write down the exact footage. 📷 Take clear pictures inside the garage all over and outside the garage, including the meter, path from meter to garage, exterior walls, roof, panel area, and full interior all around. 📤 Send all measurements and photos directly to Sanjay. 📷 Take pictures of everything and send them to Sanjay.",
+          "chips": [
+            {
+              "k": "gfi",
+              "t": "📏 Measure meter → garage"
+            },
+            {
+              "k": "down",
+              "t": "📷 Photos inside & outside"
+            },
+            {
+              "k": "check",
+              "t": "📤 Send to Sanjay"
+            },
+            {
+              "k": "photo",
+              "t": "⚠️ Solo visit · Do not knock"
+            }
+          ],
+          "steps": [
+            "📏 Measure the exact distance from the existing meter to the new garage — write down the exact footage (feet)",
+            "📷 Photo: existing meter and the full path from the meter to the new garage",
+            "📷 Photo: outside the garage — all exterior walls, roof, and panel area",
+            "📷 Photo: inside the garage all over — full interior, all walls, from every corner",
+            "🔍 Check existing house panel area and proposed garage subpanel location",
+            "📤 Send all measurements (exact footage) and photos directly to Sanjay",
+            "📷 Take pictures of everything and send them to Sanjay"
+          ],
+          "materials": [],
+          "drawingsUrl": "plans/rehfeldt-garage-from-brooke.svg",
+          "drawing": {
+            "src": "plans/rehfeldt-garage-from-brooke.svg",
+            "title": "Rehfeldt garage drawings from Brooke",
+            "caption": "Top: homeowner's outlet marks (Dec 29) · Bottom: original A-2 garage plan"
+          },
+          "priorityNotes": [
+            "1. 📏 Measure the EXACT distance from the existing meter to the new garage. Write down the exact footage in feet.",
+            "2. 📷 Take clear pictures INSIDE the garage all over AND OUTSIDE the garage: meter, path from meter to garage, exterior walls, roof, panel area, and the full interior all around. We need a complete scope of work.",
+            "3. 📤 Send all measurements and photos directly to Sanjay."
+          ]
+        },
+        {
           "title": "15133 SW 27th Ct — Downpipe Strap Repair",
           "who": "Roberto",
           "address": "15133 SW 27th Ct, Ocala, FL 34473",
@@ -54,18 +100,18 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-30T17:06:22-05:00",
+      "updatedAt": "2026-12-30T20:25:36-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
           [
             "📍",
-            "2",
+            "3",
             "Stops"
           ],
           [
             "🏠",
-            "1",
+            "2",
             "LCI Built homes"
           ],
           [
@@ -82,9 +128,15 @@
             "5111 Valley Oak St, Weirsdale"
           ],
           [
+            "check",
+            "📏",
+            "Stop 2: Rehfeldt garage — measure & photos",
+            "📏 Measure exact feet from existing meter to new garage · 📷 Photos inside and outside · 📤 Send measurements and photos directly to Sanjay · 38675 Grays Airport Rd, Lady Lake"
+          ],
+          [
             "down",
             "🔧",
-            "Stop 2: Downpipe strap repair",
+            "Stop 3: Downpipe strap repair",
             "15133 SW 27th Ct, Ocala · Morgan Weston Development"
           ]
         ]
@@ -695,6 +747,52 @@
             }
           },
           {
+            "title": "Rehfeldt Garage — Measure & Photo Scope Visit",
+            "who": "Roberto",
+            "address": "38675 Grays Airport Rd, Lady Lake, FL 32159",
+            "purpose": "LCI Built · Brooke Springstead 352-603-4403",
+            "note": "✓ No gate code — good to go (per Brooke, Dec 28). ⚠️ Solo visit only — homeowner just had a baby; do not knock or schedule a meeting. Site visit: check the existing house panel and detached garage for a garage subpanel fed from the existing house. Outlets are surface-mounted in conduit on block walls. Homeowner's rough idea: two outlets on each wall, some near doors. 📏 Measure the exact distance from the existing meter to the new garage and write down the exact footage. 📷 Take clear pictures inside the garage all over and outside the garage, including the meter, path from meter to garage, exterior walls, roof, panel area, and full interior all around. 📤 Send all measurements and photos directly to Sanjay. 📷 Take pictures of everything and send them to Sanjay.",
+            "chips": [
+              {
+                "k": "gfi",
+                "t": "📏 Measure meter → garage"
+              },
+              {
+                "k": "down",
+                "t": "📷 Photos inside & outside"
+              },
+              {
+                "k": "check",
+                "t": "📤 Send to Sanjay"
+              },
+              {
+                "k": "photo",
+                "t": "⚠️ Solo visit · Do not knock"
+              }
+            ],
+            "steps": [
+              "📏 Measure the exact distance from the existing meter to the new garage — write down the exact footage (feet)",
+              "📷 Photo: existing meter and the full path from the meter to the new garage",
+              "📷 Photo: outside the garage — all exterior walls, roof, and panel area",
+              "📷 Photo: inside the garage all over — full interior, all walls, from every corner",
+              "🔍 Check existing house panel area and proposed garage subpanel location",
+              "📤 Send all measurements (exact footage) and photos directly to Sanjay",
+              "📷 Take pictures of everything and send them to Sanjay"
+            ],
+            "materials": [],
+            "drawingsUrl": "plans/rehfeldt-garage-from-brooke.svg",
+            "drawing": {
+              "src": "plans/rehfeldt-garage-from-brooke.svg",
+              "title": "Rehfeldt garage drawings from Brooke",
+              "caption": "Top: homeowner's outlet marks (Dec 29) · Bottom: original A-2 garage plan"
+            },
+            "priorityNotes": [
+              "1. 📏 Measure the EXACT distance from the existing meter to the new garage. Write down the exact footage in feet.",
+              "2. 📷 Take clear pictures INSIDE the garage all over AND OUTSIDE the garage: meter, path from meter to garage, exterior walls, roof, panel area, and the full interior all around. We need a complete scope of work.",
+              "3. 📤 Send all measurements and photos directly to Sanjay."
+            ]
+          },
+          {
             "title": "15133 SW 27th Ct — Downpipe Strap Repair",
             "who": "Roberto",
             "address": "15133 SW 27th Ct, Ocala, FL 34473",
@@ -716,18 +814,18 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-30T17:06:22-05:00",
+        "updatedAt": "2026-12-30T20:25:36-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
             [
               "📍",
-              "2",
+              "3",
               "Stops"
             ],
             [
               "🏠",
-              "1",
+              "2",
               "LCI Built homes"
             ],
             [
@@ -744,9 +842,15 @@
               "5111 Valley Oak St, Weirsdale"
             ],
             [
+              "check",
+              "📏",
+              "Stop 2: Rehfeldt garage — measure & photos",
+              "📏 Measure exact feet from existing meter to new garage · 📷 Photos inside and outside · 📤 Send measurements and photos directly to Sanjay · 38675 Grays Airport Rd, Lady Lake"
+            ],
+            [
               "down",
               "🔧",
-              "Stop 2: Downpipe strap repair",
+              "Stop 3: Downpipe strap repair",
               "15133 SW 27th Ct, Ocala · Morgan Weston Development"
             ]
           ]
