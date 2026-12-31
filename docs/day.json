@@ -7,11 +7,11 @@
       "start": "",
       "stops": [
         {
-          "title": "City Electric Supply (Pinecastle) — 14-2 Romex Pickup",
+          "title": "City Electric Supply (Pinecastle) — Parts Pickup",
           "who": "Roberto",
           "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
           "purpose": "Morning supply pickup before heading north to McKay",
-          "note": "Pick up 14-2 Romex before heading to McKay. 📷 Reminder: take pictures of everything (including receipt) and send them to Sanjay.",
+          "note": "Pick up 14-2 Romex and 4× nail-on round boxes before heading to McKay. 📷 Reminder: take pictures of everything (including receipt) and send them to Sanjay.",
           "chips": [
             {
               "k": "pick",
@@ -19,19 +19,28 @@
             }
           ],
           "priorityNotes": [
-            "🛒 Pick up 14-2 Romex at City Electric Supply (Pinecastle) before heading to McKay"
+            "🛒 Pick up at City Electric Supply (Pinecastle) before heading to McKay:",
+            "• 14-2 Romex",
+            "• 4× nail-on round boxes"
           ],
           "pickup": [
             {
               "q": "Pick up",
               "t": "14-2 Romex"
+            },
+            {
+              "q": "Pick up 4×",
+              "t": "Nail-on round boxes",
+              "img": "mat/round-ceiling-box-psbr20.webp"
             }
           ],
           "materials": [
-            "14-2 Romex"
+            "14-2 Romex",
+            "4× nail-on round boxes"
           ],
           "steps": [
             "🛒 Pick up 14-2 Romex",
+            "🛒 Pick up 4× nail-on round boxes",
             "📷 Take a picture of the receipt/materials and send to Sanjay"
           ]
         },
@@ -206,7 +215,7 @@
         }
       ],
       "inspections": [],
-      "updatedAt": "2026-12-31T08:19:37-05:00",
+      "updatedAt": "2026-12-31T08:19:57-05:00",
       "summary": {
         "title": "Today at a glance",
         "stats": [
@@ -236,8 +245,8 @@
           [
             "pick",
             "🛒",
-            "Stop 1: City Electric Supply (Pinecastle) — 14-2 Romex",
-            "6441 Pinecastle Blvd, Orlando, FL 32809 · Pick up 14-2 Romex before heading to McKay"
+            "Stop 1: City Electric Supply (Pinecastle) — Parts Pickup",
+            "6441 Pinecastle Blvd, Orlando, FL 32809 · 14-2 Romex · 4× nail-on round boxes"
           ],
           [
             "gfi",
@@ -845,11 +854,11 @@
         "start": "",
         "stops": [
           {
-            "title": "City Electric Supply (Pinecastle) — 14-2 Romex Pickup",
+            "title": "City Electric Supply (Pinecastle) — Parts Pickup",
             "who": "Roberto",
             "address": "6441 Pinecastle Blvd, Orlando, FL 32809",
             "purpose": "Morning supply pickup before heading north to McKay",
-            "note": "Pick up 14-2 Romex before heading to McKay. 📷 Reminder: take pictures of everything (including receipt) and send them to Sanjay.",
+            "note": "Pick up 14-2 Romex and 4× nail-on round boxes before heading to McKay. 📷 Reminder: take pictures of everything (including receipt) and send them to Sanjay.",
             "chips": [
               {
                 "k": "pick",
@@ -857,19 +866,28 @@
               }
             ],
             "priorityNotes": [
-              "🛒 Pick up 14-2 Romex at City Electric Supply (Pinecastle) before heading to McKay"
+              "🛒 Pick up at City Electric Supply (Pinecastle) before heading to McKay:",
+              "• 14-2 Romex",
+              "• 4× nail-on round boxes"
             ],
             "pickup": [
               {
                 "q": "Pick up",
                 "t": "14-2 Romex"
+              },
+              {
+                "q": "Pick up 4×",
+                "t": "Nail-on round boxes",
+                "img": "mat/round-ceiling-box-psbr20.webp"
               }
             ],
             "materials": [
-              "14-2 Romex"
+              "14-2 Romex",
+              "4× nail-on round boxes"
             ],
             "steps": [
               "🛒 Pick up 14-2 Romex",
+              "🛒 Pick up 4× nail-on round boxes",
               "📷 Take a picture of the receipt/materials and send to Sanjay"
             ]
           },
@@ -1044,7 +1062,7 @@
           }
         ],
         "inspections": [],
-        "updatedAt": "2026-12-31T08:19:37-05:00",
+        "updatedAt": "2026-12-31T08:19:57-05:00",
         "summary": {
           "title": "Today at a glance",
           "stats": [
@@ -1074,8 +1092,8 @@
             [
               "pick",
               "🛒",
-              "Stop 1: City Electric Supply (Pinecastle) — 14-2 Romex",
-              "6441 Pinecastle Blvd, Orlando, FL 32809 · Pick up 14-2 Romex before heading to McKay"
+              "Stop 1: City Electric Supply (Pinecastle) — Parts Pickup",
+              "6441 Pinecastle Blvd, Orlando, FL 32809 · 14-2 Romex · 4× nail-on round boxes"
             ],
             [
               "gfi",
